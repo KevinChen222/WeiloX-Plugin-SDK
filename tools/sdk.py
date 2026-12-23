@@ -71,19 +71,33 @@ def java_command():
     for f in [native, *jars]:
         if not (RUNTIME / f).is_file() or sha(RUNTIME / f) != meta['sha256'][f]:
             raise Failure('runtime_integrity', 'Restore from a checked archive: ' + f)
-    lib = RUNTIME / native
+    lib = Path(native)
     return ['java', '-Xmx256m', '-Dfile.encoding=UTF-8', '-Duser.timezone=UTC',
             '-Dcom.dokar.quickjs.library.path=' + str(lib.parent),
             '-Dcom.dokar.quickjs.library.name=' + lib.name,
-            '-cp', os.pathsep.join(str(RUNTIME / f) for f in jars)]
+            '-cp', os.pathsep.join(jars)]
+
+
+def java_path(path):
+    text = str(path)
+    if os.name == 'nt' and not text.isascii():
+        import ctypes
+        target = path if path.exists() else path.parent
+        buf = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetShortPathNameW(str(target), buf, len(buf))
+        if 0 < length < len(buf):
+            short = Path(buf.value)
+            return str(short if target == path else short / path.name)
+    return text
 
 
 def invoke(java, command, source, lang, *extra):
     cli = 'com.amplayer.navidrome.core.pluginruntime.verifier.' + COMMANDS[command]
-    cmd = [*java, cli, str(source), *map(str, extra), '--json', '--lang', lang,
+    args_out = [java_path(x) if isinstance(x, Path) else str(x) for x in extra]
+    cmd = [*java, cli, java_path(source), *args_out, '--json', '--lang', lang,
            '--host-version', MANIFEST['hostVersion']]
     try:
-        run = subprocess.run(cmd, timeout=45, capture_output=True, encoding='utf8', errors='replace')
+        run = subprocess.run(cmd, cwd=RUNTIME, timeout=45, capture_output=True, encoding='utf8', errors='replace')
     except subprocess.TimeoutExpired:
         raise Failure('timeout', 'QuickJS did not finish in 45 s. Check top-level script work', 4)
     if 'UnsatisfiedLinkError' in run.stderr or 'NoClassDefFoundError' in run.stderr:
@@ -105,7 +119,9 @@ def staged(source, temp):
             raise Failure('input', 'Choose a plugin directory, JS, ZIP or .wlxplugin', 1)
         if source.stat().st_size > (2097152 if source.suffix.lower() == '.js' else 4456448):
             raise Failure('size', 'Exceeds the device upload limit', 1)
-        return source
+        dest = temp / ('input' + source.suffix.lower())
+        shutil.copyfile(source, dest)
+        return dest
     dest = temp / 'input'
     dest.mkdir()
     total = 0
@@ -142,7 +158,8 @@ def execute(args):
         raise Failure('unsupported_host', 'Use an SDK built for this target', 3)
     java = java_command()
     with tempfile.TemporaryDirectory() as tmp:
-        path = staged(args.path, Path(tmp))
+        tmp_dir = Path(tmp).resolve()
+        path = staged(args.path, tmp_dir)
         if args.command == 'contract':
             report = invoke(java, 'contract', path, args.lang)
             return report, 0 if report.get('status') == 'succeeded' else 1
@@ -165,19 +182,21 @@ def execute(args):
         if output.resolve().is_relative_to(args.path.resolve()) or output.is_symlink():
             raise Failure('destination', 'Write outside the source tree to a regular file')
         output.parent.mkdir(parents=True, exist_ok=True)
+        package = tmp_dir / 'plugin.zip'
+        invoke(java, 'pack', path, args.lang, package)
+        with zipfile.ZipFile(package) as z:
+            names = {f.relative_to(path).as_posix() for f in path.rglob('*') if f.is_file()}
+            if ('plugin.json' not in names or set(z.namelist()) != names or
+                    any(z.read(f) != (path / f).read_bytes() for f in names)):
+                raise Failure('archive_changed', 'Staged files differ from packed contents')
+        final = invoke(java, 'verify', package, args.lang)
+        if not final.get('passed') or final.get('preview') != report['preview']:
+            raise Failure('recheck_failed', 'Re-opened archive differs from the validated source')
+        report.update(archive=output.name, sha256=sha(package), archiveBytes=package.stat().st_size)
         with tempfile.TemporaryDirectory(dir=output.parent) as stage:
-            package = Path(stage) / 'plugin.zip'
-            invoke(java, 'pack', path, args.lang, package)
-            with zipfile.ZipFile(package) as z:
-                names = {f.relative_to(path).as_posix() for f in path.rglob('*') if f.is_file()}
-                if ('plugin.json' not in names or set(z.namelist()) != names or
-                        any(z.read(f) != (path / f).read_bytes() for f in names)):
-                    raise Failure('archive_changed', 'Staged files differ from packed contents')
-            final = invoke(java, 'verify', package, args.lang)
-            if not final.get('passed') or final.get('preview') != report['preview']:
-                raise Failure('recheck_failed', 'Re-opened archive differs from the validated source')
-            report.update(archive=output.name, sha256=sha(package), archiveBytes=package.stat().st_size)
-            os.replace(package, output)
+            staged_out = Path(stage) / 'plugin.zip'
+            shutil.copyfile(package, staged_out)
+            os.replace(staged_out, output)
         return report, 0
 
 
