@@ -55,7 +55,7 @@ def create(args):
     return dict(pluginId=pid, project=dest.name, source='plugin')
 
 
-def java_command():
+def java_command(stage_dir=None):
     if not (RUNTIME / 'runtime.json').is_file() or not shutil.which('java'):
         raise Failure('runtime_missing', 'Use the complete release ZIP and put Java 17 on PATH')
     meta = json.loads((RUNTIME / 'runtime.json').read_text())
@@ -72,8 +72,13 @@ def java_command():
         if not (RUNTIME / f).is_file() or sha(RUNTIME / f) != meta['sha256'][f]:
             raise Failure('runtime_integrity', 'Restore from a checked archive: ' + f)
     lib = Path(native)
+    lib_dir = str(lib.parent)
+    if os.name == 'nt' and stage_dir is not None:
+        staged_lib = stage_dir / lib.name
+        shutil.copyfile(RUNTIME / native, staged_lib)
+        lib_dir = java_path(stage_dir)
     return ['java', '-Xmx256m', '-Dfile.encoding=UTF-8', '-Duser.timezone=UTC',
-            '-Dcom.dokar.quickjs.library.path=' + str(lib.parent),
+            '-Dcom.dokar.quickjs.library.path=' + lib_dir,
             '-Dcom.dokar.quickjs.library.name=' + lib.name,
             '-cp', os.pathsep.join(jars)]
 
@@ -156,9 +161,9 @@ def execute(args):
         return create(args), 0
     if args.host_version != MANIFEST['hostVersion']:
         raise Failure('unsupported_host', 'Use an SDK built for this target', 3)
-    java = java_command()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp).resolve()
+        java = java_command(tmp_dir)
         path = staged(args.path, tmp_dir)
         if args.command == 'contract':
             report = invoke(java, 'contract', path, args.lang)
