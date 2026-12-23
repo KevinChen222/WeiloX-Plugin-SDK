@@ -1,6 +1,6 @@
 # Protocol 1 · Hook matrix / 钩子矩阵
 
-Host 99f59489 · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
+Host b1d87e47 · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
 
 每行对应契约导出和运行时调用两层。实际可用性以目标机目录为准。没有逐钩子的集成用例。别名 getShareUrl 对应 getShareLink。参数列列出常用种子，优先使用同次运行的 entityRef。所有用例需要 plugin_test_read。
 

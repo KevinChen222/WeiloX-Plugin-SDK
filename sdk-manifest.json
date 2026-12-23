@@ -1,7 +1,7 @@
 {
-  "sdkVersion": "0.1.0-rc.1",
+  "sdkVersion": "0.1.0",
   "upstream": "KevinChen222/WeiloX",
-  "upstreamCommit": "99f594891241713e0cfc50b1933d0bbb9a1d2a0f",
+  "upstreamCommit": "b1d87e47a86eaec8ef21b80a126a85a6aab444bc",
   "hostVersion": "2.0.69",
   "automationProtocol": 1,
   "testSchema": 1,
@@ -9,27 +9,27 @@
   "java": 17,
   "python": "3.10+",
   "runtimeInventory": "tools/runtime/runtime.json",
-  "runtimeTreeSha256": "bdcdfc9f4aeee2331661f9b7d0e8de44d845a4ae7908a8b381bff0b4bcd98b84",
+  "runtimeTreeSha256": "13d6556f5e3158bd730429f04bb9aea80de7c4c12f4f69c9935176f8316df7a9",
   "files": {
     "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
       "source": "docs/ADB_AUTOMATION_GUIDE.md",
       "upstreamSha256": "889861905e1a580386379858c1faaf8aa7b9586a3db5027a28a41696dcd4b84a",
-      "sha256": "58d5cd0675a6b6c14525f12f2468e89e065292e63a727717de6b13823e916fc5"
+      "sha256": "283a815f9d587947c5aa903e380eec1100e4a85ace65c8f1cdc5f7684771c2d1"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
       "upstreamSha256": "d6c93490383ccbfa146030facc7351d5031da4ad8b8fa784bd2bc4889c6d1985",
-      "sha256": "cb447bc596ee0894b6de409d8c57843e79263e2855435d5d693250f042b0c5cf"
+      "sha256": "cc44f0d0b334351e0d685e9d66c1694e81a264b035e5b41248bbb68835dc821b"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
       "upstreamSha256": "b19b9a333711023389f9f8497df27b4d7729d4e3ec0f24a7600cb8e93528f918",
-      "sha256": "54ee9cb7ec98c45e221fed1042aaf299496006eb636088df60b089e85587a039"
+      "sha256": "34eb78b10f2974eb0b3761a10efd70ed3f55f548949520b470132aacfb52f3b6"
     },
     "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
       "source": "docs/PLUGIN_TESTING_GUIDE.md",
-      "upstreamSha256": "41175eec74b43cf1d793742767ddb17f22078674f3d9482ca1b309764b8a0c9f",
-      "sha256": "dab16c4b59c343d7d8e7c3f933cad299a888cbe8f5447d7b3dd1c4d5af5eb897"
+      "upstreamSha256": "439adb208d95ce46cff4587584b9ed9933a70cfe22771074eba53881197ba4c6",
+      "sha256": "fdbf74d15455e32348eebdb8e3f135f6ab09bc2cabd234030952ca055a09f498"
     },
     "examples/upstream/demo-plugin-pkg/icon.png": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",

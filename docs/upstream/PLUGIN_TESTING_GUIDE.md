@@ -5,7 +5,7 @@ End-to-end reference for WeiloX's automated plugin testing framework covering of
 Related guides:
 - [ADB_AUTOMATION_GUIDE.md](./ADB_AUTOMATION_GUIDE.md) — ADB session lifecycle, pre-authorization, 12 scopes, diagnostics capture, and Loopback MCP setup.
 - [PLUGIN_DEVELOPMENT_GUIDE.en.md](./PLUGIN_DEVELOPMENT_GUIDE.en.md) / [PLUGIN_DEVELOPMENT_GUIDE.md](./PLUGIN_DEVELOPMENT_GUIDE.md) — Plugin authoring, manifest schema, binary hot-reload install, and runtime contracts.
-- [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/99f594891241713e0cfc50b1933d0bbb9a1d2a0f/DEVELOPER_GUIDE.md) — Repository module boundaries and architecture rules.
+- [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/b1d87e47a86eaec8ef21b80a126a85a6aab444bc/DEVELOPER_GUIDE.md) — Repository module boundaries and architecture rules.
 
 ---
 
@@ -511,10 +511,11 @@ adb -s "$SERIAL" shell content call --uri content://com.amplayer.navidrome.debug
 
 # 6. Execute a chained declarative JSON plan (search -> getMediaSource -> real playback -> lyrics parse)
 #    Note: runtime.playback.e2e requires plugin_test_playback manually enabled in Settings UI.
+#    Note: Android's `content call --extra` splits on unescaped `:`, so escape `:` as `\:` inside JSON
+#    values (`planJson` / `paramsJson`) and single-quote the extra inside the remote `adb shell` command.
 PLAN_JSON='{"schemaVersion":1,"planId":"e2e_chain_01","pluginId":"demo_music_source","restorePlaybackContext":true,"steps":[{"stepId":"s1","caseId":"runtime.hook.search","params":{"query":"Nocturne","type":"music"},"outputRefAlias":"song1"},{"stepId":"s2","caseId":"runtime.hook.getMediaSource","inputRefBindings":{"entityRef":"song1"}},{"stepId":"s3","caseId":"runtime.playback.e2e","inputRefBindings":{"entityRef":"song1"},"params":{"verifyPauseResume":"true","verifyLyricsSync":"true"}},{"stepId":"s4","caseId":"runtime.lyrics.parse","inputRefBindings":{"entityRef":"song1"}}]}'
-adb -s "$SERIAL" shell content call --uri content://com.amplayer.navidrome.debug \
-  --method invoke --arg plugin.test.run --extra requestId:s:ptf-chain-001 \
-  --extra "planJson:s:${PLAN_JSON}"
+PLAN_ESCAPED="${PLAN_JSON//:/\\:}"
+adb -s "$SERIAL" shell "content call --uri content://com.amplayer.navidrome.debug --method invoke --arg plugin.test.run --extra requestId:s:ptf-chain-001 --extra 'planJson:s:${PLAN_ESCAPED}'"
 
 # 7. Run built-in suites (smoke, lyrics, regression)
 adb -s "$SERIAL" shell content call --uri content://com.amplayer.navidrome.debug \

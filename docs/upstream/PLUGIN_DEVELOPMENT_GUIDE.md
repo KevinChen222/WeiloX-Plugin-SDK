@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > **净室声明与配套 SDK**
 > - **纯开源播放器宿主**：WeiloX 仅提供开源播放器宿主与隔离脚本运行时，不内置、不托管任何第三方平台脚本或音源接口；所有插件均由开发者或用户自主编写导入。文档中 `*.example.com` 均为虚构占位域名。
-> - **100% 独立自包含规范（当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/99f594891241713e0cfc50b1933d0bbb9a1d2a0f/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准）**：涵盖模块化 `.zip`/`.wlxplugin` 包、`plugin.json`、`locales/*.json` 零重装双语、**49 项一级音源钩子**（47 项顶层钩子 + `qrAuth.createQr` / `qrAuth.pollQr`）与 **2 项 LX 增强器动作**（`musicUrl` / `lyric`）、播客与灵活扩展、HLS/DASH/**SABR v1 点播音频**与 MediaDrm、分段 `Range` 读取、原生级登录态请求一致性（`env.userAgent`/`env.acceptLanguage`/`env.cookies`）、运行诊断日志导出与自动脱敏、三态认证、LX 增强器、沙箱垫片及本地/真机自动化测试。
+> - **100% 独立自包含规范（当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/b1d87e47a86eaec8ef21b80a126a85a6aab444bc/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准）**：涵盖模块化 `.zip`/`.wlxplugin` 包、`plugin.json`、`locales/*.json` 零重装双语、**49 项一级音源钩子**（47 项顶层钩子 + `qrAuth.createQr` / `qrAuth.pollQr`）与 **2 项 LX 增强器动作**（`musicUrl` / `lyric`）、播客与灵活扩展、HLS/DASH/**SABR v1 点播音频**与 MediaDrm、分段 `Range` 读取、原生级登录态请求一致性（`env.userAgent`/`env.acceptLanguage`/`env.cookies`）、运行诊断日志导出与自动脱敏、三态认证、LX 增强器、沙箱垫片及本地/真机自动化测试。
 > - **官方净室配套**：Schema [`plugin.manifest.schema.json`](../../schemas/plugin.manifest.schema.json) · 类型 [`weilox-plugin.d.ts`](../../types/weilox-plugin.d.ts) · 全 49 钩子模块化示例 [`demo-plugin-pkg/`](../../examples/upstream/demo-plugin-pkg/plugin.json) · 单文件示例 [`demo-plugin.js`](../../examples/upstream/demo-plugin.js) · 自动化测试指南 [`PLUGIN_TESTING_GUIDE.md`](./PLUGIN_TESTING_GUIDE.md)。
 
 ---

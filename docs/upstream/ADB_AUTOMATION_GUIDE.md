@@ -1,6 +1,6 @@
 # WeiloX ADB Automation & Diagnostics Guide
 
-Reference guide for the `:core:automation` engine, debug-only ADB `ContentProvider` transport, scope model, lifecycle interrupt guarantees, and `adb -s <SERIAL>` commands. See [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/99f594891241713e0cfc50b1933d0bbb9a1d2a0f/DEVELOPER_GUIDE.md) for module layering and repository rules.
+Reference guide for the `:core:automation` engine, debug-only ADB `ContentProvider` transport, scope model, lifecycle interrupt guarantees, and `adb -s <SERIAL>` commands. See [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/b1d87e47a86eaec8ef21b80a126a85a6aab444bc/DEVELOPER_GUIDE.md) for module layering and repository rules.
 
 ---
 

@@ -4,7 +4,7 @@
 
 从一首 12 秒的示例曲开始，完成搜索、进入专辑、播放和逐行歌词。样例无需账号。目录和歌词来自本地数据，真机起播会请求仓库里的合成音频。
 
-当前为源码预览，契约取自 [WeiloX 2.0.69 的 99f59489 提交](https://github.com/KevinChen222/WeiloX/tree/99f594891241713e0cfc50b1933d0bbb9a1d2a0f)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
+[下载 0.1.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.1.0)，契约取自 [WeiloX 2.0.69 的 b1d87e47 提交](https://github.com/KevinChen222/WeiloX/tree/b1d87e47a86eaec8ef21b80a126a85a6aab444bc)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
 
 [先做音源能力映射](docs/zh-CN/agent.md#coverage) · [脱敏返回示例](examples/recipes/source.json)
 
@@ -19,7 +19,7 @@ python3 tools/task.py topic lyrics --lang zh-CN
 
 打开 `../pulse/plugin/index.js`，把第二句歌词换成自己的内容，保留 4000 毫秒的起始时间。
 
-克隆源码即可生成项目、查阅文档和使用模板。以下命令还需要 Java 17 和匹配的 QuickJS 运行库。完整包发布后从 [Releases](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases) 下载带工具的 ZIP，或按[构建说明](BUILD.md)自行生成。GitHub 自动生成的 Source code 压缩包不含运行库。
+克隆源码即可生成项目、查阅文档和使用模板。以下命令还需要 Java 17 和匹配的 QuickJS 运行库。从 [Releases](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases) 下载带工具的 ZIP，或按[构建说明](BUILD.md)自行生成。GitHub 自动生成的 Source code 压缩包不含运行库。
 
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin

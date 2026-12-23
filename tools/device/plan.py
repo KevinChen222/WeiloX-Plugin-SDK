@@ -22,6 +22,8 @@ def command(plan, serial, request, playback):
         if case not in READ and not (case == PLAY and playback):
             raise ValueError("Case outside the example read set or missing --allow-playback")
     payload = json.dumps(plan, ensure_ascii=True, separators=(",", ":"))
+    # Android content parses unescaped colons as --extra separators.
+    payload = payload.replace(":", r"\:")
     remote = shlex.join(["content", "call", "--uri", "content://com.amplayer.navidrome.debug",
                          "--method", "invoke", "--arg", "plugin.test.run",
                          "--extra", "requestId:s:" + request, "--extra", "planJson:s:" + payload])

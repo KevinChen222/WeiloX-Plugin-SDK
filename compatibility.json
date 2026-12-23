@@ -1,8 +1,8 @@
 {
-  "sdkVersion": "0.1.0-rc.1",
-  "stage": "source-preview",
+  "sdkVersion": "0.1.0",
+  "stage": "release",
   "hostVersion": "2.0.69",
-  "upstreamCommit": "99f594891241713e0cfc50b1933d0bbb9a1d2a0f",
+  "upstreamCommit": "b1d87e47a86eaec8ef21b80a126a85a6aab444bc",
   "offline": {
     "requires": [
       "Python >=3.10",
@@ -73,14 +73,14 @@
       "structuredLyricLines": 3,
       "playing": true,
       "pauseResume": true,
-      "progressedMs": 167,
+      "progressedMs": 166,
       "notVerified": [
-        "seek",
         "USB",
         "continuous playback",
         "visual lyric sync"
       ],
-      "limitation": "content call rejected planJson. Used individual case IDs and emitted references."
+      "limitation": "Escape colons in JSON extras with tools/device/plan.py. Album, media, lyrics and playback plans passed with this encoding.",
+      "seek": true
     }
   }
 }

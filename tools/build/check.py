@@ -14,6 +14,7 @@ def read(path):
 
 def links(doc):
     body = re.sub(r'^```.*?^```', '', doc.read_text(encoding='utf8'), flags=re.M | re.S)
+    body = re.sub(r"`[^`\n]*`", "", body)
     for path in re.findall(r'\[[^\]\n]+\]\(([^)\s]+)\)', body):
         if path.startswith(('#', 'https://', 'http://', 'mailto:')):
             continue
