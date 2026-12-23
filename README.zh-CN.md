@@ -22,14 +22,14 @@ python3 tools/task.py topic lyrics --lang zh-CN
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin
 python3 tools/sdk.py contract ../pulse/plugin --json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.wlxplugin
+python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 ```
 
 ## 按任务查资料
 
 | 任务 | 从这里开始 |
 | --- | --- |
-| 选模板 | [单文件](templates/minimal) · [模块化](templates/standard) · [认证与分页](templates/advanced) · [TypeScript](templates/typescript) · [播客](templates/podcast) · [LX 增强](templates/lx-enhancer) |
+| 选模板 | [标准 ZIP](templates/standard) · [精简搜索](templates/minimal) · [认证与分页](templates/advanced) · [TypeScript](templates/typescript) · [播客](templates/podcast) · [LX 增强](templates/lx-enhancer) |
 | 实现一项能力 | [专项示例](examples/recipes) · [类型](types/weilox-plugin.d.ts) · [清单](schemas/plugin.manifest.schema.json) · [完整中文指南](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md) |
 | 安装和排障 | [原生 ADB 联调](docs/zh-CN/device.md) · [51 项接口矩阵](docs/device/hooks.md) · [测试协议](docs/upstream/PLUGIN_TESTING_GUIDE.md) |
 | 中断后继续 | [短入口](AGENTS.md) · [检查点手册](docs/zh-CN/agent.md) · [任务索引](docs/index.json) |

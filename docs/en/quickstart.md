@@ -10,7 +10,7 @@ Run from the SDK root with Python 3.10 or newer. Use `py -3` on Windows. Pick a 
 python3 tools/sdk.py new standard ../pulse --id org.example.pulse
 ```
 
-The generated folder contains a test plan, agent instructions and a separate installable source directory named `plugin/`. Customize the localized name, description and allowed hosts. For a single JS file choose minimal with 3–24 lowercase letters, digits and single separating underscores. The derived ID starts with `mf_`. Compare plan.json with device preview.
+The generated folder contains a test plan, agent instructions and a separate installable source directory named `plugin/`. Customize the localized name, description and allowed hosts. All six templates use modular ZIPs. Put plugin.json at the archive root. Keep the plan and agent instructions outside the package.
 
 ## 2. Follow a track through the hooks
 
@@ -30,11 +30,11 @@ Use the complete SDK ZIP with Java 17 or [build the runtime](../../BUILD.md) in 
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin
 python3 tools/sdk.py contract ../pulse/plugin --json > ../pulse/contract.json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.wlxplugin
-python3 tools/sdk.py verify ../pulse/pulse.wlxplugin --json
+python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
+python3 tools/sdk.py verify ../pulse/pulse.zip --json
 ```
 
-Check each exit code before continuing. Review ID, version, capabilities, warnings, skipped hooks and archive SHA-256. Keep output outside the input directory. An older output can survive a failed build. For minimal, verify and import plugin.js directly. Keep full reports private and inspect them before sharing.
+Check each exit code before continuing. Review ID, version, capabilities, warnings, skipped hooks and archive SHA-256. Keep output outside the input directory. An older output can survive a failed build. Keep full reports private and inspect them before sharing.
 
 ## 4. Install and iterate
 

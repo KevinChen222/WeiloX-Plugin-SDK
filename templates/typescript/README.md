@@ -9,7 +9,7 @@ Run from the SDK distribution root. Replace the template path with your copy.
 
 ```sh
 python3 tools/sdk.py verify templates/typescript/plugin
-python3 tools/sdk.py pack templates/typescript/plugin typescript.wlxplugin
+python3 tools/sdk.py pack templates/typescript/plugin typescript.zip
 ```
 
 ## Checks / 验收

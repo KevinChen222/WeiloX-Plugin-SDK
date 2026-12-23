@@ -9,7 +9,7 @@ Run from the SDK distribution root. Replace the template path with your copy.
 
 ```sh
 python3 tools/sdk.py verify templates/podcast/plugin
-python3 tools/sdk.py pack templates/podcast/plugin podcast.wlxplugin
+python3 tools/sdk.py pack templates/podcast/plugin podcast.zip
 ```
 
 ## Checks / 验收

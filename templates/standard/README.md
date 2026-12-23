@@ -9,7 +9,7 @@ Run from the SDK distribution root. Replace the template path with your copy.
 
 ```sh
 python3 tools/sdk.py verify templates/standard/plugin
-python3 tools/sdk.py pack templates/standard/plugin standard.wlxplugin
+python3 tools/sdk.py pack templates/standard/plugin standard.zip
 ```
 
 ## Checks / 验收

@@ -9,7 +9,7 @@ Run from the SDK distribution root. Replace the template path with your copy.
 
 ```sh
 python3 tools/sdk.py verify templates/lx-enhancer/plugin
-python3 tools/sdk.py pack templates/lx-enhancer/plugin lx-enhancer.wlxplugin
+python3 tools/sdk.py pack templates/lx-enhancer/plugin lx-enhancer.zip
 ```
 
 ## Checks / 验收

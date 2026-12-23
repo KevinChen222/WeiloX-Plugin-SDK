@@ -1,3 +1,4 @@
 .weilox/
 *.wlxplugin
 node_modules/
+*.zip

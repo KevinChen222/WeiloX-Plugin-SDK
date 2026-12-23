@@ -22,14 +22,14 @@ A source checkout includes the project generator, guides, type definitions, exam
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin
 python3 tools/sdk.py contract ../pulse/plugin --json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.wlxplugin
+python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 ```
 
 ## Find what you need
 
 | Task | Start with |
 | --- | --- |
-| Pick a starting point | [Single JS](templates/minimal) · [CommonJS](templates/standard) · [Login and paging](templates/advanced) · [TypeScript](templates/typescript) · [Podcast](templates/podcast) · [LX](templates/lx-enhancer) |
+| Pick a starting point | [Standard ZIP](templates/standard) · [Search only](templates/minimal) · [Login and paging](templates/advanced) · [TypeScript](templates/typescript) · [Podcast](templates/podcast) · [LX](templates/lx-enhancer) |
 | Implement one capability | [Recipes](examples/recipes) · [Types](types/weilox-plugin.d.ts) · [Manifest](schemas/plugin.manifest.schema.json) · [Full reference](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md) |
 | Test and debug | [Native ADB](docs/en/device.md) · [Hook coverage](docs/device/hooks.md) · [Test protocol](docs/upstream/PLUGIN_TESTING_GUIDE.md) |
 | Resume a task | [Short entry](AGENTS.md) · [Checkpoint guide](docs/en/agent.md) · [Topic index](docs/index.json) |

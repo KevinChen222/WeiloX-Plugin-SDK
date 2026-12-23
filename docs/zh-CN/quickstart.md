@@ -10,7 +10,7 @@
 python3 tools/sdk.py new standard ../pulse --id org.example.pulse
 ```
 
-用 Python 3.10+。Windows 可用 `py -3`。项目目录已存在时工具会停止。生成的项目内 `plugin/` 是实际安装内容，旁边有测试计划和 Agent 短入口。先改本地化名称与描述，再检查网络白名单。单文件插件改用 `minimal` 和 3 到 24 位小写字母、数字、分隔下划线组成的标识。单文件的最终 ID 带 `mf_` 前缀，检查生成的 plan.json 和宿主预检结果。
+用 Python 3.10+。Windows 可用 `py -3`。项目目录已存在时工具会停止。生成的项目内 `plugin/` 是实际安装内容，旁边有测试计划和 Agent 短入口。先改本地化名称与描述，再检查网络白名单。六个模板统一生成模块化 ZIP。压缩包根目录必须直接包含 plugin.json，项目外层的测试计划和 Agent 文件不打包。
 
 ## 2. 跟着一首歌读代码
 
@@ -30,11 +30,11 @@ python3 tools/sdk.py new standard ../pulse --id org.example.pulse
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin --lang zh-CN
 python3 tools/sdk.py contract ../pulse/plugin --json > ../pulse/contract.json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.wlxplugin
-python3 tools/sdk.py verify ../pulse/pulse.wlxplugin --json
+python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
+python3 tools/sdk.py verify ../pulse/pulse.zip --json
 ```
 
-每步成功后再继续。检查返回的 ID、版本、能力、警告、跳过项和归档 SHA-256。输出文件必须放在源码目录外。打包失败时旧成品可能仍在，按退出码和本次摘要判断。单文件直接校验并导入 plugin.js。完整报告仅保存在本地，发布前检查文本是否包含隐私信息。
+每步成功后再继续。检查返回的 ID、版本、能力、警告、跳过项和归档 SHA-256。输出文件必须放在源码目录外。打包失败时旧成品可能仍在，按退出码和本次摘要判断。完整报告仅保存在本地，发布前检查文本是否包含隐私信息。
 
 ## 4. 安装与修改
 

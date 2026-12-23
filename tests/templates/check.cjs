@@ -16,8 +16,8 @@ global.lx = {
 function load(name) {
   const dir = path.join(base, name);
   const plan = require(path.join(dir, "plan.json"));
-  const plugin = require(path.join(dir, name === "minimal" ? "plugin.js" : "plugin/index.js"));
-  const id = name === "minimal" ? "mf_" + plugin.platform : require(path.join(dir, "plugin/plugin.json")).id;
+  const plugin = require(path.join(dir, "plugin/index.js"));
+  const id = require(path.join(dir, "plugin/plugin.json")).id;
   assert.equal(id, plan.pluginId);
   for (const step of plan.steps) {
     if (step.caseId.includes(".hook.")) assert.equal(typeof plugin[step.caseId.split(".").pop()], "function");

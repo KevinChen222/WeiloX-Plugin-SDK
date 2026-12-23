@@ -9,7 +9,7 @@ Run from the SDK distribution root. Replace the template path with your copy.
 
 ```sh
 python3 tools/sdk.py verify templates/advanced/plugin
-python3 tools/sdk.py pack templates/advanced/plugin advanced.wlxplugin
+python3 tools/sdk.py pack templates/advanced/plugin advanced.zip
 ```
 
 ## Checks / 验收

@@ -7,8 +7,8 @@
       "manifest",
       "schema"
     ],
-    "example": "templates/minimal/plugin.js",
-    "verify": "python3 tools/sdk.py verify templates/minimal/plugin.js",
+    "example": "templates/standard/plugin/plugin.json",
+    "verify": "python3 tools/sdk.py verify templates/standard/plugin",
     "onFailure": "resume",
     "en": {
       "title": "Create a plugin",

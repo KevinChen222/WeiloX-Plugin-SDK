@@ -35,9 +35,6 @@ def create(args):
         raise Failure('invalid_id', 'Choose a unique ID (2–64 ASCII letters, numbers, dot, dash, underscore)')
     pid = pid.lower()
     source = ROOT / 'templates' / args.template
-    minimal = args.template == 'minimal'
-    if minimal and (not re.fullmatch('[a-z0-9]+(?:_[a-z0-9]+)*', pid) or not 3 <= len(pid) <= 24):
-        raise Failure('invalid_platform', 'Use 3–24 lowercase letters/digits with single underscore separators')
     dest = args.path
     if dest.exists() or dest.is_symlink():
         raise Failure('exists', 'Choose a new project directory')
@@ -45,21 +42,17 @@ def create(args):
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         project = Path(tmp) / 'project'
         shutil.copytree(source, project, ignore=shutil.ignore_patterns(
-            '.weilox', '.git', 'node_modules', '.env*', '__pycache__', '*.wlxplugin'))
+            '.weilox', '.git', 'node_modules', '.env*', '__pycache__', '*.wlxplugin', '*.zip'))
         if args.template == 'typescript':
             (project / 'types').mkdir(exist_ok=True)
             shutil.copyfile(ROOT / 'types/weilox-plugin.d.ts', project / 'types/weilox-plugin.d.ts')
-        if minimal:
-            target = project / 'plugin.js'
-            target.write_text(target.read_text(encoding='utf8').replace('wx_sdk_minimal', pid), encoding='utf8')
-            pid = 'mf_' + pid
-        for file, field in [('plan.json', 'pluginId')] + ([] if minimal else [('plugin/plugin.json', 'id')]):
+        for file, field in [('plan.json', 'pluginId'), ('plugin/plugin.json', 'id')]:
             target = project / file
             data = json.loads(target.read_text(encoding='utf8'))
             data[field] = pid
             target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         project.rename(dest)
-    return dict(pluginId=pid, project=dest.name, source='plugin.js' if minimal else 'plugin')
+    return dict(pluginId=pid, project=dest.name, source='plugin')
 
 
 def java_command():
@@ -164,14 +157,16 @@ def execute(args):
             return report, 3 if version else 1
         if args.command == 'verify':
             return report, 0
-        output = args.output
+        output = args.output or args.path.resolve().with_name(args.path.resolve().name + '.zip')
+        if args.output is None and output.exists():
+            raise Failure('exists', 'Choose an explicit ZIP destination to replace an existing file')
         if not path.is_dir() or output.suffix.lower() not in ('.wlxplugin', '.zip'):
-            raise Failure('pack_arguments', 'pack requires a directory and .wlxplugin or .zip output')
+            raise Failure('pack_arguments', 'pack requires a plugin directory and a ZIP destination')
         if output.resolve().is_relative_to(args.path.resolve()) or output.is_symlink():
             raise Failure('destination', 'Write outside the source tree to a regular file')
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=output.parent) as stage:
-            package = Path(stage) / 'plugin.wlxplugin'
+            package = Path(stage) / 'plugin.zip'
             invoke(java, 'pack', path, args.lang, package)
             with zipfile.ZipFile(package) as z:
                 names = {f.relative_to(path).as_posix() for f in path.rglob('*') if f.is_file()}
@@ -199,7 +194,7 @@ def main():
             sub.add_argument('--host-version', default=MANIFEST['hostVersion'])
         sub.add_argument('path', type=Path)
         if name == 'pack':
-            sub.add_argument('output', type=Path)
+            sub.add_argument('output', type=Path, nargs='?', help='default: <source directory>.zip beside the source')
         sub.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:

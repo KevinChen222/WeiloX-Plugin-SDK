@@ -9,7 +9,7 @@ Examples, not device certification. Run blocks separately. Replace SERIAL, packa
 ```sh
 adb devices -l
 SERIAL='YOUR_SERIAL'
-FILE='./out.wlxplugin'
+FILE='./out.zip'
 D=content://com.amplayer.navidrome.debug
 P=content://com.amplayer.navidrome.plugins/v1
 ID=wx_sdk_standard
@@ -101,7 +101,7 @@ Interactive shell. For .bat use %%i. Use input redirection for bytes and exec-ou
 ```bat
 adb devices -l
 set "SERIAL=YOUR_SERIAL"
-set "FILE=out.wlxplugin"
+set "FILE=out.zip"
 for /f %i in ('py -3 -c "import uuid;print(uuid.uuid4().hex)"') do set "R=%i"
 echo %R%
 if not exist .weilox mkdir .weilox
@@ -147,7 +147,7 @@ Use cmd for binary redirection across PowerShell versions. Set FILE to a trusted
 ```powershell
 adb devices -l
 $env:SERIAL='YOUR_SERIAL'
-$env:FILE='out.wlxplugin'
+$env:FILE='out.zip'
 $env:R=[guid]::NewGuid().ToString('N')
 $env:R
 New-Item -ItemType Directory .weilox -Force | Out-Null

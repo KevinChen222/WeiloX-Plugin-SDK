@@ -1,14 +1,15 @@
 # minimal
 
-Before first install, choose a unique `platform` (3–24 lowercase ASCII letters or digits) in `plugin.js`. Use the verifier’s derived ID in `plan.json`. Keep the platform unchanged on updates. Import the verified file directly.
+Set the same unique ID in plugin/plugin.json and plan.json. Keep the ID for future updates. Package only the plugin directory.
 
-首次安装前修改 `plugin.js` 的 platform，按校验结果修改计划中的 pluginId。后续保持身份稳定，直接导入 JS 文件。
+在 plugin/plugin.json 和 plan.json 中设置同一个唯一 ID，更新时保持不变。仅打包 plugin 目录。
 
 Run from the SDK distribution root. Replace the template path with your copy.
 在 SDK 发行包根目录执行，路径替换为自己的副本。
 
 ```sh
-python3 tools/sdk.py verify templates/minimal/plugin.js
+python3 tools/sdk.py verify templates/minimal/plugin
+python3 tools/sdk.py pack templates/minimal/plugin minimal.zip
 ```
 
 ## Checks / 验收
