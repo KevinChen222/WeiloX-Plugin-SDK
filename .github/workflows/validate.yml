@@ -1,0 +1,91 @@
+name: Validate SDK and build a candidate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate SDK sources
+        run: |
+          python3 -m pip install jsonschema==4.25.1
+          python3 tools/build/check.py
+          python3 -m unittest discover -s tests/agent
+          python3 -m unittest discover -s tests/device
+          node tests/templates/check.cjs
+          (cd templates/typescript && npm ci --ignore-scripts && npm run build)
+          git diff --exit-code -- templates/typescript/plugin
+      - name: Check the exact upstream snapshot and assemble the JVM runtime
+        run: |
+          PIN=$(python3 -c 'import json; print(json.load(open("sdk-manifest.json"))["upstreamCommit"])')
+          [[ "$PIN" =~ ^[0-9a-f]{40}$ ]]
+          HOST="$RUNNER_TEMP/host"
+          git init -q "$HOST"
+          git -C "$HOST" fetch --depth=1 https://github.com/KevinChen222/WeiloX.git "$PIN"
+          git -C "$HOST" checkout --detach "$PIN"
+          python3 tools/build/sync.py "$HOST"
+          export SDK_INPUTS="$RUNNER_TEMP/classpath.txt"
+          export SDK="$PWD"
+          (cd "$HOST" && bash gradlew --no-daemon --console=plain -I "$SDK/tools/build/export.gradle" :core:plugin-runtime:exportSdkInputs)
+          python3 tools/build/runtime.py "$SDK_INPUTS"
+          python3 tools/build/dist.py
+          (cd dist && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate
+          path: dist/
+          if-no-files-found: error
+  offline:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15, ubuntu-24.04-arm, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+      - name: Check the extracted release without a host checkout
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile, subprocess, sys, platform
+          checksum, filename = Path('SHA256SUMS').read_text().split()
+          assert hashlib.sha256(Path(filename).read_bytes()).hexdigest() == checksum
+          print(platform.platform(), platform.machine())
+          with zipfile.ZipFile(filename) as z:
+              z.extractall('音乐 SDK')
+          root = Path('音乐 SDK') / Path(filename).stem
+          subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests/offline', '-v'], cwd=root, check=True)
+          PY

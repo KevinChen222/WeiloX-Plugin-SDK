@@ -1,0 +1,62 @@
+name: Propose upstream contracts
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: WeiloX branch or full commit to review
+        default: main
+        required: true
+  schedule:
+    - cron: '32 6 * * 1'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: upstream-contracts
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect changes without executing upstream code
+        id: collect
+        env:
+          UPSTREAM_REF: ${{ inputs.ref || 'main' }}
+        run: |
+          [[ "$UPSTREAM_REF" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]*$ ]]
+          HOST="$RUNNER_TEMP/host"
+          git init -q "$HOST"
+          git -C "$HOST" fetch --depth=1 https://github.com/KevinChen222/WeiloX.git "$UPSTREAM_REF"
+          SHA=$(git -C "$HOST" rev-parse FETCH_HEAD)
+          if ! git -C "$HOST" cat-file -e "$SHA:docs/PLUGIN_TESTING_GUIDE.md"; then
+            echo "Upstream lacks the testing framework. Keeping current SDK." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 tools/build/sync.py "$HOST" --commit "$SHA" --write --if-changed
+          git add -A -- sdk-manifest.json docs/upstream types/weilox-plugin.d.ts schemas/plugin.manifest.schema.json examples/upstream
+          if ! git diff --cached --quiet; then
+            echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Open a review branch
+        if: steps.collect.outputs.sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.collect.outputs.sha }}
+        run: |
+          BRANCH="sync/$SHA"
+          if ! git ls-remote --exit-code origin "refs/heads/$BRANCH"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git switch -c "$BRANCH"
+            git commit -m "Sync WeiloX contract snapshot $SHA"
+            git push origin "$BRANCH"
+          fi
+          URL=$(gh pr list --head "$BRANCH" --state all --limit 1 --json url --jq '.[0].url // empty')
+          if [[ -n "$URL" ]]; then
+            echo "$URL" >> "$GITHUB_STEP_SUMMARY"
+          elif ! gh pr create --base main --head "$BRANCH" --title "Review WeiloX contracts $SHA" --body-file .github/sync-review.md; then
+            echo "Review the branch and open the PR manually: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

@@ -83,6 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('host', nargs='?')
     parser.add_argument('--commit')
+    parser.add_argument('--if-changed', action='store_true')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     old = json.loads(MANIFEST.read_text())
@@ -94,7 +95,10 @@ def main():
         if old != manifest:
             raise SystemExit('Host differs from pinned snapshot')
         return
-    if all(old.get(k) == v for k, v in manifest.items() if k != 'upstreamCommit') and not args.commit:
+    same_sources = ({k: v['upstreamSha256'] for k, v in old['files'].items()} ==
+                    {k: v['upstreamSha256'] for k, v in manifest['files'].items()})
+    if args.if_changed and same_sources and all(old.get(k) == manifest[k] for k in
+                                                 ('hostVersion', 'runtimeTreeSha256')):
         return
     for dest in generated:
         path = ROOT / dest

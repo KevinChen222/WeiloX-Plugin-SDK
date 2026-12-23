@@ -45,3 +45,19 @@ git diff --exit-code -- templates/typescript/plugin
 Node and npm are optional for plugin authors. TypeScript uses the pinned compiler from the lockfile. Verify the generated JS separately in QuickJS. Device tests require a compatible app and explicit device authorization. Neither CI nor the offline commands connect to a phone.
 
 普通 JS 插件无需安装 Node。TypeScript 开发和样例行为检查需要 Node 和 npm。编译后的 JS 还需独立通过 QuickJS。自动构建流程不连接手机。真机联调见[中文指南](docs/zh-CN/device.md)。
+
+## Synchronization and review / 契约同步
+
+The SDK checks the public WeiloX main branch weekly. The sync workflow can also target a specific upstream branch or full SHA. It reads Git objects, skips builds without the test framework, and compares contract hashes plus the watched host trees. The sync job never runs upstream code. It can push a candidate branch and request a PR. If repository policy blocks PR creation, the job reports the review link and fails without updating main. Review the candidate and dispatch the validation workflow on that branch. Use the last successful published archive until a reviewed candidate passes.
+
+SDK 每周读取一次上游 main，也可手动指定分支或完整提交。同步仅处理来源清单允许的契约文件，保留 SDK 手写内容。权限不足时工作流会保留候选分支并在摘要里给出创建 PR 的链接。审核上游构建脚本、接口变化和迁移说明后，在候选分支上手动运行验证工作流。只有维护者确认的候选包才可作为 Release 附件发布。构建或同步失败时继续使用上一份已验证的发行包。
+
+To review locally, start from a clean SDK branch with the target object present in a separate host clone.
+
+```sh
+python3 tools/build/sync.py ../WeiloX-build --commit "$PIN" --write
+git diff --stat
+python3 tools/build/sync.py ../WeiloX-build
+```
+
+Compare upstream and SDK behavior before release. Run the same positive and negative inputs through the upstream Gradle verifier, the packaged SDK and authorized device preview. Track ID, version, capabilities, failure category and actual platform coverage. Do not infer device success from local verification. Treat incompatible changes as major releases, additive changes as minor and corrections as patches. Keep preview tags separate from stable tags.
