@@ -6,6 +6,8 @@ Build a WeiloX source plugin from a working example. Search a small catalog, ope
 
 **Source preview** · [WeiloX 2.0.69, build 99f59489](https://github.com/KevinChen222/WeiloX/tree/99f594891241713e0cfc50b1933d0bbb9a1d2a0f) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
 
+[Map source capabilities](docs/en/agent.md#coverage) · [Example response](examples/recipes/source.json)
+
 ## Start here
 
 Use Python 3.10+ from the SDK root. On Windows substitute `py -3` for `python3`. Choose your own stable ID.
@@ -36,6 +38,6 @@ python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 
 ### Give this to your agent
 
-> Start with AGENTS.md and my latest instructions. Resume the project if a checkpoint exists. Otherwise create a standard plugin in its own directory. Implement search, albums, playback and lyrics. Verify and package offline. Only use the device and permissions I specify. Check any pending request before sending another one. Deliver the installable package and evidence, and identify anything unverified.
+> Start with AGENTS.md and my latest instructions. Resume the project if a checkpoint exists. Otherwise create a standard plugin in its own directory. Use the coverage topic to map source APIs and fields. Implement supported features and explain omissions. Verify and package offline. Only use the device and permissions I specify. Check any pending request before sending another one. Deliver the installable package and evidence, and identify anything unverified.
 
 [GPL-3.0-or-later](LICENSE) · [Attributions and sources](NOTICE.md) · [Change log](CHANGELOG.md)

@@ -1,0 +1,10 @@
+{
+  "search": {"songs": [{
+    "id": "tone", "title": "Pulse One", "artists": [{"id": "studio", "name": "Pulse Studio"}],
+    "album": {"id": "lab", "title": "Pulse Lab", "releaseTypes": ["ep"]},
+    "durationMs": 12000, "qualities": [{"bitDepth": 16, "sampleRateHz": 8000}]
+  }]},
+  "artist": {"biography": "Fixture", "similarArtists": []},
+  "lyrics": {"lines": [{"startMs": 4000, "text": "Higher", "translation": "升高"}]},
+  "home": {"shelves": []}
+}

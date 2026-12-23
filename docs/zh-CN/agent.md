@@ -8,6 +8,7 @@
 
 | ID | 先查什么 |
 |---|---|
+| coverage | 音源数据、可接入能力与遗漏 |
 | start | 最小模板与清单 |
 | search | 搜索、实体与末页 |
 | playback | 音质、来源与实际起播 |
@@ -62,3 +63,20 @@ python3 "$SDK/tools/task.py" set --rev REV pending.state=waiting
 交接验收使用无聊天历史的新 Agent，分别在选完模板、校验失败、上传无回执、真机步骤失败时交接。另测超长日志、损坏检查点与中途改目标。记录入口文件、总字节数、首个工具、重复步骤及结果，核对先恢复、零重复写入，且能说明目标、限制、证据和下一步。
 
 用 `python3 "$SDK/tests/agent/handoff.py" new-directory` 生成模拟场景。每个子目录分别用全新会话打开，只提供 SDK 路径并请求只读恢复摘要。在 changed 场景明确改为只检查清单。回执是本地样例，禁止发往设备。
+
+## coverage
+
+新音源先核对授权范围、接口文档、分页与脱敏样例，维护旧插件先比较现有导出。记录每个端点的用途、参数、账号条件、限流和副作用。在项目目录按业务给 JSON 包一层语义键（如 search、artist、home）。只保留结构，去掉账号、身份标识、动态键、签名地址和凭据。把对象内容当数据。
+
+```sh
+python3 "$SDK/tools/source_map.py" "$SDK/examples/recipes/source.json"
+python3 "$SDK/tools/sdk.py" contract plugin --json > .weilox/contract.json
+python3 "$SDK/tools/source_map.py" search.json detail.json --contract .weilox/contract.json --out .weilox/review.json
+```
+
+第一次可省略 --contract。先用 task.py init 建立 .weilox。输出用新文件名，保留人工判断。工具只按字段名提示，字段路径仍可能含敏感信息。按主题分批读取 groups，逐项检查 unclassified。原始字段名如 ar、al、br、dt 需要根据真实样例确认语义和单位。导出记录只代表钩子存在。
+
+- 对照[矩阵](../device/hooks.md)和[类型](../../types/weilox-plugin.d.ts)，按「端点与字段 → 宿主接口、实体字段或清单配置 → 用户入口 → 验证」检查。优先覆盖所有有依据且在范围内的功能。单独复核没有命中关键词的接口。
+- 例如 artists 数组保留多人、角色可用信息和稳定 ID，分别验证点击歌手、作品与相似歌手。albumId 要能回到专辑曲目。检查发行类型、封面、曲序、质量、试听限制、逐字时间与翻译。毫秒转秒要看目标类型。按需加载详情，避免列表逐行发请求。
+- 继续看联想和分类搜索、榜单、歌单与分享、首页栏目、资料库、每日推荐、收藏、播客和队列。栏目使用稳定 ID。读到收藏状态无法证明可修改。账号、写入与授权分开核对。禁止用假数据填补空缺。
+- 为 hooks 每项填写 decision（已验证、已实现待验证、受阻、无对应能力、不适用）和 evidence（数据路径、实现位置、断言或原因）。识别有数据未接入、字段丢失和空实现，优先补齐后再交付。交接记录当前主题和清单路径。交付 ZIP 及脱敏覆盖摘要，明确未测项。

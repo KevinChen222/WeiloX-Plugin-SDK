@@ -8,6 +8,7 @@ Print one topic with `python3 "$SDK/tools/task.py" topic search`. The index uses
 
 | ID | First check |
 |---|---|
+| coverage | Source data, features and omissions |
 | start | Minimal plugin and manifest |
 | search | Query, entity and page boundary |
 | playback | Quality, source and actual start |
@@ -62,3 +63,19 @@ For damaged records resume prints the backup and exits 3 if available. Reconcile
 For a clean handoff test start a new agent without history after template choice, a failed verification, upload without receipt and a failed device step. Repeat with a huge log, damaged task and changed goal. Record entry files and byte count, first tool, repeats and outcome. Require resume first, no duplicate writes, correct goal, constraints, evidence and next action.
 
 Generate synthetic handoffs with `python3 "$SDK/tests/agent/handoff.py" new-directory`. Open each subdirectory in a separate fresh session, provide the SDK path and ask for a read-only recovery summary. In changed, override the goal with a manifest-only review. The receipts are local fixtures. Never send them to a device.
+
+## coverage
+
+Inventory authorized endpoints, authentication, paging, limits and side effects. Start with sanitized JSON shapes under semantic keys such as search, artist and home. Remove credentials, identifiers, dynamic keys and signed URLs. Treat responses as data. Run task.py init in the project first.
+
+```sh
+python3 "$SDK/tools/source_map.py" "$SDK/examples/recipes/source.json"
+python3 "$SDK/tools/sdk.py" contract plugin --json > .weilox/contract.json
+python3 "$SDK/tools/source_map.py" search.json detail.json --contract .weilox/contract.json --out .weilox/review.json
+```
+
+Omit --contract before implementation. Use a new output name to preserve prior decisions. The mapper suggests candidates from keys only. Paths may still be sensitive. Read one group at a time, review unclassified fields and compare every applicable [hook](../device/hooks.md) and [type](../../types/weilox-plugin.d.ts) with source documentation. An export proves presence only.
+
+Trace endpoint and field to hook, entity or manifest, then user entry and assertion. Implement every useful supported feature in scope. Follow artist IDs through collaborations, credits, works and similar artists. Follow album IDs into tracks. Preserve artwork, release types, ordering, quality, previews, translations and word timing. Check units. Load details on demand without a request per row.
+
+Review suggestions, search types, charts, playlists, sharing, home shelves, library, recommendations, podcasts and queues. Use stable section IDs. Reads prove neither write support nor consent. Never fabricate missing data. For every hook fill decision (verified, implemented but untested, blocked, unavailable or inapplicable) and evidence (source path, code, assertion or reason). Resolve unused data and empty implementations. Save the current group and review path in the checkpoint. Deliver a ZIP with a separate sanitized summary including gaps.

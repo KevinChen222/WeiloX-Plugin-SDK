@@ -6,6 +6,8 @@
 
 当前为源码预览，契约取自 [WeiloX 2.0.69 的 99f59489 提交](https://github.com/KevinChen222/WeiloX/tree/99f594891241713e0cfc50b1933d0bbb9a1d2a0f)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
 
+[先做音源能力映射](docs/zh-CN/agent.md#coverage) · [脱敏返回示例](examples/recipes/source.json)
+
 ## 创建第一个插件
 
 在 SDK 根目录运行。使用 Python 3.10 及以上版本，Windows 可将 `python3` 换成 `py -3`。把示例 ID 换成自己的唯一标识，首次安装后保持不变。
@@ -36,6 +38,6 @@ python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 
 ## 给 Agent 的起手提示
 
-> 先读 AGENTS.md 和我的最新要求。有检查点就核对后继续，否则在独立目录从 standard 模板开始。实现搜索、专辑、播放和歌词，先离线验证并打包。仅在我指定的设备和授权范围内联调。遇到中断先查原请求，避免重复安装或写入。交付安装包、验证证据和未覆盖项。
+> 先读 AGENTS.md 和我的最新要求。有检查点就核对后继续，否则在独立目录从 standard 模板开始。先按 coverage 主题盘点音源 API 与返回字段，尽量实现全部有数据支持的能力，逐项说明未利用的数据和原因。先离线验证并打包。仅在我指定的设备和授权范围内联调。遇到中断先查原请求，避免重复安装或写入。交付安装包、验证证据和未覆盖项。
 
 [GPL-3.0-or-later](LICENSE) · [许可与来源](NOTICE.md) · [变更记录](CHANGELOG.md)

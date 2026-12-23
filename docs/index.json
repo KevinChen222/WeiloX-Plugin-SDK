@@ -157,5 +157,29 @@
       "path": "docs/zh-CN/agent.md",
       "anchor": "resume"
     }
+  },
+  "coverage": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "mapping",
+      "source",
+      "API",
+      "coverage",
+      "音源",
+      "映射"
+    ],
+    "example": "examples/recipes/source.json",
+    "verify": "python3 tools/source_map.py examples/recipes/source.json",
+    "onFailure": "diagnose",
+    "en": {
+      "path": "docs/en/agent.md",
+      "title": "Map source data to WeiloX",
+      "anchor": "coverage"
+    },
+    "zh-CN": {
+      "path": "docs/zh-CN/agent.md",
+      "title": "音源 API 与宿主能力映射",
+      "anchor": "coverage"
+    }
   }
 }
