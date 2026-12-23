@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "planId": "lx-enhancer_smoke",
+  "pluginId": "wx_sdk_lx_enhancer",
+  "stopOnFirstFailure": true,
+  "maxHttpRequests": 4,
+  "steps": [
+    {
+      "stepId": "manifest",
+      "caseId": "contract.lx.manifest"
+    },
+    {
+      "stepId": "url",
+      "caseId": "contract.lx.musicUrl"
+    }
+  ]
+}

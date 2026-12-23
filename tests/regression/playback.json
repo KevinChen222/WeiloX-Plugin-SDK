@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "wx_sdk_standard",
+  "planId": "audible-playback",
+  "restorePlaybackContext": true,
+  "stopOnFirstFailure": true,
+  "maxHttpRequests": 12,
+  "steps": [
+    {"stepId":"search","caseId":"runtime.hook.search","params":{"query":"Pulse","type":"music","page":"1"},"outputRefAlias":"song","assertions":[{"field":"entityCount","operator":"gte","expected":"1"}]},
+    {"stepId":"play","caseId":"runtime.playback.e2e","inputRefBindings":{"entityRef":"song"},"params":{"seekTargetMs":"4000","verifyLyricsSync":"true","verifyPauseResume":"true"}}
+  ]
+}

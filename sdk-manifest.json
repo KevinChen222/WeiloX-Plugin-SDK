@@ -1,0 +1,110 @@
+{
+  "sdkVersion": "0.1.0-rc.1",
+  "upstream": "KevinChen222/WeiloX",
+  "upstreamCommit": "99f594891241713e0cfc50b1933d0bbb9a1d2a0f",
+  "hostVersion": "2.0.69",
+  "automationProtocol": 1,
+  "testSchema": 1,
+  "pluginSchema": 1,
+  "java": 17,
+  "python": "3.10+",
+  "runtimeInventory": "tools/runtime/runtime.json",
+  "runtimeTreeSha256": "bdcdfc9f4aeee2331661f9b7d0e8de44d845a4ae7908a8b381bff0b4bcd98b84",
+  "files": {
+    "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
+      "source": "docs/ADB_AUTOMATION_GUIDE.md",
+      "upstreamSha256": "889861905e1a580386379858c1faaf8aa7b9586a3db5027a28a41696dcd4b84a",
+      "sha256": "58d5cd0675a6b6c14525f12f2468e89e065292e63a727717de6b13823e916fc5"
+    },
+    "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
+      "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
+      "upstreamSha256": "d6c93490383ccbfa146030facc7351d5031da4ad8b8fa784bd2bc4889c6d1985",
+      "sha256": "cb447bc596ee0894b6de409d8c57843e79263e2855435d5d693250f042b0c5cf"
+    },
+    "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
+      "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
+      "upstreamSha256": "b19b9a333711023389f9f8497df27b4d7729d4e3ec0f24a7600cb8e93528f918",
+      "sha256": "54ee9cb7ec98c45e221fed1042aaf299496006eb636088df60b089e85587a039"
+    },
+    "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
+      "source": "docs/PLUGIN_TESTING_GUIDE.md",
+      "upstreamSha256": "41175eec74b43cf1d793742767ddb17f22078674f3d9482ca1b309764b8a0c9f",
+      "sha256": "dab16c4b59c343d7d8e7c3f933cad299a888cbe8f5447d7b3dd1c4d5af5eb897"
+    },
+    "examples/upstream/demo-plugin-pkg/icon.png": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",
+      "upstreamSha256": "6495f54fac1396bb5edeadf76f361eaf66750f06b289b1ac1f3773eabede8e13",
+      "sha256": "6495f54fac1396bb5edeadf76f361eaf66750f06b289b1ac1f3773eabede8e13"
+    },
+    "examples/upstream/demo-plugin-pkg/locales/en.json": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/locales/en.json",
+      "upstreamSha256": "7a80d082da74a5fdffd31c0a9d07aecf55a150b49178ad4b1c79a87f9f8f0354",
+      "sha256": "7a80d082da74a5fdffd31c0a9d07aecf55a150b49178ad4b1c79a87f9f8f0354"
+    },
+    "examples/upstream/demo-plugin-pkg/locales/zh-CN.json": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/locales/zh-CN.json",
+      "upstreamSha256": "558cb46fa5a8f5d3d0bd74e1588bcd63e336c3152150dd65590a32bc83e2fc8a",
+      "sha256": "558cb46fa5a8f5d3d0bd74e1588bcd63e336c3152150dd65590a32bc83e2fc8a"
+    },
+    "examples/upstream/demo-plugin-pkg/plugin.json": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/plugin.json",
+      "upstreamSha256": "c01b50b11498280b7eed8e5c63f4c05c1f6eac743d2ff8d9be59808ebdc72456",
+      "sha256": "2bc237d28ebb3937c17f2e5d991a649765e61c1d14f0da4887695f60f9b3f529"
+    },
+    "examples/upstream/demo-plugin-pkg/src/auth.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/auth.js",
+      "upstreamSha256": "3107c4b7190e4244594af8ee88108c68877b6ddf6bc044eba98c4bff7aabe123",
+      "sha256": "3107c4b7190e4244594af8ee88108c68877b6ddf6bc044eba98c4bff7aabe123"
+    },
+    "examples/upstream/demo-plugin-pkg/src/catalog.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/catalog.js",
+      "upstreamSha256": "a99c7a5e59fc2f943e03ebf3459434a1cfa8d9340965a906b4d77173d9f15b07",
+      "sha256": "a99c7a5e59fc2f943e03ebf3459434a1cfa8d9340965a906b4d77173d9f15b07"
+    },
+    "examples/upstream/demo-plugin-pkg/src/data.json": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/data.json",
+      "upstreamSha256": "de8682f9d1537e25ee69899eed1d2ba388b9b27e42ab59a85b53bd659a6cf0e4",
+      "sha256": "de8682f9d1537e25ee69899eed1d2ba388b9b27e42ab59a85b53bd659a6cf0e4"
+    },
+    "examples/upstream/demo-plugin-pkg/src/index.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/index.js",
+      "upstreamSha256": "e4355e63741d359c3dcc11b8854b3a332d78a495e189b7a13ad8c5bbce61115b",
+      "sha256": "194539dbba3b84ea1c3536e51071c6a86714d9b95406b857198972fa8437c184"
+    },
+    "examples/upstream/demo-plugin-pkg/src/library.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/library.js",
+      "upstreamSha256": "767c75b8186ffa70566a8a5543aced7a36288c81714b982972e3f7643cca615a",
+      "sha256": "767c75b8186ffa70566a8a5543aced7a36288c81714b982972e3f7643cca615a"
+    },
+    "examples/upstream/demo-plugin-pkg/src/lyrics.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/lyrics.js",
+      "upstreamSha256": "2bb4ddfee45c56cc30a140e02d24ce76785ea2852b428addd1c5c9e3cd4f28c1",
+      "sha256": "2bb4ddfee45c56cc30a140e02d24ce76785ea2852b428addd1c5c9e3cd4f28c1"
+    },
+    "examples/upstream/demo-plugin-pkg/src/playback.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/playback.js",
+      "upstreamSha256": "d0a35b792739565a368bd6153cc5b80194d5879664046c6f1a3771405caa873a",
+      "sha256": "d0a35b792739565a368bd6153cc5b80194d5879664046c6f1a3771405caa873a"
+    },
+    "examples/upstream/demo-plugin-pkg/src/podcast.js": {
+      "source": "docs/plugin-sdk/demo-plugin-pkg/src/podcast.js",
+      "upstreamSha256": "8c81f0bb47876100dd5e7374a1a6eb3aae549178559a663a1fedae75087f6bc7",
+      "sha256": "8c81f0bb47876100dd5e7374a1a6eb3aae549178559a663a1fedae75087f6bc7"
+    },
+    "examples/upstream/demo-plugin.js": {
+      "source": "docs/plugin-sdk/demo-plugin.js",
+      "upstreamSha256": "326d789be7e2e2856d1d9003595ff46adb508d9e742b17646764ec63ed347bdb",
+      "sha256": "56bfec6292d75203fc58df83820dbecf74e59f9beb4d276e5fc2b8fa04c0bec5"
+    },
+    "schemas/plugin.manifest.schema.json": {
+      "source": "docs/plugin-sdk/plugin.manifest.schema.json",
+      "upstreamSha256": "5bccc0540b89c17f409308611a112b413e98365576a6d79a937cf36b85569301",
+      "sha256": "5bccc0540b89c17f409308611a112b413e98365576a6d79a937cf36b85569301"
+    },
+    "types/weilox-plugin.d.ts": {
+      "source": "docs/plugin-sdk/weilox-plugin.d.ts",
+      "upstreamSha256": "cba0f867ce305079bd19ea303ae705a072ad169330cdd9687bce879cbdf712ea",
+      "sha256": "cba0f867ce305079bd19ea303ae705a072ad169330cdd9687bce879cbdf712ea"
+    }
+  }
+}

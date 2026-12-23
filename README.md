@@ -1,0 +1,41 @@
+# WeiloX Plugin SDK
+
+[简体中文](README.zh-CN.md) · [Quickstart](docs/en/quickstart.md) · [Device guide](docs/en/device.md) · [Compatibility](compatibility.json)
+
+Build a WeiloX source plugin from a working example. Search a small catalog, open an album and play a 12-second synthetic tune with timed lyrics. No account is needed for the sample.
+
+**Source preview** · [WeiloX 2.0.69, build 99f59489](https://github.com/KevinChen222/WeiloX/tree/99f594891241713e0cfc50b1933d0bbb9a1d2a0f) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
+
+## Start here
+
+Use Python 3.10+ from the SDK root. On Windows substitute `py -3` for `python3`. Choose your own stable ID.
+
+```sh
+python3 tools/sdk.py new standard ../pulse --id org.example.pulse
+python3 tools/task.py topic lyrics --lang en
+```
+
+Edit `../pulse/plugin/index.js`. For example, change the second lyric and keep its 4,000 ms timestamp.
+
+A source checkout includes the project generator, guides, type definitions, examples and tests. QuickJS commands need Java 17 and the matching runtime. Use the complete ZIP from [Releases](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases) when available or [build the runtime](BUILD.md). GitHub’s automated source archives omit the binaries.
+
+```sh
+python3 tools/sdk.py verify ../pulse/plugin
+python3 tools/sdk.py contract ../pulse/plugin --json
+python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.wlxplugin
+```
+
+## Find what you need
+
+| Task | Start with |
+| --- | --- |
+| Pick a starting point | [Single JS](templates/minimal) · [CommonJS](templates/standard) · [Login and paging](templates/advanced) · [TypeScript](templates/typescript) · [Podcast](templates/podcast) · [LX](templates/lx-enhancer) |
+| Implement one capability | [Recipes](examples/recipes) · [Types](types/weilox-plugin.d.ts) · [Manifest](schemas/plugin.manifest.schema.json) · [Full reference](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md) |
+| Test and debug | [Native ADB](docs/en/device.md) · [Hook coverage](docs/device/hooks.md) · [Test protocol](docs/upstream/PLUGIN_TESTING_GUIDE.md) |
+| Resume a task | [Short entry](AGENTS.md) · [Checkpoint guide](docs/en/agent.md) · [Topic index](docs/index.json) |
+
+### Give this to your agent
+
+> Start with AGENTS.md and my latest instructions. Resume the project if a checkpoint exists. Otherwise create a standard plugin in its own directory. Implement search, albums, playback and lyrics. Verify and package offline. Only use the device and permissions I specify. Check any pending request before sending another one. Deliver the installable package and evidence, and identify anything unverified.
+
+[GPL-3.0-or-later](LICENSE) · [Attributions and sources](NOTICE.md) · [Change log](CHANGELOG.md)

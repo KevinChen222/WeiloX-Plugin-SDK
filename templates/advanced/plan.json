@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "planId": "advanced_smoke",
+  "pluginId": "wx_sdk_advanced",
+  "stopOnFirstFailure": true,
+  "maxHttpRequests": 4,
+  "steps": [
+    {
+      "stepId": "manifest",
+      "caseId": "contract.manifest"
+    },
+    {
+      "stepId": "export",
+      "caseId": "contract.hook.search"
+    },
+    {
+      "stepId": "auth",
+      "caseId": "runtime.hook.getAuthStatus"
+    },
+    {
+      "stepId": "search",
+      "caseId": "runtime.hook.search",
+      "params": {
+        "query": "Pulse",
+        "type": "music",
+        "page": "1"
+      },
+      "assertions": [
+        {
+          "field": "entityCount",
+          "operator": "gte",
+          "expected": "1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.weilox/
+__pycache__/
+*.py[cod]
+*.wlxplugin
+.env*
+tools/runtime/
+dist/
+node_modules/
+.DS_Store

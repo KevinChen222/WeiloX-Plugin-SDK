@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "wx_sdk_advanced",
+  "name": "Pulse Advanced",
+  "version": "1.0.0",
+  "kind": "primary",
+  "main": "index.js",
+  "minHostVersion": "2.0.69",
+  "networkPolicy": {
+    "allowedHosts": [
+      "example.invalid"
+    ],
+    "allowPrivateNetwork": false
+  },
+  "supportedSearchType": [
+    "music"
+  ],
+  "userVariables": [
+    {
+      "key": "demoState",
+      "name": "Fixture session",
+      "type": "select",
+      "options": [
+        "guest",
+        "active",
+        "expired",
+        "limited"
+      ]
+    },
+    {
+      "key": "reverse",
+      "name": "Reverse shelves",
+      "type": "boolean"
+    }
+  ],
+  "requestPolicy": {
+    "maxConcurrentRequests": 1,
+    "minRequestIntervalMs": 500,
+    "respectRetryAfter": true
+  }
+}

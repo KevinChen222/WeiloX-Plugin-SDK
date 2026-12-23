@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "wx_sdk_standard",
+  "name": "@i18n:plugin.name",
+  "version": "1.0.0",
+  "kind": "primary",
+  "main": "index.js",
+  "minHostVersion": "2.0.69",
+  "networkPolicy": {
+    "allowedHosts": [
+      "raw.githubusercontent.com"
+    ],
+    "allowPrivateNetwork": false
+  },
+  "supportedSearchType": [
+    "music",
+    "album",
+    "artist"
+  ],
+  "description": "plugin.description",
+  "icon": "icon.png"
+}

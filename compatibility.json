@@ -1,0 +1,22 @@
+{
+  "sdkVersion": "0.1.0-rc.1",
+  "stage": "source-preview",
+  "hostVersion": "2.0.69",
+  "upstreamCommit": "99f594891241713e0cfc50b1933d0bbb9a1d2a0f",
+  "offline": {
+    "requires": ["Python >=3.10", "Java 17", "matching tools/runtime"],
+    "localSmoke": ["linux_x64"],
+    "pendingCleanRoom": ["linux_x64", "windows_x64", "macos_aarch64", "linux_aarch64", "macos_x64"]
+  },
+  "device": {
+    "versionAloneSufficient": false,
+    "protocolVersion": 1,
+    "manualImport": "Check each manifest and minHostVersion",
+    "install": {"authority": "com.amplayer.navidrome.plugins", "requires": ["plugin_install"]},
+    "test": {"discover": "/v1/tools", "requires": ["plugin_test_read", "plugin.test.catalog", "plugin.test.schema", "plugin.test.run"]},
+    "playback": {"alsoRequires": ["plugin_test_playback", "runtime.playback.e2e"]},
+    "integration": {"alsoRequires": ["ui_read_nav"]},
+    "fallback": "Offline checks and manual import where supported",
+    "validatedTransports": []
+  }
+}

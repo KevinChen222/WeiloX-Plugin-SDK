@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "planId": "podcast_smoke",
+  "pluginId": "wx_sdk_podcast",
+  "stopOnFirstFailure": true,
+  "maxHttpRequests": 4,
+  "steps": [
+    {
+      "stepId": "manifest",
+      "caseId": "contract.manifest"
+    },
+    {
+      "stepId": "export",
+      "caseId": "contract.hook.search"
+    },
+    {
+      "stepId": "search",
+      "caseId": "runtime.hook.search",
+      "params": {
+        "query": "Pulse",
+        "type": "podcast",
+        "page": "1"
+      },
+      "assertions": [
+        {
+          "field": "entityCount",
+          "operator": "gte",
+          "expected": "1"
+        }
+      ]
+    }
+  ]
+}

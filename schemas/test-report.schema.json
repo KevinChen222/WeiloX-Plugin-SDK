@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"PluginTestRunReport v1 (inner report, extensible)",
+  "type":"object",
+  "required":["requestId","runId","pluginId","status","startedAtEpochMs"],
+  "properties":{
+    "protocolVersion":{"const":1},
+    "requestId":{"type":"string"},"runId":{"type":"string"},"pluginId":{"type":"string"},
+    "status":{"enum":["running","succeeded","failed","cancelled","partial"]},
+    "startedAtEpochMs":{"type":"integer"},
+    "totalSteps":{"type":"integer","minimum":0},
+    "steps":{"type":"array","items":{
+      "type":"object","required":["requestId","runId","stepId","caseId","pluginId","layer","status"],
+      "properties":{
+        "requestId":{"type":"string"},"runId":{"type":"string"},"stepId":{"type":"string"},
+        "caseId":{"type":"string"},"pluginId":{"type":"string"},
+        "layer":{"enum":["contract","runtime","integration"]},
+        "status":{"enum":["passed","failed","skipped","blocked","cancelled"]},
+        "durationMs":{"type":"integer","minimum":0},"cacheHit":{"type":["boolean","null"]},
+        "httpRequestCount":{"type":"integer","minimum":0},"entityCount":{"type":["integer","null"]}
+      }
+    }}
+  }
+}

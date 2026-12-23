@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private WeiloX SDK checkpoint",
+  "type": "object",
+  "required": [
+    "goal",
+    "accept",
+    "scope",
+    "next",
+    "plugin",
+    "limits",
+    "changes",
+    "evidence",
+    "failed",
+    "skipped",
+    "decisions",
+    "blocked",
+    "sdk",
+    "host",
+    "topic",
+    "stage",
+    "sha256",
+    "report",
+    "pending"
+  ],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1
+    },
+    "accept": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1
+    },
+    "next": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1
+    },
+    "plugin": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "limits": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "changes": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "evidence": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "failed": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "skipped": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "decisions": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "blocked": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 0
+    },
+    "sdk": {
+      "type": "string",
+      "maxLength": 48,
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "maxLength": 48,
+      "minLength": 1
+    },
+    "topic": {
+      "type": "string",
+      "maxLength": 48,
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "maxLength": 48,
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 0,
+      "pattern": "^([a-f0-9]{64})?$"
+    },
+    "report": {
+      "type": "string",
+      "maxLength": 180,
+      "minLength": 0,
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*[:\\\\]).*$"
+    },
+    "pending": {
+      "type": "object",
+      "required": [
+        "operation",
+        "requestId",
+        "lookup",
+        "state"
+      ],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 0
+        },
+        "requestId": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "lookup": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 16,
+          "minLength": 1,
+          "enum": [
+            "none",
+            "prepared",
+            "waiting",
+            "unknown",
+            "confirmation"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

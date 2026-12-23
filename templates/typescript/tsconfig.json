@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmitOnError": true,
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "types": [],
+    "module": "CommonJS",
+    "paths": { "weilox-plugin": ["./types/weilox-plugin.d.ts", "../../types/weilox-plugin.d.ts"] },
+    "rootDir": "src",
+    "outDir": "plugin"
+  },
+  "include": ["src/*.ts"]
+}

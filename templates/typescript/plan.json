@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "planId": "typescript_smoke",
+  "pluginId": "wx_sdk_typescript",
+  "stopOnFirstFailure": true,
+  "maxHttpRequests": 4,
+  "steps": [
+    {
+      "stepId": "manifest",
+      "caseId": "contract.manifest"
+    },
+    {
+      "stepId": "export",
+      "caseId": "contract.hook.search"
+    },
+    {
+      "stepId": "search",
+      "caseId": "runtime.hook.search",
+      "params": {
+        "query": "Pulse",
+        "type": "music",
+        "page": "1"
+      },
+      "assertions": [
+        {
+          "field": "entityCount",
+          "operator": "gte",
+          "expected": "1"
+        }
+      ]
+    }
+  ]
+}

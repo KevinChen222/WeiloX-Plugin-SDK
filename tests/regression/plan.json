@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "wx_sdk_standard",
+  "planId": "album-lyrics",
+  "maxHttpRequests": 12,
+  "stopOnFirstFailure": true,
+  "steps": [
+    {"stepId":"search","caseId":"runtime.hook.search","params":{"query":"Pulse","type":"album","page":"1"},"outputRefAlias":"album","assertions":[{"field":"entityCount","operator":"gte","expected":"1"}]},
+    {"stepId":"tracks","caseId":"runtime.hook.getAlbumInfo","inputRefBindings":{"entityRef":"album"},"outputRefAlias":"song","assertions":[{"field":"entityCount","operator":"gte","expected":"1"}]},
+    {"stepId":"media","caseId":"runtime.hook.getMediaSource","inputRefBindings":{"entityRef":"song"},"params":{"quality":"standard"}},
+    {"stepId":"lyrics","caseId":"runtime.lyrics.parse","inputRefBindings":{"entityRef":"song"}}
+  ]
+}

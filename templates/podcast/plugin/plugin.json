@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "wx_sdk_podcast",
+  "name": "Pulse Podcast",
+  "version": "1.0.0",
+  "kind": "primary",
+  "main": "index.js",
+  "minHostVersion": "2.0.69",
+  "networkPolicy": {
+    "allowedHosts": [
+      "raw.githubusercontent.com"
+    ],
+    "allowPrivateNetwork": false
+  },
+  "supportedSearchType": [
+    "podcast",
+    "podcast_episode"
+  ]
+}

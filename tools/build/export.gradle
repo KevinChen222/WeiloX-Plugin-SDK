@@ -1,0 +1,13 @@
+// Applied only to a checkout of the pinned upstream commit.
+gradle.projectsEvaluated {
+    if (!gradle.rootProject.findProject(':core:plugin-runtime')) return
+    def runtime = gradle.rootProject.project(':core:plugin-runtime')
+    runtime.tasks.register('exportSdkInputs') {
+        def verify = runtime.tasks.named('verifyPluginScript').get()
+        dependsOn verify.taskDependencies.getDependencies(verify)
+        doLast {
+            new File(System.getenv('SDK_INPUTS')).text = verify.classpath.files.findAll { it.exists() }.join('\n')
+            new File(System.getenv('SDK_INPUTS')).append('\n' + runtime.configurations.quickjsHostNative.singleFile)
+        }
+    }
+}

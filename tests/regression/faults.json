@@ -1,0 +1,13 @@
+[
+  {"fault":"wrong_field_type","change":"Set plugin.json schemaVersion to the string bad","expect":"Reject before install. Restore integer 1 and rerun verify."},
+  {"fault":"invalid_module","change":"Use require('./missing') in index.js","expect":"Reject load. Restore ./catalog and recheck the package."},
+  {"fault":"repeated_end","change":"Return page 1 again on page 2","expect":"A page 2 search assertion entityCount eq 0 must fail."},
+  {"fault":"empty_lyrics","change":"Return null from getLyric","expect":"No timed lines. Inspect runtime.lyrics.parse and require three lines for Pulse before acceptance."},
+  {"fault":"expired_account","change":"Mock AUTH_EXPIRED on first lookup","expect":"Stop further calls. Request manual login."},
+  {"fault":"timeout","change":"Simulate provider timeout after dispatch","expect":"Query original request. Leave unverified if missing."},
+  {"fault":"throttle","change":"Mock HTTP 429 with Retry-After","expect":"Respect full cooldown. No retry loop."},
+  {"fault":"decoder","change":"Point test stream at a controlled non-audio file","expect":"Resolution may succeed. Playback must not pass."},
+  {"fault":"old_cache","change":"Change title twice without changing version","expect":"Verify new digest and unique search hit after each reload."},
+  {"fault":"interrupted_install","change":"Simulate truncated package in an isolated mock","expect":"No success. Check previous installation before retry."},
+  {"fault":"lost_receipt","change":"Discard install response in mock","expect":"Query install result by original ID and inspect. Never resend blindly."}
+]

@@ -1,0 +1,161 @@
+{
+  "start": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "new",
+      "id",
+      "manifest",
+      "schema"
+    ],
+    "example": "templates/minimal/plugin.js",
+    "verify": "python3 tools/sdk.py verify templates/minimal/plugin.js",
+    "onFailure": "resume",
+    "en": {
+      "title": "Create a plugin",
+      "path": "docs/en/agent.md",
+      "anchor": "start"
+    },
+    "zh-CN": {
+      "title": "新建 插件 身份 清单",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "start"
+    }
+  },
+  "search": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "search",
+      "getAlbumInfo",
+      "page"
+    ],
+    "example": "templates/standard/plugin/index.js",
+    "verify": "python3 tools/sdk.py verify templates/standard/plugin",
+    "onFailure": "diagnose",
+    "en": {
+      "title": "Find songs",
+      "path": "docs/en/agent.md",
+      "anchor": "search"
+    },
+    "zh-CN": {
+      "title": "搜索 末页 专辑",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "search"
+    },
+    "hook": "search",
+    "fixtureTest": "node tests/templates/check.cjs"
+  },
+  "playback": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "getMediaSource",
+      "quality"
+    ],
+    "example": "templates/standard/plugin/index.js",
+    "verify": "python3 tools/sdk.py verify templates/standard/plugin",
+    "onFailure": "diagnose",
+    "en": {
+      "title": "Resolve audio",
+      "path": "docs/en/agent.md",
+      "anchor": "playback"
+    },
+    "zh-CN": {
+      "title": "播放 音质 起播",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "playback"
+    },
+    "hook": "getMediaSource",
+    "fixtureTest": "node tests/templates/check.cjs"
+  },
+  "lyrics": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "getLyric",
+      "lines",
+      "startMs"
+    ],
+    "example": "templates/standard/plugin/index.js",
+    "verify": "python3 tools/sdk.py verify templates/standard/plugin",
+    "onFailure": "diagnose",
+    "en": {
+      "title": "Check timed lyrics",
+      "path": "docs/en/agent.md",
+      "anchor": "lyrics"
+    },
+    "zh-CN": {
+      "title": "歌词 时间轴",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "lyrics"
+    },
+    "hook": "getLyric",
+    "fixtureTest": "node tests/templates/check.cjs"
+  },
+  "install": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "adb",
+      "preview",
+      "result",
+      "install"
+    ],
+    "example": "docs/device/commands.md",
+    "verify": "adb devices -l",
+    "onFailure": "resume",
+    "en": {
+      "title": "Install or update",
+      "path": "docs/en/agent.md",
+      "anchor": "install",
+      "guide": "docs/en/device.md"
+    },
+    "zh-CN": {
+      "title": "安装 热更新 预检",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "install",
+      "guide": "docs/zh-CN/device.md"
+    }
+  },
+  "diagnose": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "logs",
+      "trace",
+      "shots",
+      "video"
+    ],
+    "example": "tests/smoke/plan.json",
+    "verify": "adb devices -l",
+    "onFailure": "resume",
+    "en": {
+      "title": "Inspect a failure",
+      "path": "docs/en/agent.md",
+      "anchor": "diagnose",
+      "guide": "docs/en/device.md"
+    },
+    "zh-CN": {
+      "title": "日志 截图 录屏 诊断",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "diagnose",
+      "guide": "docs/zh-CN/device.md"
+    }
+  },
+  "resume": {
+    "hostVersion": "2.0.69",
+    "keywords": [
+      "checkpoint",
+      "restore",
+      "pending"
+    ],
+    "example": "tests/agent/test_task.py",
+    "verify": "python3 -m unittest discover -s tests/agent",
+    "onFailure": "diagnose",
+    "en": {
+      "title": "Resume a task",
+      "path": "docs/en/agent.md",
+      "anchor": "resume"
+    },
+    "zh-CN": {
+      "title": "进度 中断 恢复 回执",
+      "path": "docs/zh-CN/agent.md",
+      "anchor": "resume"
+    }
+  }
+}
