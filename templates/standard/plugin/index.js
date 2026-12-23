@@ -4,6 +4,9 @@ const { artist, album, music, pageOf } = require("./catalog");
 const url = "https://raw.githubusercontent.com/KevinChen222/WeiloX-Plugin-SDK/main/examples/recipes/tone.wav";
 
 module.exports = {
+  getHomeSections() {
+    return { replaceDefault: true, heroItems: [{ ...album, itemType: "album" }], sections: [] };
+  },
   search(query, page = 1, type = "music") {
     return pageOf({ music, album, artist }[type], page, query);
   },

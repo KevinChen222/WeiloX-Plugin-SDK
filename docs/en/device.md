@@ -5,6 +5,8 @@
 <a id="install"></a>
 ## Connect, preview and update
 
+For manual authorization, select a duration at the top of ADB Test Session and start the session first. Then enable individual scopes below. Inactive sessions disable these switches. Restarting resets grants to UI read and navigation.
+
 1. Start in the SDK root with a verified standard package named out.zip. Replace wx_sdk_standard in commands and local plan copies if you changed the ID. Record package SHA-256, version, changes, target alias, original session and player state. Keep raw evidence in a private .weilox directory.
 2. Install Platform Tools. Authorize this computer over USB or use `adb pair IP:PAIR_PORT` with the interactive pairing code followed by `adb connect IP:CONNECT_PORT`. Choose the specified device in `adb devices -l` with status device. Distinguish emulators, USB and wireless connections. Two transports may be the same phone. Stop if ambiguous.
 3. Use ordinary shell UID 2000. Inspect capabilities and session_status. If the provider is absent check the build and package name, then fall back to offline tools and manual import. Wait for the user to unlock, foreground or log in. Reuse an active grant. Settings → System → ADB Test Session controls access. Automatic start requires an unlocked foreground app and prior approval covering scopes and plugin IDs. Request plugin_install for installation and plugin_test_read for tests. Never automate consent or expand a grant.

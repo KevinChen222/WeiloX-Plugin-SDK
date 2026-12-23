@@ -185,3 +185,21 @@ py -3 tools/device/plan.py $env:SERIAL "s-$env:R" tests/smoke/plan.json ".weilox
 py -3 tools/device/report.py ".weilox/$env:R-raw.txt" ".weilox/$env:R-safe" --request "s-$env:R" --plan tests/smoke/plan.json
 adb -s $env:SERIAL shell content call --uri $D --method invoke --arg plugin.test.result --extra "requestId:s:r-$env:R" --extra "targetRequestId:s:s-$env:R"
 ```
+
+## Android rejecting planJson / Android 拒绝 JSON 参数
+
+On SM-S926U, content call returned “Binding not well formed” for JSON containing colons. Check the original request first. The standard ZIP also exposes the album through its home hero. From Bash or zsh with D, SERIAL and ID set above, issue each step separately. Use fresh request IDs and replace ALBUM_REF and SONG_REF with the corresponding emittedEntityRefs from this session. Do not reuse references across plugins or accounts.
+
+三星实测出现上述错误时先查原请求。按下面的顺序单独调用，使用新的请求编号。确认首页首项是专辑后，取其引用替换 ALBUM_REF。专辑应为 lab 且有一首曲目，再取该曲目引用替换 SONG_REF。不要把搜索到的歌曲引用当成专辑。每次检查步骤状态和实际条数。最后一行会真实播放，须另外授权。
+
+```sh
+run_case() {
+  adb -s "$SERIAL" shell content call --uri "$D" --method invoke --arg plugin.test.run \
+    --extra "requestId:s:$1" --extra "pluginId:s:$ID" --extra "caseId:s:$2" --extra "$3"
+}
+run_case "search-$R" runtime.hook.search query:s:Pulse
+run_case "home-$R" runtime.hook.getHomeSections query:s:Pulse
+run_case "album-$R" runtime.hook.getAlbumInfo entityRef:s:ALBUM_REF
+run_case "lyrics-$R" runtime.lyrics.parse entityRef:s:SONG_REF
+run_case "play-$R" runtime.playback.e2e entityRef:s:SONG_REF
+```

@@ -4,19 +4,83 @@
   "hostVersion": "2.0.69",
   "upstreamCommit": "99f594891241713e0cfc50b1933d0bbb9a1d2a0f",
   "offline": {
-    "requires": ["Python >=3.10", "Java 17", "matching tools/runtime"],
-    "localSmoke": ["linux_x64"],
-    "pendingCleanRoom": ["linux_x64", "windows_x64", "macos_aarch64", "linux_aarch64", "macos_x64"]
+    "requires": [
+      "Python >=3.10",
+      "Java 17",
+      "matching tools/runtime"
+    ],
+    "localSmoke": [
+      "linux_x64"
+    ],
+    "pendingCleanRoom": [
+      "linux_x64",
+      "windows_x64",
+      "macos_aarch64",
+      "linux_aarch64",
+      "macos_x64"
+    ]
   },
   "device": {
     "versionAloneSufficient": false,
     "protocolVersion": 1,
     "manualImport": "Check each manifest and minHostVersion",
-    "install": {"authority": "com.amplayer.navidrome.plugins", "requires": ["plugin_install"]},
-    "test": {"discover": "/v1/tools", "requires": ["plugin_test_read", "plugin.test.catalog", "plugin.test.schema", "plugin.test.run"]},
-    "playback": {"alsoRequires": ["plugin_test_playback", "runtime.playback.e2e"]},
-    "integration": {"alsoRequires": ["ui_read_nav"]},
+    "install": {
+      "authority": "com.amplayer.navidrome.plugins",
+      "requires": [
+        "plugin_install"
+      ]
+    },
+    "test": {
+      "discover": "/v1/tools",
+      "requires": [
+        "plugin_test_read",
+        "plugin.test.catalog",
+        "plugin.test.schema",
+        "plugin.test.run"
+      ]
+    },
+    "playback": {
+      "alsoRequires": [
+        "plugin_test_playback",
+        "runtime.playback.e2e"
+      ]
+    },
+    "integration": {
+      "alsoRequires": [
+        "ui_read_nav"
+      ]
+    },
     "fallback": "Offline checks and manual import where supported",
-    "validatedTransports": []
+    "validatedTransports": [
+      "wireless-adb"
+    ],
+    "smoke": {
+      "model": "SM-S926U",
+      "version": "2.0.69 (134)",
+      "apkSha256Prefix": "70723faee14b5588",
+      "template": "standard",
+      "archiveSha256": "424f030a9f92dc622e04a0bfd4f268b40546a2eee4f7086f38fd77c4bba40833",
+      "install": [
+        "validated",
+        "installed",
+        "updated",
+        "updated",
+        "unchanged",
+        "updated"
+      ],
+      "searchHits": 1,
+      "albumTracks": 1,
+      "structuredLyricLines": 3,
+      "playing": true,
+      "pauseResume": true,
+      "progressedMs": 167,
+      "notVerified": [
+        "seek",
+        "USB",
+        "continuous playback",
+        "visual lyric sync"
+      ],
+      "limitation": "content call rejected planJson. Used individual case IDs and emitted references."
+    }
   }
 }
