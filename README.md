@@ -4,7 +4,7 @@
 
 Build a WeiloX source plugin from a working example. Search a small catalog, open an album and play a 12-second synthetic tune with timed lyrics. No account is needed for the sample.
 
-**Source preview** · [WeiloX 2.0.69, build 99f59489](https://github.com/KevinChen222/WeiloX/tree/99f594891241713e0cfc50b1933d0bbb9a1d2a0f) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
+[Download 0.1.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.1.0) · [WeiloX 2.0.69, build b1d87e47](https://github.com/KevinChen222/WeiloX/tree/b1d87e47a86eaec8ef21b80a126a85a6aab444bc) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
 
 [Map source capabilities](docs/en/agent.md#coverage) · [Example response](examples/recipes/source.json)
 
@@ -19,7 +19,7 @@ python3 tools/task.py topic lyrics --lang en
 
 Edit `../pulse/plugin/index.js`. For example, change the second lyric and keep its 4,000 ms timestamp.
 
-A source checkout includes the project generator, guides, type definitions, examples and tests. QuickJS commands need Java 17 and the matching runtime. Use the complete ZIP from [Releases](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases) when available or [build the runtime](BUILD.md). GitHub’s automated source archives omit the binaries.
+A source checkout includes the project generator, guides, type definitions, examples and tests. QuickJS commands need Java 17 and the matching runtime. Use the complete ZIP from [Releases](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases) or [build the runtime](BUILD.md). GitHub’s automated source archives omit the binaries.
 
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin

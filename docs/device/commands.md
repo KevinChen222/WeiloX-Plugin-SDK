@@ -188,9 +188,9 @@ adb -s $env:SERIAL shell content call --uri $D --method invoke --arg plugin.test
 
 ## Android rejecting planJson / Android 拒绝 JSON 参数
 
-On SM-S926U, content call returned “Binding not well formed” for JSON containing colons. Check the original request first. The standard ZIP also exposes the album through its home hero. From Bash or zsh with D, SERIAL and ID set above, issue each step separately. Use fresh request IDs and replace ALBUM_REF and SONG_REF with the corresponding emittedEntityRefs from this session. Do not reuse references across plugins or accounts.
+On SM-S926U, content call returned “Binding not well formed” for unescaped colons. Use tools/device/plan.py to escape them. Both multi-step plans passed with escaping. Check the original request first. The standard ZIP also exposes the album through its home hero. From Bash or zsh with D, SERIAL and ID set above, issue each step separately. Use fresh request IDs and replace ALBUM_REF and SONG_REF with the corresponding emittedEntityRefs from this session. Do not reuse references across plugins or accounts.
 
-三星实测出现上述错误时先查原请求。按下面的顺序单独调用，使用新的请求编号。确认首页首项是专辑后，取其引用替换 ALBUM_REF。专辑应为 lab 且有一首曲目，再取该曲目引用替换 SONG_REF。不要把搜索到的歌曲引用当成专辑。每次检查步骤状态和实际条数。最后一行会真实播放，须另外授权。
+三星实测用 tools/device/plan.py 转义冒号后多步计划通过。出现上述错误时先查原请求。按下面的顺序单独调用，使用新的请求编号。确认首页首项是专辑后，取其引用替换 ALBUM_REF。专辑应为 lab 且有一首曲目，再取该曲目引用替换 SONG_REF。不要把搜索到的歌曲引用当成专辑。每次检查步骤状态和实际条数。最后一行会真实播放，须另外授权。
 
 ```sh
 run_case() {

@@ -74,7 +74,9 @@ class HostProtocol(unittest.TestCase):
             data["description"] = "a '; echo ignored; $(test) 中文"
             cmd = plan.command(data, "serial", "request", playback)
             self.assertEqual(cmd[:-1], ["adb", "-s", "serial", "shell"])
-            self.assertEqual(json.loads(shlex.split(cmd[-1])[-1].split(":", 2)[2]), data)
+            payload = shlex.split(cmd[-1])[-1].split(":", 2)[2]
+            self.assertIn(r"\:", payload)
+            self.assertEqual(json.loads(payload.replace(r"\:", ":")), data)
             data["steps"][0]["caseId"] = "runtime.hook.deletePlaylist"
             with self.assertRaises(ValueError):
                 plan.command(data, "serial", "request", True)
