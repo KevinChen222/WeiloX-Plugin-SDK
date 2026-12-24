@@ -1,6 +1,6 @@
 # Protocol 1 · Hook matrix / 钩子矩阵
 
-Host b1d87e47 · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
+Host 4499a0d3 · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
 
 每行对应契约导出和运行时调用两层。实际可用性以目标机目录为准。没有逐钩子的集成用例。别名 getShareUrl 对应 getShareLink。参数列列出常用种子，优先使用同次运行的 entityRef。所有用例需要 plugin_test_read。
 
@@ -17,7 +17,9 @@ A = account / 登录 · H = human / 人工 · W = mutation / 有副作用 · P =
 | getAlbumInfo | S | albumId,page | Fetch album metadata and tracks |
 | getMusicSheetInfo | S | playlistId,page | Fetch playlist metadata and tracks |
 | getArtistWorks | S | artistId,type,page | Paginate artist songs and albums |
-| getArtistInfo | S | artistId | Fetch artist biography, portrait, and similar artists |
+| getArtistInfo | S | artistId | Fetch artist biography, portrait, hero images, and similar artists |
+| getArtistSections | S | artistId | Fetch declarative artist page sections and curated highlights |
+| getArtistSectionItems | S | artistId,sectionId,itemType,page,cursor | Paginate items inside a declarative artist page section |
 | importMusicSheet | S | urlLike | Import playlist from share URL or identifier |
 | importMusicItem | S | urlLike | Import single track from share URL or identifier |
 | getShareLink | S | id,itemType | Resolve external HTTP(S) share link |

@@ -61,7 +61,7 @@ def java_command(stage_dir=None):
     meta = json.loads((RUNTIME / 'runtime.json').read_text())
     if any(meta[k] != MANIFEST[k] for k in ('sdkVersion', 'upstreamCommit')):
         raise Failure('runtime_mismatch', 'Restore the matching release runtime')
-    os_id = {'Darwin': 'macos', 'Linux': 'linux', 'Windows': 'windows'}.get(platform.system())
+    os_id = {'Linux': 'linux', 'Windows': 'windows'}.get(platform.system())
     arch = {'amd64': 'x64', 'x86_64': 'x64', 'arm64': 'aarch64', 'aarch64': 'aarch64'}.get(platform.machine().lower())
     prefix = f'jni/{os_id}_{arch}/'
     native = next((p for p in meta['sha256'] if p.startswith(prefix)), None)

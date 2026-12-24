@@ -19,15 +19,15 @@ Print one topic with `python3 "$SDK/tools/task.py" topic search`. The index uses
 
 ## search
 
-See `search` in [standard](../../templates/standard/plugin/index.js) and §3.4 of the [contract](../upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md). Search for Pulse, page 1, music. Expect tone once, then no items on page 2. Retain the album reference for getAlbumInfo.
+See `search` in [standard](../../templates/standard/plugin/index.js) and §3.2 of the [contract](../upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md). Search for Pulse, page 1, music. Expect tone once, then no items on page 2. Retain the album reference for getAlbumInfo.
 
 ## playback
 
-Use getMediaSource with that music item at standard quality (contract §3.2). Expect an audio/wav URL. Test audible playback separately on a permitted device with network access. Successful resolution alone cannot prove playback.
+Use getMediaSource with that music item at standard quality ([advanced contract §1](../upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md)). Expect an audio/wav URL. Test audible playback separately on a permitted device with network access. Successful resolution alone cannot prove playback.
 
 ## lyrics
 
-Inspect getLyric (contract §3.3). Assert "Higher" starts at 4000 ms. If parsing fails, compare the field types and the host parser report before inspecting visuals.
+Inspect getLyric ([advanced contract §2](../upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md)). Assert "Higher" starts at 4000 ms. If parsing fails, compare the field types and the host parser report before inspecting visuals.
 
 ## install
 

@@ -1,6 +1,6 @@
 # Device testing
 
-[Commands for Bash, zsh, CMD and PowerShell](../device/commands.md) · [51-hook matrix](../device/hooks.md) · [中文](../zh-CN/device.md)
+[Commands for Bash, zsh, CMD and PowerShell](../device/commands.md) · [53-hook matrix](../device/hooks.md) · [中文](../zh-CN/device.md)
 
 <a id="install"></a>
 ## Connect, preview and update

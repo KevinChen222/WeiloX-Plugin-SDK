@@ -4,7 +4,7 @@
 
 Build a WeiloX source plugin from a working example. Search a small catalog, open an album and play a 12-second synthetic tune with timed lyrics. No account is needed for the sample.
 
-[Download 0.1.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.1.0) · [WeiloX 2.0.69, build b1d87e47](https://github.com/KevinChen222/WeiloX/tree/b1d87e47a86eaec8ef21b80a126a85a6aab444bc) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
+[Download 0.2.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.2.0) · [WeiloX 2.0.73, build 4499a0d3](https://github.com/KevinChen222/WeiloX/tree/4499a0d379e95388b3c668df71d04879f43c5c32) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
 
 [Map source capabilities](docs/en/agent.md#coverage) · [Example response](examples/recipes/source.json)
 
@@ -32,8 +32,8 @@ python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 | Task | Start with |
 | --- | --- |
 | Pick a starting point | [Standard ZIP](templates/standard) · [Search only](templates/minimal) · [Login and paging](templates/advanced) · [TypeScript](templates/typescript) · [Podcast](templates/podcast) · [LX](templates/lx-enhancer) |
-| Implement one capability | [Recipes](examples/recipes) · [Types](types/weilox-plugin.d.ts) · [Manifest](schemas/plugin.manifest.schema.json) · [Full reference](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md) |
-| Test and debug | [Native ADB](docs/en/device.md) · [Hook coverage](docs/device/hooks.md) · [Test protocol](docs/upstream/PLUGIN_TESTING_GUIDE.md) |
+| Implement one capability | [Recipes](examples/recipes) · [Types](types/weilox-plugin.d.ts) · [Manifest](schemas/plugin.manifest.schema.json) · [Core guide](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md) · [Advanced](docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md) |
+| Test and debug | [Native ADB](docs/en/device.md) · [Hook coverage](docs/device/hooks.md) · [Test guide](docs/upstream/PLUGIN_TESTING_GUIDE.md) · [Reference](docs/upstream/PLUGIN_TESTING_REFERENCE.md) |
 | Resume a task | [Short entry](AGENTS.md) · [Checkpoint guide](docs/en/agent.md) · [Topic index](docs/index.json) |
 
 ### Give this to your agent
