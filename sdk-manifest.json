@@ -1,35 +1,60 @@
 {
-  "sdkVersion": "0.1.0",
+  "sdkVersion": "0.2.0",
   "upstream": "KevinChen222/WeiloX",
-  "upstreamCommit": "b1d87e47a86eaec8ef21b80a126a85a6aab444bc",
-  "hostVersion": "2.0.69",
+  "upstreamCommit": "4499a0d379e95388b3c668df71d04879f43c5c32",
+  "hostVersion": "2.0.73",
   "automationProtocol": 1,
   "testSchema": 1,
   "pluginSchema": 1,
   "java": 17,
   "python": "3.10+",
   "runtimeInventory": "tools/runtime/runtime.json",
-  "runtimeTreeSha256": "13d6556f5e3158bd730429f04bb9aea80de7c4c12f4f69c9935176f8316df7a9",
+  "runtimeTreeSha256": "68256a44df2f4f684663d343ad577f90eac482535c19be992ab6ded9bde086c6",
   "files": {
+    "docs/upstream/ADB_AUTOMATION_ADAPTATION.md": {
+      "source": "docs/ADB_AUTOMATION_ADAPTATION.md",
+      "upstreamSha256": "bc1e78972d8f846c3e4c265678c4d60e718331046872562ab91f1ed6fd791dd3",
+      "sha256": "9519a04746a4fa73e930f37a848f1bea1146e27ad6d08e59b3be21557c803d10"
+    },
+    "docs/upstream/ADB_AUTOMATION_ARCHITECTURE.md": {
+      "source": "docs/ADB_AUTOMATION_ARCHITECTURE.md",
+      "upstreamSha256": "ee4b46b4fd4f131ae0818f10609cf4589f14d9f3fb6999f00fd7632f7ce408ea",
+      "sha256": "3e8737d2761dafb9a88963a3fc7caa683d187add992704f40538451a783d5166"
+    },
     "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
       "source": "docs/ADB_AUTOMATION_GUIDE.md",
-      "upstreamSha256": "889861905e1a580386379858c1faaf8aa7b9586a3db5027a28a41696dcd4b84a",
-      "sha256": "283a815f9d587947c5aa903e380eec1100e4a85ace65c8f1cdc5f7684771c2d1"
+      "upstreamSha256": "5d34801ce8db1676e0c748d6bb902c0f5c38fec7e70630d03e60f26c43cafaaa",
+      "sha256": "699e832732e82488987408fc4a81f3d8ec9dcc0b326c1ea8f062c181ac80630e"
+    },
+    "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md": {
+      "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.en.md",
+      "upstreamSha256": "7baccd148298f2018b132a23a19fe23680c13cfb8f6109220d0634e940154142",
+      "sha256": "7baccd148298f2018b132a23a19fe23680c13cfb8f6109220d0634e940154142"
+    },
+    "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md": {
+      "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.md",
+      "upstreamSha256": "060d496b17a0333953a79f4333c18aae9e4787e8e1ffb5a7f08f1bf919044909",
+      "sha256": "060d496b17a0333953a79f4333c18aae9e4787e8e1ffb5a7f08f1bf919044909"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
-      "upstreamSha256": "d6c93490383ccbfa146030facc7351d5031da4ad8b8fa784bd2bc4889c6d1985",
-      "sha256": "cc44f0d0b334351e0d685e9d66c1694e81a264b035e5b41248bbb68835dc821b"
+      "upstreamSha256": "f99f6138839cb9b00fa14a70cf5e62ec0789c1bab8d231e73a830e9c276eb82e",
+      "sha256": "f825bc1c0c45a2570aca54134cc80bef59e0283e1fa97f3137e58331a428521c"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
-      "upstreamSha256": "b19b9a333711023389f9f8497df27b4d7729d4e3ec0f24a7600cb8e93528f918",
-      "sha256": "34eb78b10f2974eb0b3761a10efd70ed3f55f548949520b470132aacfb52f3b6"
+      "upstreamSha256": "66597c5ee7d2eee621513d31051f280dc9290fc14f3985375ce8b432df88e81f",
+      "sha256": "cdc446d6595bce8dab3176236cabb52ec04b167075c5e1da79986efc4e937623"
     },
     "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
       "source": "docs/PLUGIN_TESTING_GUIDE.md",
-      "upstreamSha256": "439adb208d95ce46cff4587584b9ed9933a70cfe22771074eba53881197ba4c6",
-      "sha256": "fdbf74d15455e32348eebdb8e3f135f6ab09bc2cabd234030952ca055a09f498"
+      "upstreamSha256": "6a8783c5c6c1ce3f33df17614275f8c26adfa7e54334367efc05dc9c9c70fe78",
+      "sha256": "5d0af2da7ad9d00b3314b3947682c7d440e83c5afa97b7d177cc09dd59e2616b"
+    },
+    "docs/upstream/PLUGIN_TESTING_REFERENCE.md": {
+      "source": "docs/PLUGIN_TESTING_REFERENCE.md",
+      "upstreamSha256": "f3f338409d0c8310c7fc69125a149a0dcdc964911df4e95d4814319d8bf4d8e5",
+      "sha256": "19ee2f69f538af2e596b2c2f3d4cba596226de449cdd555ad8a0c7c194e00506"
     },
     "examples/upstream/demo-plugin-pkg/icon.png": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",
@@ -58,18 +83,18 @@
     },
     "examples/upstream/demo-plugin-pkg/src/catalog.js": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/catalog.js",
-      "upstreamSha256": "a99c7a5e59fc2f943e03ebf3459434a1cfa8d9340965a906b4d77173d9f15b07",
-      "sha256": "a99c7a5e59fc2f943e03ebf3459434a1cfa8d9340965a906b4d77173d9f15b07"
+      "upstreamSha256": "ec5ab696b3380cb5a9a95e88dab230be9fd5bab65affb14f254dd8d7420d6bcd",
+      "sha256": "ec5ab696b3380cb5a9a95e88dab230be9fd5bab65affb14f254dd8d7420d6bcd"
     },
     "examples/upstream/demo-plugin-pkg/src/data.json": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/data.json",
-      "upstreamSha256": "de8682f9d1537e25ee69899eed1d2ba388b9b27e42ab59a85b53bd659a6cf0e4",
-      "sha256": "de8682f9d1537e25ee69899eed1d2ba388b9b27e42ab59a85b53bd659a6cf0e4"
+      "upstreamSha256": "4adda8e91c11ef239685144b3f5e755193c4005ea2254dd4e04dc82d25b337b7",
+      "sha256": "4adda8e91c11ef239685144b3f5e755193c4005ea2254dd4e04dc82d25b337b7"
     },
     "examples/upstream/demo-plugin-pkg/src/index.js": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/index.js",
-      "upstreamSha256": "e4355e63741d359c3dcc11b8854b3a332d78a495e189b7a13ad8c5bbce61115b",
-      "sha256": "194539dbba3b84ea1c3536e51071c6a86714d9b95406b857198972fa8437c184"
+      "upstreamSha256": "0ae820fc3985737c7f4fc2b766a9ad06304f77c59ab17c55ad6944d3ee9dffc3",
+      "sha256": "f27ebff4e65355faba6af32b5b0425e77dfde11e84eafbe47d397b979fcaf145"
     },
     "examples/upstream/demo-plugin-pkg/src/library.js": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/library.js",
@@ -103,8 +128,8 @@
     },
     "types/weilox-plugin.d.ts": {
       "source": "docs/plugin-sdk/weilox-plugin.d.ts",
-      "upstreamSha256": "cba0f867ce305079bd19ea303ae705a072ad169330cdd9687bce879cbdf712ea",
-      "sha256": "cba0f867ce305079bd19ea303ae705a072ad169330cdd9687bce879cbdf712ea"
+      "upstreamSha256": "f91526634435ca8aaac89315977d830d4e72b5edfda0ca7d17e2f1ec4b2b33b7",
+      "sha256": "f91526634435ca8aaac89315977d830d4e72b5edfda0ca7d17e2f1ec4b2b33b7"
     }
   }
 }

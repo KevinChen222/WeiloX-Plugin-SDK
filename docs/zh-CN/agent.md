@@ -19,15 +19,15 @@
 
 ## search
 
-看[标准模板](../../templates/standard/plugin/index.js)的 search 和[契约](../upstream/PLUGIN_DEVELOPMENT_GUIDE.md)第 3.4 节。搜索 Pulse，第 1 页 music 应返回一首 tone，第 2 页应为空。保留专辑引用以验证 getAlbumInfo。
+看[标准模板](../../templates/standard/plugin/index.js)的 search 和[契约](../upstream/PLUGIN_DEVELOPMENT_GUIDE.md)第 3.2 节。搜索 Pulse，第 1 页 music 应返回一首 tone，第 2 页应为空。保留专辑引用以验证 getAlbumInfo。
 
 ## playback
 
-将该歌曲按 standard 音质交给 getMediaSource（契约第 3.2 节）。预期得到 audio/wav 地址。实际起播另用已授权且可联网的设备验证。
+将该歌曲按 standard 音质交给 getMediaSource（[进阶契约第 1 节](../upstream/PLUGIN_DEVELOPMENT_ADVANCED.md)）。预期得到 audio/wav 地址。实际起播另用已授权且可联网的设备验证。
 
 ## lyrics
 
-看 getLyric（契约第 3.3 节）。断言 Higher 从 4000 毫秒开始。失败先对照字段类型与宿主解析报告，再按需检查画面。
+看 getLyric（[进阶契约第 2 节](../upstream/PLUGIN_DEVELOPMENT_ADVANCED.md)）。断言 Higher 从 4000 毫秒开始。失败先对照字段类型与宿主解析报告，再按需检查画面。
 
 ## install
 

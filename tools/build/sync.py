@@ -8,7 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GUIDES = ('PLUGIN_DEVELOPMENT_GUIDE.md', 'PLUGIN_DEVELOPMENT_GUIDE.en.md',
-          'ADB_AUTOMATION_GUIDE.md', 'PLUGIN_TESTING_GUIDE.md')
+          'PLUGIN_DEVELOPMENT_ADVANCED.md', 'PLUGIN_DEVELOPMENT_ADVANCED.en.md',
+          'ADB_AUTOMATION_GUIDE.md', 'ADB_AUTOMATION_ARCHITECTURE.md',
+          'ADB_AUTOMATION_ADAPTATION.md', 'PLUGIN_TESTING_GUIDE.md',
+          'PLUGIN_TESTING_REFERENCE.md')
 MAPPING = {f'docs/{name}': f'docs/upstream/{name}' for name in GUIDES}
 MAPPING.update({'docs/plugin-sdk/weilox-plugin.d.ts': 'types/weilox-plugin.d.ts',
                 'docs/plugin-sdk/plugin.manifest.schema.json': 'schemas/plugin.manifest.schema.json',

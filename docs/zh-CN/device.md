@@ -1,6 +1,6 @@
 # 从安装到真机回归
 
-[分步命令（Bash、zsh、CMD、PowerShell）](../device/commands.md) · [51 项钩子矩阵](../device/hooks.md) · [English](../en/device.md)
+[分步命令（Bash、zsh、CMD、PowerShell）](../device/commands.md) · [53 项钩子矩阵](../device/hooks.md) · [English](../en/device.md)
 
 <a id="install"></a>
 ## 连接、预检、热更新

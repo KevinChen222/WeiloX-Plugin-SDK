@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES = {
     'search suggestions autocomplete keyword 搜索 联想': 'search getSearchSuggestions supportedSearchType customSearchTypes',
     'song songs music tracks track duration artwork 歌曲 曲目': 'MusicItem.artists MusicItem.albumId MusicItem.artwork MusicItem.duration MusicItem.trackNumber MusicItem.year MusicItem.recommendReason',
-    'artist artists singer singers ar 歌手': 'MusicItem.artists getArtistInfo getArtistWorks ArtistInfoResult.biography ArtistInfoResult.similarArtists ArtistItem.avatar ArtistItem.albumCount',
+    'artist artists singer singers ar 歌手': 'MusicItem.artists getArtistInfo getArtistWorks getArtistSections getArtistSectionItems ArtistInfoResult.biography ArtistInfoResult.heroImages ArtistInfoResult.topSongs ArtistInfoResult.latestRelease ArtistInfoResult.similarArtists ArtistItem.avatar ArtistItem.albumCount',
     'album albums al 专辑': 'getAlbumInfo AlbumItem.releaseTypes AlbumItem.description AlbumItem.date AlbumItem.songCount',
     'playlist playlists sheet sheets 歌单': 'getMusicSheetInfo SheetItem.createUserName SheetItem.isPrivate SheetItem.group',
     'recommend recommended discovery banners shelves home 推荐 首页': 'getHomeSections PluginHomeSectionsResult.heroItems getRecommendSheetTags getRecommendSheetsByTag',

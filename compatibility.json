@@ -1,8 +1,8 @@
 {
-  "sdkVersion": "0.1.0",
+  "sdkVersion": "0.2.0",
   "stage": "release",
-  "hostVersion": "2.0.69",
-  "upstreamCommit": "b1d87e47a86eaec8ef21b80a126a85a6aab444bc",
+  "hostVersion": "2.0.73",
+  "upstreamCommit": "4499a0d379e95388b3c668df71d04879f43c5c32",
   "offline": {
     "requires": [
       "Python >=3.10",
@@ -12,14 +12,12 @@
     "localSmoke": [
       "linux_x64"
     ],
-    "verifiedCleanRoom": [
+    "verifiedCleanRoom": [],
+    "pendingCleanRoom": [
       "linux_x64",
       "windows_x64",
-      "macos_aarch64",
-      "linux_aarch64",
-      "macos_x64"
-    ],
-    "pendingCleanRoom": []
+      "linux_aarch64"
+    ]
   },
   "device": {
     "versionAloneSufficient": false,
@@ -76,6 +74,7 @@
       "pauseResume": true,
       "progressedMs": 166,
       "notVerified": [
+        "WeiloX 2.0.73 (getArtistSections / getArtistSectionItems)",
         "USB",
         "continuous playback",
         "visual lyric sync"

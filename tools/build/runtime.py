@@ -45,7 +45,7 @@ def assemble(inputs: Path, target: Path):
         if name == 'quickjs-kt-jvm':
             with ZipFile(path) as z:
                 for f in z.namelist():
-                    if f.startswith('jni/') and not f.endswith('/'):
+                    if f.startswith('jni/') and not f.startswith('jni/macos_') and not f.endswith('/'):
                         z.extract(f, target)
     files = {p.relative_to(target).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(target.rglob('*')) if p.is_file()}
