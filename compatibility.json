@@ -12,12 +12,12 @@
     "localSmoke": [
       "linux_x64"
     ],
-    "verifiedCleanRoom": [],
-    "pendingCleanRoom": [
+    "verifiedCleanRoom": [
       "linux_x64",
       "windows_x64",
       "linux_aarch64"
-    ]
+    ],
+    "pendingCleanRoom": []
   },
   "device": {
     "versionAloneSufficient": false,
