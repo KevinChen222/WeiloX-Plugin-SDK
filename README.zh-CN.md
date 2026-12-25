@@ -4,7 +4,7 @@
 
 从一首 12 秒的示例曲开始，完成搜索、进入专辑、播放和逐行歌词。样例无需账号。目录和歌词来自本地数据，真机起播会请求仓库里的合成音频。
 
-[下载 0.2.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.2.0)，契约取自 [WeiloX 2.0.73 的 4499a0d3 提交](https://github.com/KevinChen222/WeiloX/tree/4499a0d379e95388b3c668df71d04879f43c5c32)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
+[下载 0.2.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.2.0)，契约取自 [WeiloX 2.0.74 的 b53b4ecb 提交](https://github.com/KevinChen222/WeiloX/tree/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
 
 [先做音源能力映射](docs/zh-CN/agent.md#coverage) · [脱敏返回示例](examples/recipes/source.json)
 
@@ -24,7 +24,8 @@ python3 tools/task.py topic lyrics --lang zh-CN
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin
 python3 tools/sdk.py contract ../pulse/plugin --json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
+python3 tools/sdk.py pack ../pulse/plugin
+# 默认输出 ../pulse/org-example-pulse-v1.0.0.wlxplugin（含插件版本号）
 ```
 
 ## 按任务查资料
@@ -32,8 +33,8 @@ python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
 | 任务 | 从这里开始 |
 | --- | --- |
 | 选模板 | [标准 ZIP](templates/standard) · [精简搜索](templates/minimal) · [认证与分页](templates/advanced) · [TypeScript](templates/typescript) · [播客](templates/podcast) · [LX 增强](templates/lx-enhancer) |
-| 实现一项能力 | [专项示例](examples/recipes) · [类型](types/weilox-plugin.d.ts) · [清单](schemas/plugin.manifest.schema.json) · [入门与核心指南](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md) · [进阶契约](docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md) |
-| 安装和排障 | [原生 ADB 联调](docs/zh-CN/device.md) · [53 项接口矩阵](docs/device/hooks.md) · [测试指南](docs/upstream/PLUGIN_TESTING_GUIDE.md) · [测试参考](docs/upstream/PLUGIN_TESTING_REFERENCE.md) |
+| 实现一项能力 | [专项示例](examples/recipes) · [Navidrome 示例](examples/upstream/navidrome) · [完整 Demo](examples/upstream/demo-plugin-pkg) · [类型](types/weilox-plugin.d.ts) · [清单](schemas/plugin.manifest.schema.json) · [入门与核心指南](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md) · [进阶契约](docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md) |
+| 安装和排障 | [原生 ADB 联调](docs/zh-CN/device.md) · [64 项接口矩阵](docs/device/hooks.md) · [测试指南](docs/upstream/PLUGIN_TESTING_GUIDE.md) · [测试参考](docs/upstream/PLUGIN_TESTING_REFERENCE.md) |
 | 中断后继续 | [短入口](AGENTS.md) · [检查点手册](docs/zh-CN/agent.md) · [任务索引](docs/index.json) |
 
 ## 给 Agent 的起手提示

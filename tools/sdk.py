@@ -29,6 +29,12 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def default_archive_name(plugin_id, version, suffix='.wlxplugin'):
+    slug = re.sub(r'[^a-zA-Z0-9-]+', '-', str(plugin_id or '').strip()).strip('-').lower() or 'plugin'
+    ver = str(version or '').strip().lstrip('vV')
+    return f'{slug}-v{ver}{suffix}' if ver else f'{slug}{suffix}'
+
+
 def create(args):
     pid = args.id
     if not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}', pid) or '..' in pid or pid.lower().startswith('wx_sdk_'):
@@ -179,11 +185,24 @@ def execute(args):
             return report, 3 if version else 1
         if args.command == 'verify':
             return report, 0
-        output = args.output or args.path.resolve().with_name(args.path.resolve().name + '.zip')
-        if args.output is None and output.exists():
-            raise Failure('exists', 'Choose an explicit ZIP destination to replace an existing file')
+        preview = report.get('preview') or {}
+        plugin_id = preview.get('pluginId')
+        version = preview.get('version')
+        if (not plugin_id or not version) and (path / 'plugin.json').is_file():
+            manifest_data = json.loads((path / 'plugin.json').read_text(encoding='utf8'))
+            plugin_id = plugin_id or manifest_data.get('id')
+            version = version or manifest_data.get('version')
+        archive_name = default_archive_name(plugin_id or args.path.resolve().name, version)
+        if args.output is None:
+            output = args.path.resolve().with_name(archive_name)
+        elif args.output.exists() and args.output.is_dir():
+            output = args.output / archive_name
+        else:
+            output = args.output
+        if (args.output is None or args.output.is_dir()) and output.exists():
+            raise Failure('exists', 'Choose an explicit archive destination to replace an existing file')
         if not path.is_dir() or output.suffix.lower() not in ('.wlxplugin', '.zip'):
-            raise Failure('pack_arguments', 'pack requires a plugin directory and a ZIP destination')
+            raise Failure('pack_arguments', 'pack requires a plugin directory and a .wlxplugin or .zip destination')
         if output.resolve().is_relative_to(args.path.resolve()) or output.is_symlink():
             raise Failure('destination', 'Write outside the source tree to a regular file')
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -218,7 +237,8 @@ def main():
             sub.add_argument('--host-version', default=MANIFEST['hostVersion'])
         sub.add_argument('path', type=Path)
         if name == 'pack':
-            sub.add_argument('output', type=Path, nargs='?', help='default: <source directory>.zip beside the source')
+            sub.add_argument('output', type=Path, nargs='?',
+                             help='default: <id>-v<version>.wlxplugin beside the source (or inside an output directory)')
         sub.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:

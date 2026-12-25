@@ -30,8 +30,8 @@ Use the complete SDK ZIP with Java 17 or [build the runtime](../../BUILD.md) in 
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin
 python3 tools/sdk.py contract ../pulse/plugin --json > ../pulse/contract.json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
-python3 tools/sdk.py verify ../pulse/pulse.zip --json
+python3 tools/sdk.py pack ../pulse/plugin
+python3 tools/sdk.py verify ../pulse/org-example-pulse-v1.0.0.wlxplugin --json
 ```
 
 Check each exit code before continuing. Review ID, version, capabilities, warnings, skipped hooks and archive SHA-256. Keep output outside the input directory. An older output can survive a failed build. Keep full reports private and inspect them before sharing.

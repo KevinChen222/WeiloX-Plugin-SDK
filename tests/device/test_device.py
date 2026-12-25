@@ -84,7 +84,7 @@ class HostProtocol(unittest.TestCase):
     def test_matrix(self):
         matrix = (ROOT / "docs/device/hooks.md").read_text(encoding="utf8")
         self.assertEqual(len({line.split("|")[1] for line in matrix.splitlines()
-                              if line.startswith("| ") and not line.startswith("| Hook ")}), 53)
+                              if line.startswith("| ") and not line.startswith("| Hook ")}), 64)
 
 
 if __name__ == "__main__":

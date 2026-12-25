@@ -30,8 +30,8 @@ python3 tools/sdk.py new standard ../pulse --id org.example.pulse
 ```sh
 python3 tools/sdk.py verify ../pulse/plugin --lang zh-CN
 python3 tools/sdk.py contract ../pulse/plugin --json > ../pulse/contract.json
-python3 tools/sdk.py pack ../pulse/plugin ../pulse/pulse.zip
-python3 tools/sdk.py verify ../pulse/pulse.zip --json
+python3 tools/sdk.py pack ../pulse/plugin
+python3 tools/sdk.py verify ../pulse/org-example-pulse-v1.0.0.wlxplugin --json
 ```
 
 每步成功后再继续。检查返回的 ID、版本、能力、警告、跳过项和归档 SHA-256。输出文件必须放在源码目录外。打包失败时旧成品可能仍在，按退出码和本次摘要判断。完整报告仅保存在本地，发布前检查文本是否包含隐私信息。

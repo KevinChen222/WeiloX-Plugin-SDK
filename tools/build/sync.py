@@ -17,6 +17,7 @@ MAPPING.update({'docs/plugin-sdk/weilox-plugin.d.ts': 'types/weilox-plugin.d.ts'
                 'docs/plugin-sdk/plugin.manifest.schema.json': 'schemas/plugin.manifest.schema.json',
                 'docs/plugin-sdk/demo-plugin.js': 'examples/upstream/demo-plugin.js'})
 DEMO = 'docs/plugin-sdk/demo-plugin-pkg/'
+NAVIDROME = 'plugins/navidrome/'
 WATCH = ['core/plugin-runtime/src/main', 'core/plugin-runtime/build.gradle.kts',
          'core/automation/src/main', 'core/source/src/main', 'gradle/libs.versions.toml',
          'app/src/main/kotlin/com/amplayer/navidrome/automation']
@@ -31,6 +32,9 @@ def destination(source):
     if source.startswith(DEMO) and re.fullmatch(r'[a-zA-Z0-9_./-]+\.(json|js|png)', source):
         if not any(part.startswith('.') for part in source.split('/')):
             return 'examples/upstream/demo-plugin-pkg/' + source[len(DEMO):]
+    if source.startswith(NAVIDROME) and re.fullmatch(r'[a-zA-Z0-9_./-]+\.(json|js|png)', source):
+        if not any(part.startswith('.') for part in source.split('/')):
+            return 'examples/upstream/navidrome/' + source[len(NAVIDROME):]
     return MAPPING[source]
 
 
@@ -47,6 +51,10 @@ def adapt(source, data, sha):
         return data.replace(b"import('../../weilox-plugin')", b"import('../../../../types/weilox-plugin')")
     if source == DEMO + 'plugin.json':
         return data.replace(b'"../plugin.manifest.schema.json"', b'"../../../schemas/plugin.manifest.schema.json"')
+    if source == NAVIDROME + 'src/index.js':
+        return data.replace(b"import('../../../docs/plugin-sdk/weilox-plugin')", b"import('../../../../types/weilox-plugin')")
+    if source == NAVIDROME + 'plugin.json':
+        return data.replace(b'"../../docs/plugin-sdk/plugin.manifest.schema.json"', b'"../../../schemas/plugin.manifest.schema.json"')
     return data
 
 
@@ -62,7 +70,9 @@ def snapshot(host, sha, version):
 
     host_version = re.search(rb'versionName\s*=\s*"([^"]+)"', read('app/build.gradle.kts'))[1].decode()
     watched = digest(git('ls-tree', '-r', sha, '--', *WATCH))
-    sources = list(MAPPING) + git('ls-tree', '-r', '--name-only', sha, '--', DEMO).decode().splitlines()
+    sources = (list(MAPPING)
+               + git('ls-tree', '-r', '--name-only', sha, '--', DEMO).decode().splitlines()
+               + git('ls-tree', '-r', '--name-only', sha, '--', NAVIDROME).decode().splitlines())
     generated, files = {}, {}
     for source in sorted(sources):
         dest = destination(source)

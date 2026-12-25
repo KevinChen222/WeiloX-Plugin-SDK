@@ -1,8 +1,8 @@
 {
   "sdkVersion": "0.2.0",
   "stage": "release",
-  "hostVersion": "2.0.73",
-  "upstreamCommit": "4499a0d379e95388b3c668df71d04879f43c5c32",
+  "hostVersion": "2.0.74",
+  "upstreamCommit": "b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47",
   "offline": {
     "requires": [
       "Python >=3.10",

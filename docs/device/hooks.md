@@ -1,6 +1,6 @@
 # Protocol 1 · Hook matrix / 钩子矩阵
 
-Host 4499a0d3 · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
+Host b53b4ecb · PluginTestHookCatalog + AppPluginTest*Hooks. Each row has contract.hook.NAME (export) and runtime.hook.NAME (call), except LX where the IDs are contract.lx.ACTION and runtime.lx.ACTION. No per-hook integration case. See plugin.test.catalog and plugin.test.schema on the target for live support. Missing export → skip, missing seed → skipped, missing authorization → denied or blocked. A registered case can still be unavailable.
 
 每行对应契约导出和运行时调用两层。实际可用性以目标机目录为准。没有逐钩子的集成用例。别名 getShareUrl 对应 getShareLink。参数列列出常用种子，优先使用同次运行的 entityRef。所有用例需要 plugin_test_read。
 
@@ -59,5 +59,16 @@ A = account / 登录 · H = human / 人工 · W = mutation / 有副作用 · P =
 | getLibrarySections | – | - | Fetch dynamic custom Library section specs |
 | getLibrarySectionItems | S | sectionId,itemType,page | Paginate items inside a custom Library section |
 | getHomeSections | – | - | Fetch declarative Home shelf composition |
+| getCoverArt | S | coverArtId,sizePx | Resolve opaque cover art ID to URL, headers, or fallback candidates |
+| scrobble | AWPS | songId,submission | Report now-playing or completed play scrobble to remote server |
+| getSimilarSongs | S | songId,count | Fetch songs similar to a seed track |
+| getRandomSongs | – | size,genre,musicFolderId | Fetch random discovery songs from the catalog |
+| updatePlaylistMetadata | AWPS | playlistId,title,isPrivate | Update playlist title, description, or visibility |
+| replacePlaylistTracks | AWPS | playlistId,songIds | Atomically replace playlist track list |
+| listShares | A | - | List user-created remote share links |
+| deleteShare | AWPS | shareId | Delete a remote share link by ID |
+| getMusicFolders | – | - | List server music folders for catalog sync scoping |
+| getGenres | – | - | List server genres with track/album counts |
+| syncCatalogPage | – | scope,cursor,limit | Paginate full catalog mirror data (CatalogSyncFacet) |
 | lx.musicUrl | S | song, quality | Enhancer stream |
 | lx.lyric | S | song | Enhancer lyrics |

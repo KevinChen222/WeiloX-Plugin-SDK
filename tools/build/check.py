@@ -41,6 +41,14 @@ def main():
         validate(read(spec), read('schemas/plugin.manifest.schema.json'))
         if read(spec)['id'] != read(spec.parents[1] / 'plan.json')['pluginId']:
             raise ValueError(f'Plan identity mismatch: {spec}')
+    for spec in ROOT.glob('examples/upstream/*/plugin.json'):
+        data = read(spec)
+        validate(data, read('schemas/plugin.manifest.schema.json'))
+        schema_ref = data.get('$schema')
+        if schema_ref and not schema_ref.startswith(('http://', 'https://')):
+            dest = (spec.parent / schema_ref).resolve()
+            if not dest.is_relative_to(ROOT) or not dest.is_file():
+                raise ValueError(f'{spec.relative_to(ROOT)}: broken $schema {schema_ref}')
     for pattern in ['templates/*/plan.json', 'tests/*/plan.json', 'tests/regression/playback.json']:
         for plan in ROOT.glob(pattern):
             validate(read(plan), read('schemas/test-plan.schema.json'))

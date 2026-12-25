@@ -73,12 +73,15 @@ class Offline(unittest.TestCase):
                 plan = json.loads((self.root / name / 'plan.json').read_bytes())
                 result = self.sdk('verify', Path(name) / project['source'])
                 self.assertEqual(result['preview']['pluginId'], plan['pluginId'])
-                self.sdk('pack', Path(name) / 'plugin')
-                self.assertTrue((self.root / name / 'plugin.zip').is_file())
+                packed = self.sdk('pack', Path(name) / 'plugin')
+                manifest = json.loads((self.root / name / 'plugin/plugin.json').read_bytes())
+                expected_archive = f"{manifest['id'].replace('_', '-')}-v{manifest['version']}.wlxplugin"
+                self.assertEqual(packed['archive'], expected_archive)
+                self.assertTrue((self.root / name / expected_archive).is_file())
                 self.sdk('pack', Path(name) / 'plugin', code=2)
 
     def test_official(self):
-        for name in ['demo-plugin-pkg', 'demo-plugin.js']:
+        for name in ['demo-plugin-pkg', 'demo-plugin.js', 'navidrome']:
             self.sdk('verify', SDK / 'examples/upstream' / name)
 
 
