@@ -4,7 +4,7 @@
 > - **日常使用与命令速查（本文）**：设备连接、会话生命周期、`goto`/`act`/`wait`/`assert`/`invoke`、插件热重载、诊断采集（`trace`/`shots`/`video`）与回环 MCP 命令示例。
 > - **新增功能协同适配**：[ADB_AUTOMATION_ADAPTATION.md](./ADB_AUTOMATION_ADAPTATION.md) — 强制执行的自动化与插件协同适配指南（`@IntoSet` 贡献者、滚动容器、弹层、状态可观测性、诊断与跨源对齐）。
 > - **维护 `:core:automation` 与安全模型**：[ADB_AUTOMATION_ARCHITECTURE.md](./ADB_AUTOMATION_ARCHITECTURE.md) — 引擎内部架构、UID `2000` 与预授权、12 项权限范围、5 类中断语义、`SelfElevationGuard`、幂等账本、9 项诊断源与 ZIP 归档结构。
-> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/DEVELOPER_GUIDE.md)。
+> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/DEVELOPER_GUIDE.md)。
 
 ---
 

@@ -4,7 +4,7 @@
 
 Build a WeiloX source plugin from a working example. Search a small catalog, open an album and play a 12-second synthetic tune with timed lyrics. No account is needed for the sample.
 
-[Download 0.2.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.2.0) · [WeiloX 2.0.74, build b53b4ecb](https://github.com/KevinChen222/WeiloX/tree/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
+[Download 0.3.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.3.0) · [WeiloX 2.0.75, build 5a8efcdf](https://github.com/KevinChen222/WeiloX/tree/5a8efcdf5cd8ac97d331fc986942ffda398b0260) · [Roadmap and validation](https://github.com/KevinChen222/WeiloX/issues/41)
 
 [Map source capabilities](docs/en/agent.md#coverage) · [Example response](examples/recipes/source.json)
 

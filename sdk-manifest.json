@@ -1,60 +1,60 @@
 {
-  "sdkVersion": "0.2.0",
+  "sdkVersion": "0.3.0",
   "upstream": "KevinChen222/WeiloX",
-  "upstreamCommit": "b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47",
-  "hostVersion": "2.0.74",
+  "upstreamCommit": "5a8efcdf5cd8ac97d331fc986942ffda398b0260",
+  "hostVersion": "2.0.75",
   "automationProtocol": 1,
   "testSchema": 1,
   "pluginSchema": 1,
   "java": 17,
   "python": "3.10+",
   "runtimeInventory": "tools/runtime/runtime.json",
-  "runtimeTreeSha256": "2eb5505d066efcde47b82a556a81c9558c46e44f604c85e3c81846a2bab56820",
+  "runtimeTreeSha256": "27784033542def3d7a20f0b539db86843eab66af493d61b36cf1c28a30a6ef2a",
   "files": {
     "docs/upstream/ADB_AUTOMATION_ADAPTATION.md": {
       "source": "docs/ADB_AUTOMATION_ADAPTATION.md",
       "upstreamSha256": "d2c101b31e6b8d1ea9022a795fb3938222c9cea9a15c205ab4ff79ee35a5f23c",
-      "sha256": "73f787a4e1c6b255a5b3d105be38320689fb4cdab78fecf21357575b52fe875c"
+      "sha256": "14a528bd97d06b8f27d03bed4f5d9beb29488a50b01c5b3542d6985913ad8385"
     },
     "docs/upstream/ADB_AUTOMATION_ARCHITECTURE.md": {
       "source": "docs/ADB_AUTOMATION_ARCHITECTURE.md",
       "upstreamSha256": "40ce579bab72005f5739baa5d2bd921f9db26a4017c7215fa3f96f422bf10702",
-      "sha256": "fff03723ebc60ccdf365d0b5e8356720bd12bfd427ac36c2fa5505e463679e65"
+      "sha256": "6e5f3aed6878d8fa4fb61946840c35e84c2fe82b399af1219cb30137c75bcaa2"
     },
     "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
       "source": "docs/ADB_AUTOMATION_GUIDE.md",
       "upstreamSha256": "87aa96e9db38b377837afda25068244f2a846ca9982f63297e8a4615c23b3e7e",
-      "sha256": "f9bd10728a478e3d49c0b3ae9d8f4dd3837977bb95b7a2a8b4bae720a261c926"
+      "sha256": "ca9c9444c2cda833790cf0b2cac0262b8119678029e51ab233d9fb402798fd30"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.en.md",
       "upstreamSha256": "2f4b22792995e9f5da8c376728c7fce6809f7479d03130145d57bdf594570ce9",
-      "sha256": "bc3aa0e03492381cee1e2f1d2ca71be4e34863ebd8078afca2a6b01a9baf182c"
+      "sha256": "b4d8d6905b974a93ad7fd9e3a679eb57b54424691f1dafa1da39eaae5655159b"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.md",
       "upstreamSha256": "a695fba3ee6a6fa3edd0e50d1fb5341cb0fd9c6e1652836cd5602b753107af16",
-      "sha256": "92d5623bc38665742e98bd2c6dffc38c41feefa19490986737fa72df9e8a6f1e"
+      "sha256": "22d487c1e3f869d5e6e74e8480313e89918ae66a43f837ef419e6b39335a7c7a"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
       "upstreamSha256": "d03a2a0cf367985b6adf64bb188d4c726a7d9625a9fac73c36d45c138ad05b7e",
-      "sha256": "604949ce936eab7c6d34e47a15622fd2040cf23f5ccfad2a6c7305e396371ef5"
+      "sha256": "7dce847c81c40368a92af5fcf4a032b0d4950b013ae6f697b3948d1ef9f22a27"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
       "upstreamSha256": "74a7cd3482660a801f8eb0b60eaf12373df24e958807e91efb9ed8337a9d2582",
-      "sha256": "2c6441e3f425872a7d5821a926f6d24b4d88aa184b489b9b208d24b64078fa09"
+      "sha256": "cf7e15c6433ab8814bdb6d3145739c7151910a38366352f6200c55ebf92c7395"
     },
     "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
       "source": "docs/PLUGIN_TESTING_GUIDE.md",
       "upstreamSha256": "67f7af3842ad0ff988356f17ecf36d24f8865eea0fc8c8dc8e8115e4cdb12004",
-      "sha256": "3a30c0089834322833115d0b0ae33dfd8d04d73dc3cfc3585040b0b0513e0258"
+      "sha256": "cabe82a4ed3d191431ebc4086248c9abb0a0aa9f19731993296f35be0e9c1268"
     },
     "docs/upstream/PLUGIN_TESTING_REFERENCE.md": {
       "source": "docs/PLUGIN_TESTING_REFERENCE.md",
       "upstreamSha256": "d9f8d0a4ed45ca00cf1756fb637f2fd8625a47ee54f9101e130ba4467993b58e",
-      "sha256": "30cd223fc7c1c341be5bad343d2bf267b838005cce0fe638928567ec7cc40ed2"
+      "sha256": "8435714708b9a01b662bf099cfc387162c01c9b31d15ef84e43a1a13dec4d370"
     },
     "examples/upstream/demo-plugin-pkg/icon.png": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",

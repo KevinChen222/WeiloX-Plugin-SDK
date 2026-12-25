@@ -4,7 +4,7 @@
 > - **引擎维护与安全模型（本文）**：`:core:automation` 内部架构、调用方信任与预授权模型、12 项权限范围、5 类中断语义、`SelfElevationGuard`、幂等账本与限流冷却、9 项诊断数据源、ZIP 二进制归档结构及回环 MCP 安全守卫。
 > - **日常使用与命令速查**：[ADB_AUTOMATION_GUIDE.md](./ADB_AUTOMATION_GUIDE.md)
 > - **新增功能协同适配**：[ADB_AUTOMATION_ADAPTATION.md](./ADB_AUTOMATION_ADAPTATION.md)
-> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/DEVELOPER_GUIDE.md)。
+> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/DEVELOPER_GUIDE.md)。
 
 ---
 

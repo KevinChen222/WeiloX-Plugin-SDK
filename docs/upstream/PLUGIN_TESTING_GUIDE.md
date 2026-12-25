@@ -3,7 +3,7 @@
 > **插件测试文档导航（按用途查阅）**
 > - **日常测试与工作流（本文）**：离线 JVM 契约测试 CLI（`:core:plugin-runtime:testPluginContract`）、12 个真机 `plugin.*` ADB/MCP 工具、内置用例 ID，以及可直接复制的 Bash/zsh、Windows CMD 与回环 MCP 工作流。
 > - **深度参考与框架扩展**：[PLUGIN_TESTING_REFERENCE.md](./PLUGIN_TESTING_REFERENCE.md) — 模块分层、安全保证、三层/五类能力/九大套件/根因分类体系、完整 62 钩子 + 2 LX（共 64 项）矩阵、多实例与自建服校验、`entityRef` 链式引用、播放上下文恢复、`PluginLyricsParseInspector`、JSON Schema，以及贡献者新增钩子 6 文件对齐清单。
-> - **相关指南**：[WeiloX-Plugin-SDK](https://github.com/KevinChen222/WeiloX-Plugin-SDK) · [ADB_AUTOMATION_GUIDE.md](./ADB_AUTOMATION_GUIDE.md) · [ADB_AUTOMATION_ADAPTATION.md](./ADB_AUTOMATION_ADAPTATION.md) · [PLUGIN_DEVELOPMENT_GUIDE.md](./PLUGIN_DEVELOPMENT_GUIDE.md) / [EN](./PLUGIN_DEVELOPMENT_GUIDE.en.md) · [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/DEVELOPER_GUIDE.md)。
+> - **相关指南**：[WeiloX-Plugin-SDK](https://github.com/KevinChen222/WeiloX-Plugin-SDK) · [ADB_AUTOMATION_GUIDE.md](./ADB_AUTOMATION_GUIDE.md) · [ADB_AUTOMATION_ADAPTATION.md](./ADB_AUTOMATION_ADAPTATION.md) · [PLUGIN_DEVELOPMENT_GUIDE.md](./PLUGIN_DEVELOPMENT_GUIDE.md) / [EN](./PLUGIN_DEVELOPMENT_GUIDE.en.md) · [DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/DEVELOPER_GUIDE.md)。
 
 ---
 

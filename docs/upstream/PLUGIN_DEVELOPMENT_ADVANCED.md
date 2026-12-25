@@ -4,7 +4,7 @@
 >
 > **插件开发文档导航（按用途查阅）**：
 > - **进阶契约与排障（本文）**：`getMediaSource`（HLS/DASH/SABR v1/MediaDrm/多端点容灾/转码偏移跳转/分段 Range/预热）、`getLyric`（多轨 `structuredTracks`）、多实例与 `CatalogSyncFacet` 全库同步、播客与灵活 UI 扩展、三态认证与 `endpoint_list`、LX 增强器、`PerSourceTrafficBudget` 与 `requestPolicy`、沙箱内置垫片、运行诊断日志脱敏导出、高频故障速查与交付前自检。
-> - **入门、清单、核心 62 钩子与 ADB 热重载**：[PLUGIN_DEVELOPMENT_GUIDE.md](./PLUGIN_DEVELOPMENT_GUIDE.md) · **自建多实例参考插件**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/plugins/navidrome/plugin.json)
+> - **入门、清单、核心 62 钩子与 ADB 热重载**：[PLUGIN_DEVELOPMENT_GUIDE.md](./PLUGIN_DEVELOPMENT_GUIDE.md) · **自建多实例参考插件**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/plugins/navidrome/plugin.json)
 > - **插件自动化测试**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · [PLUGIN_TESTING_REFERENCE.md](./PLUGIN_TESTING_REFERENCE.md)
 
 ---
@@ -41,7 +41,7 @@
 ## 2. 歌词契约 `getLyric(musicItem)`（含多轨 `structuredTracks`）
 
 返回 `LyricResult | null`（播客单集无字幕时**直接返回 `null`** 触发 Show Notes 展示 `episodeDescription`）：
-0. **`structuredTracks`**（**最高优先级 0**，多轨结构化逐字/多声部歌词，与 OpenSubsonic `getLyricsBySongId` v1/v2 对等，参考 [`plugins/navidrome/src/lyrics.js`](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/plugins/navidrome/src/lyrics.js)）：`[{ lang?, kind?: "lyrics"|"translation"|"romanization", synced?, offsetMs?, displayTitle?, displayArtist?, lines: [{ startMs, endMs?, text?, translation?, romanization?, voiceAgent?, backgroundLines?, words?: [{ startMs, endMs?, text }] }] }]`。
+0. **`structuredTracks`**（**最高优先级 0**，多轨结构化逐字/多声部歌词，与 OpenSubsonic `getLyricsBySongId` v1/v2 对等，参考 [`plugins/navidrome/src/lyrics.js`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/plugins/navidrome/src/lyrics.js)）：`[{ lang?, kind?: "lyrics"|"translation"|"romanization", synced?, offsetMs?, displayTitle?, displayArtist?, lines: [{ startMs, endMs?, text?, translation?, romanization?, voiceAgent?, backgroundLines?, words?: [{ startMs, endMs?, text }] }] }]`。
 1. **`lines`**（优先级 1，单轨**毫秒**结构化逐字 JSON）：`[{ startMs(start|time), endMs(end|dur), text?, translation?(tlyric), romanization?, voiceAgent?, backgroundLines?, words?: [{ startMs(start), endMs(end|dur), text(word) }] }]`（英文词间空格留在 `text` 末尾，如 `"Glass "`）。
 2. **`rawYrc`**（优先级 2，别名 `yrc`）：`[lineStartMs,dur](wordStartMs,dur,0)词`。
 3. **`rawLrc`**（优先级 3，别名 `lrc`）：LRC / Enhanced LRC（支持 `v1:`/`v2:`/`bg:`）/ TTML / SRT / 纯文本。
@@ -90,7 +90,7 @@
 
 - **跨通道四级流量预算（`PerSourceTrafficBudget`）**：QuickJS HTTP 代理、Media3 音频流、Coil 封面拉取与离线下载按 `ServerId` 统一共享四级优先级通道（`PLAYBACK > INTERACTIVE > DOWNLOAD > BACKGROUND`，默认单源 4 并发、预留播放专属槽位、下载受限于 `max(1, total - 2)`）；同时叠加沙箱侧三级优先队列（`HIGH` 播放/鉴权 > `NORMAL` 交互浏览/歌词 > `LOW` 后台自动化）、**引用计数取消传播的宿主级单飞去重**与**完整 `Retry-After` 冷却执行**（宿主绝不截断服务端冷却时长，剩余冷却超预算时立即快速失败回传 `retryAfterMs`，`unknownRecovery: true` 时停重试并抑制隐式刷新）。可通过 `requestPolicy` 细调 `maxConcurrentRequests`（`1..8`）、`minRequestIntervalMs`（`0..5000`）、`respectRetryAfter`、`allowPreload`、`allowDownload` 与 `maxPlaylistBatchSize`（`1..100`，默认 `25`）。列表页严禁 `Promise.all` 批量预调 `getMediaSource`。
 - **多端点健康路由与反馈**：声明 `endpoint_list` 后，宿主向脚本注入已按健康度与当前网络（`env.network = { type, isMetered, label }`）排好序的只读 `env.endpoints`（索引 0 为当前最佳端点），脚本在每次非 TLS 请求完成后调用 `env.reportEndpointOutcome(endpointId, { ok, latencyMs?, statusCode?, errorCode? })` 回报延迟与可达性以驱动自动故障转移。
-- **能力门控全库同步（`CatalogSyncFacet`）**：仅当插件导出 `syncCatalogPage`（及可选 `getMusicFolders`/`getGenres`）时启用 `supportsFullCatalogSync = true`，宿主通过游标分页将清洗后的歌曲/专辑/艺人/歌单/星标按 `serverId`（多实例为 `plugin:<pkg>@<inst>`）镜像至 Room v16；未导出的常规流媒体插件保持 `supportsFullCatalogSync = false` 与 **0 Room 写入**。完整自建多实例参考实现见 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47/plugins/navidrome/plugin.json)。
+- **能力门控全库同步（`CatalogSyncFacet`）**：仅当插件导出 `syncCatalogPage`（及可选 `getMusicFolders`/`getGenres`）时启用 `supportsFullCatalogSync = true`，宿主通过游标分页将清洗后的歌曲/专辑/艺人/歌单/星标按 `serverId`（多实例为 `plugin:<pkg>@<inst>`）镜像至 Room v16；未导出的常规流媒体插件保持 `supportsFullCatalogSync = false` 与 **0 Room 写入**。完整自建多实例参考实现见 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/plugins/navidrome/plugin.json)。
 
 ---
 

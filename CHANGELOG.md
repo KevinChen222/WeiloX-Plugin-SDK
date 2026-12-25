@@ -1,5 +1,12 @@
 # Change log
 
+## 0.3.0
+
+- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.75 at `5a8efcdf`.
+- Added the full-parity multi-instance Navidrome / OpenSubsonic plugin under `examples/upstream/navidrome/` (`minHostVersion: "2.0.73"`, `supportsMultiInstance: true`, `deriveHostsFromEndpointVariables: true`, 41 exported hooks).
+- Expanded host contracts to 64 total hooks (62 primary + 2 LX enhancer), including `CatalogSyncFacet` (`supportsFullCatalogSync`), native `ENDPOINT_LIST` routing, multi-instance storage isolation, rich structured lyrics, and Backup v6.
+- Updated `tools/sdk.py pack` default output filename to `<id-slug>-v<version>.wlxplugin` so packaged archives always carry their plugin version.
+
 ## 0.2.0
 
 - Synced upstream contracts, verifier runtime, types, and `demo-plugin-pkg` to WeiloX 2.0.73 at `4499a0d3`.

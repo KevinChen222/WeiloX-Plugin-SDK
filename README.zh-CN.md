@@ -4,7 +4,7 @@
 
 从一首 12 秒的示例曲开始，完成搜索、进入专辑、播放和逐行歌词。样例无需账号。目录和歌词来自本地数据，真机起播会请求仓库里的合成音频。
 
-[下载 0.2.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.2.0)，契约取自 [WeiloX 2.0.74 的 b53b4ecb 提交](https://github.com/KevinChen222/WeiloX/tree/b53b4ecbdae7d356ecb005c0b05ad9b9e6d00d47)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
+[下载 0.3.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.3.0)，契约取自 [WeiloX 2.0.75 的 5a8efcdf 提交](https://github.com/KevinChen222/WeiloX/tree/5a8efcdf5cd8ac97d331fc986942ffda398b0260)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
 
 [先做音源能力映射](docs/zh-CN/agent.md#coverage) · [脱敏返回示例](examples/recipes/source.json)
 
