@@ -21,12 +21,14 @@ module.exports = {
   getArtistWorks: catalog.getArtistWorks,
   getArtistInfo: catalog.getArtistInfo,
   getArtistSections: catalog.getArtistSections,
+  getArtistSectionItems: catalog.getArtistSectionItems,
   getMusicSheetInfo: catalog.getMusicSheetInfo,
 
   // Media Streams, Artwork & Rich Structured Lyrics
   getMediaSource: media.getMediaSource,
   getAvailableQualities: media.getAvailableQualities,
   getCoverArt: media.getCoverArt,
+  getAnimatedArtwork: media.getAnimatedArtwork,
   getLyric: lyrics.getLyric,
 
   // Account Status & User Library

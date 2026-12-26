@@ -4,7 +4,7 @@
 
 从一首 12 秒的示例曲开始，完成搜索、进入专辑、播放和逐行歌词。样例无需账号。目录和歌词来自本地数据，真机起播会请求仓库里的合成音频。
 
-[下载 0.3.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.3.0)，契约取自 [WeiloX 2.0.75 的 5a8efcdf 提交](https://github.com/KevinChen222/WeiloX/tree/5a8efcdf5cd8ac97d331fc986942ffda398b0260)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
+[下载 0.3.0](https://github.com/KevinChen222/WeiloX-Plugin-SDK/releases/tag/v0.3.0)，契约取自 [WeiloX 2.0.84 的 067f79f0 提交](https://github.com/KevinChen222/WeiloX/tree/067f79f0635d42694a82941809be16bd4a1d4822)。[查看 #41 的交付与验收进度](https://github.com/KevinChen222/WeiloX/issues/41)。
 
 [先做音源能力映射](docs/zh-CN/agent.md#coverage) · [脱敏返回示例](examples/recipes/source.json)
 
@@ -34,7 +34,7 @@ python3 tools/sdk.py pack ../pulse/plugin
 | --- | --- |
 | 选模板 | [标准 ZIP](templates/standard) · [精简搜索](templates/minimal) · [认证与分页](templates/advanced) · [TypeScript](templates/typescript) · [播客](templates/podcast) · [LX 增强](templates/lx-enhancer) |
 | 实现一项能力 | [专项示例](examples/recipes) · [Navidrome 示例](examples/upstream/navidrome) · [完整 Demo](examples/upstream/demo-plugin-pkg) · [类型](types/weilox-plugin.d.ts) · [清单](schemas/plugin.manifest.schema.json) · [入门与核心指南](docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md) · [进阶契约](docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md) |
-| 安装和排障 | [原生 ADB 联调](docs/zh-CN/device.md) · [64 项接口矩阵](docs/device/hooks.md) · [测试指南](docs/upstream/PLUGIN_TESTING_GUIDE.md) · [测试参考](docs/upstream/PLUGIN_TESTING_REFERENCE.md) |
+| 安装和排障 | [原生 ADB 联调](docs/zh-CN/device.md) · [65 项接口矩阵](docs/device/hooks.md) · [测试指南](docs/upstream/PLUGIN_TESTING_GUIDE.md) · [测试参考](docs/upstream/PLUGIN_TESTING_REFERENCE.md) |
 | 中断后继续 | [短入口](AGENTS.md) · [检查点手册](docs/zh-CN/agent.md) · [任务索引](docs/index.json) |
 
 ## 给 Agent 的起手提示

@@ -3,13 +3,13 @@
 > **Language / 语言**：简体中文（当前） · [English Guide (`PLUGIN_DEVELOPMENT_GUIDE.en.md`)](./PLUGIN_DEVELOPMENT_GUIDE.en.md)
 >
 > **插件开发文档导航（按用途查阅）**：
-> - **入门、清单、核心 62 钩子与 ADB 热重载（本文）**：插件形态、`plugin.json`、安全沙箱与网络策略、6 大实体与全量 62 项运行时钩子、14 项错误码、本地校验打包与无线/USB ADB 热重载。
+> - **入门、清单、核心 63 钩子与 ADB 热重载（本文）**：插件形态、`plugin.json`、安全沙箱与网络策略、6 大实体与全量 63 项运行时钩子、14 项错误码、本地校验打包与无线/USB ADB 热重载。
 > - **进阶契约与排障**：[PLUGIN_DEVELOPMENT_ADVANCED.md](./PLUGIN_DEVELOPMENT_ADVANCED.md) — `getMediaSource`（HLS/DASH/SABR v1/MediaDrm/分段 Range/预热）、`getLyric`、播客与灵活 UI 扩展、三态认证、LX 增强器、`requestPolicy`、内置垫片、运行日志脱敏导出、高频故障速查与交付自检。
-> - **插件自动化测试**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md)（日常命令） · [PLUGIN_TESTING_REFERENCE.md](./PLUGIN_TESTING_REFERENCE.md)（62 钩子测试矩阵与 Schema）。
-> - **官方独立工具包与参考插件**：[`KevinChen222/WeiloX-Plugin-SDK`](https://github.com/KevinChen222/WeiloX-Plugin-SDK)（推荐，无需克隆宿主仓） · Schema [`plugin.manifest.schema.json`](../../schemas/plugin.manifest.schema.json) · 类型 [`weilox-plugin.d.ts`](../../types/weilox-plugin.d.ts) · 全 62 钩子示例 [`demo-plugin-pkg/`](../../examples/upstream/demo-plugin-pkg/plugin.json) · 单文件示例 [`demo-plugin.js`](../../examples/upstream/demo-plugin.js) · **独立多实例自建服参考插件（Navidrome / OpenSubsonic）**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/plugins/navidrome/plugin.json)。
+> - **插件自动化测试**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md)（日常命令） · [PLUGIN_TESTING_REFERENCE.md](./PLUGIN_TESTING_REFERENCE.md)（63 钩子测试矩阵与 Schema）。
+> - **官方独立工具包与参考插件**：[`KevinChen222/WeiloX-Plugin-SDK`](https://github.com/KevinChen222/WeiloX-Plugin-SDK)（推荐，无需克隆宿主仓） · Schema [`plugin.manifest.schema.json`](../../schemas/plugin.manifest.schema.json) · 类型 [`weilox-plugin.d.ts`](../../types/weilox-plugin.d.ts) · 全 63 钩子示例 [`demo-plugin-pkg/`](../../examples/upstream/demo-plugin-pkg/plugin.json) · 单文件示例 [`demo-plugin.js`](../../examples/upstream/demo-plugin.js) · **独立多实例自建服参考插件（Navidrome / OpenSubsonic）**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/067f79f0635d42694a82941809be16bd4a1d4822/plugins/navidrome/plugin.json)。
 
 > [!IMPORTANT]
-> **净室声明**：WeiloX 仅提供开源播放器宿主与隔离脚本运行时，不内置、不托管任何第三方平台脚本或音源接口；所有插件均由开发者或用户自主编写导入。文档中 `*.example.com` 均为虚构占位域名。当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准。
+> **净室声明**：WeiloX 仅提供开源播放器宿主与隔离脚本运行时，不内置、不托管任何第三方平台脚本或音源接口；所有插件均由开发者或用户自主编写导入。文档中 `*.example.com` 均为虚构占位域名。当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/067f79f0635d42694a82941809be16bd4a1d4822/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准。
 
 ---
 
@@ -20,7 +20,7 @@
 | 形态 | 后缀 | 适用场景 | 特色能力 |
 | :--- | :--- | :--- | :--- |
 | **模块化插件包（推荐）** | `.zip` / `.wlxplugin` | 中大型插件、自定义图标、播客与灵活扩展 | `plugin.json` 声明式清单、`icon.png`、`locales/*.json`、零构建相对 `require('./...')`（`.js`/`.cjs`/`.json`）、支持 `primary` 与 `lx_enhancer` |
-| **单文件一级音源** | `.js` | 轻量插件、兼容 MusicFree 社区脚本 | `module.exports = { platform, ... }`，支持全部 62 项一级钩子（60 顶层 + `qrAuth.{createQr,pollQr}`）、内联 `i18n` 与三态认证 |
+| **单文件一级音源** | `.js` | 轻量插件、兼容 MusicFree 社区脚本 | `module.exports = { platform, ... }`，支持全部 63 项一级钩子（61 顶层 + `qrAuth.{createQr,pollQr}`）、内联 `i18n` 与三态认证 |
 | **LX 高音质增强器** | `.js` / `.zip` | 挂载至任意主音源补充高音质流或歌词 | `kind: "lx_enhancer"` 或 `globalThis.lx`（`musicUrl` / `lyric` 2 项动作），失败自动回退主音源（播客自动跳过） |
 
 **模块化包目录布局**（自动剥离唯一顶层包装目录并忽略 `__MACOSX/`、`.DS_Store`、`Thumbs.db`）：
@@ -55,6 +55,7 @@ my-plugin-pkg/
 | `primaryKey` | `string[]` | 否 | — | 可选 MusicFree 主键列表（如 `["id"]`） |
 | `networkPolicy` | `object` | 否 | 公网（拦私网） | `{ allowedHosts?: string[], allowPrivateNetwork?: boolean, deriveHostsFromEndpointVariables?: boolean }`（见 §2.2） |
 | `requestPolicy` | `object` | 否 | 并发3/间隔0/429开/批25 | `{ maxConcurrentRequests?: 1..8, minRequestIntervalMs?: 0..5000, respectRetryAfter?: boolean, allowPreload?: bool\|null, allowDownload?: bool\|null, maxPlaylistBatchSize?: 1..100 }` |
+| `scrobblePolicy` | `object` | 否 | 阈值上报/批50/播客关/需登录 | `{ supportsNowPlaying?: bool, submissionTiming?: "threshold"\|"track_end", maxBatchSize?: 1..50, minListenSeconds?: 5..240, minListenRatio?: 0..1, supportsPodcastProgress?: bool, podcastProgressIntervalSec?: 15..600, requiresAuth?: bool }`（省略即保持 Navidrome/Subsonic 传统行为） |
 | `requestHeaders` | `array` | 否 | `[]` | `[{ hosts: string[], kinds: ("image"\|"audio")[], headers: Record<string,string> }]`（见 §2.3） |
 | `userVariables` | `array` | 否 | `[]` | `[{ key, name?, hint?, secret?, type? ("text"\|"password"\|"boolean"\|"select"\|"endpoint_list"), options?, endpointListSpec?, helpUrl? }]`（见 [进阶指南](./PLUGIN_DEVELOPMENT_ADVANCED.md#4-三态认证契约原生-mochi-登录-ui)） |
 | `webAuth` / `qrAuth` | `object` | 否 | — | 网页登录与二维码静态配置（见 [进阶指南](./PLUGIN_DEVELOPMENT_ADVANCED.md#4-三态认证契约原生-mochi-登录-ui)） |
@@ -95,7 +96,7 @@ my-plugin-pkg/
 ### 2.2 `networkPolicy`、动态端点白名单、通用 TOFU TLS 与跨通道流量预算
 
 - `allowedHosts`：精确域名（`"api.example.com"`）或子域通配（`"*.cdn.example.com"`，不匹配根域本身，避免裸 `"*"`），仅放行 `http://`/`https://`。
-- **动态端点白名单（`deriveHostsFromEndpointVariables: true`）与通用 TOFU TLS**：自建/私有服务器插件（如 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/5a8efcdf5cd8ac97d331fc986942ffda398b0260/plugins/navidrome/plugin.json)）可在 `userVariables` 中声明 `type: "endpoint_list"`（配置 `endpointListSpec: { maxEndpoints, allowInsecureHttp, supportsTofuPinning, defaultRouteMode, defaultUrlPlaceholder }`）并在 `networkPolicy` 开启 `deriveHostsFromEndpointVariables: true`。宿主会自动从用户配置的端点列表派生精确白名单主机（未配置端点时 fail-closed 拒绝出站），原生提供内网/外网多地址故障转移、`TofuCertificateRegistry` 通用自签证书首次信任指纹钉扎，并通过只读 `env.endpoints`、`env.network` 与 `env.reportEndpointOutcome(endpointId, { ok, latencyMs?, statusCode?, errorCode? })` 向脚本同步实时端点健康与排序。
+- **动态端点白名单（`deriveHostsFromEndpointVariables: true`）与通用 TOFU TLS**：自建/私有服务器插件（如 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/067f79f0635d42694a82941809be16bd4a1d4822/plugins/navidrome/plugin.json)）可在 `userVariables` 中声明 `type: "endpoint_list"`（配置 `endpointListSpec: { maxEndpoints, allowInsecureHttp, supportsTofuPinning, defaultRouteMode, defaultUrlPlaceholder }`）并在 `networkPolicy` 开启 `deriveHostsFromEndpointVariables: true`。宿主会自动从用户配置的端点列表派生精确白名单主机（未配置端点时 fail-closed 拒绝出站），原生提供内网/外网多地址故障转移、`TofuCertificateRegistry` 通用自签证书首次信任指纹钉扎，并通过只读 `env.endpoints`、`env.network` 与 `env.reportEndpointOutcome(endpointId, { ok, latencyMs?, statusCode?, errorCode? })` 向脚本同步实时端点健康与排序。
 - **首跳 + 逐跳重定向校验**：对 `301/302/303/307/308`（及 SABR 重定向）每跳重检白名单与 DNS 解析后 IP；默认 `allowPrivateNetwork: false` 拦截回环/私网/链路本地/CGNAT/保留网段及 DNS 重绑定（兼容公网域名经代理 TUN Fake-IP `198.18.0.0/15`）。跨主机、跨端口或 HTTPS→HTTP 降级时自动剥离**全部敏感认证头**（`Cookie`/`Authorization`/`Proxy-Authorization` 及所有 token/auth/session/secret/key 类自定义头）。URL 更新新增域名或放宽私网时弹窗要求用户确认。
 - **跨通道流量预算（`PerSourceTrafficBudget`）**：QuickJS HTTP 代理、Media3 音频流、Coil 封面拉取与离线下载按 `ServerId` 统一共享四级优先级流量预算（`PLAYBACK > INTERACTIVE > DOWNLOAD > BACKGROUND`，默认单源 4 并发并预留播放专属槽位），防止低配 NAS 或反代雪崩。
 
@@ -111,12 +112,12 @@ my-plugin-pkg/
 - **加密 KV `env.storage`**：`get(k)`、`set(k, jsonVal)`、`remove(k)`、`keys()`；硬限额：**最多 `128` 键、键名 `<= 256` 字符、单值 `<= 64 KiB`、总计 `<= 256 KiB`**（超限抛 `STORAGE_QUOTA_EXCEEDED`）。
 - **隐私、多实例与 `CatalogSyncFacet` Room 镜像门控**：
   - 当 `supportsMultiInstance: true` 时，宿主按 `scopeKey`（`<packageId>@<instanceId>`，对应 `ServerId = plugin:<pkg>@<inst>`）完全隔离每个实例的 `userVariables`、CookieJar、`env.storage`、TOFU 证书与快照，并向脚本注入 `env.packageId` 与 `env.instanceId`。
-  - 默认流媒体插件（`supportsFullCatalogSync == false`）严禁写入 Room 曲库表（0 Room 写入），主页、日推（04:00 跨日）、资料库、订阅播客与单集断点（最近 200 条）按 `(scopeKey, accountScope)` 存轻量 SWR 快照，登出/卸载即清；**仅当插件显式导出 `syncCatalogPage`（及可选 `getMusicFolders`/`getGenres`）启用 `CatalogSyncFacet`（`supportsFullCatalogSync == true`）时**，宿主才允许将清洗后的曲库按 `serverId` 镜像至 Room v16 以支持离线全文检索与大曲库分页。
+  - 默认流媒体插件（`supportsFullCatalogSync == false`）严禁写入 Room 曲库表（0 Room 写入），主页、日推（04:00 跨日）、资料库、订阅播客与单集断点（最近 200 条）按 `(scopeKey, accountScope)` 存轻量 SWR 快照，登出/卸载即清；**仅当插件显式导出 `syncCatalogPage`（及可选 `getMusicFolders`/`getGenres`）启用 `CatalogSyncFacet`（`supportsFullCatalogSync == true`）时**，宿主才允许将清洗后的曲库按 `serverId` 镜像至 Room v18 以支持离线全文检索与大曲库分页。
   - Cookie、凭据、明文 `userVariables` 与 `env.storage` **绝不进 Backup v6**（Backup v6 仅可选保存非敏感的多实例配置拓扑）。
 
 ---
 
-## 3. 一级独立音源核心契约（6 大实体、全量 62 钩子与 14 错误码）
+## 3. 一级独立音源核心契约（6 大实体、全量 63 钩子与 14 错误码）
 
 > 音频流（HLS/DASH/SABR v1/MediaDrm/分段 Range）、歌词、播客护栏与灵活扩展详规见 [PLUGIN_DEVELOPMENT_ADVANCED.md](./PLUGIN_DEVELOPMENT_ADVANCED.md)。
 
@@ -133,20 +134,20 @@ my-plugin-pkg/
 | **`PodcastItem`** | `id`, `title`(`name`) | `host`(`author`/`artist`/`dj`), `hostId`, `description`(`desc`/`summary`), `category`, `artwork`(`coverImg`/`picUrl`/`coverUrl`), `episodeCount`(`programCount`/`worksNum`), `subscriberCount`(`subCount`), `playCount`, `latestEpisodeTimeMs`(`lastUpdateTime`, **ms**), `subscribed`(`subed`) |
 | **`PodcastEpisodeItem`** | `id`(**推荐 `ep_` 前缀**, 缺省宿主自动补), `title` | `mediaType: "podcast_episode"`(宿主双写 `__weiloxMediaType`), `episodeId`, `podcastId`(`radioId`/`albumId`), `podcastTitle`(`podcastName`/`album`), `host`, `hostId`, `artwork`, `duration`(**整数秒**；`<= 86400` 按秒，`> 86400` 按 ms；`durationMs` 优先), `episodeDescription`(`description`/`desc`, Show Notes), `publishedAtEpochMs`(ms), `episodeNumber`(`serialNum`), `playCount` |
 
-### 3.2 全量 62 项运行时钩子总表（`page` 均从 1 起；`isEnd` 缺省 `true`，空数组强制 `true`，禁重复末页）
+### 3.2 全量 63 项运行时钩子总表（`page` 均从 1 起；`isEnd` 缺省 `true`，空数组强制 `true`，禁重复末页）
 
-| 分类（62 项） | 钩子签名与返回契约 |
+| 分类（63 项） | 钩子签名与返回契约 |
 | :--- | :--- |
 | **搜索与联想（2）** | `search(query, page, type)` → `{ isEnd?, data: Item[] }`（内置 6 类型或 `customSearchTypes[].id`）；`getSearchSuggestions(query)` → `string[]` 或 `{ data\|suggestions\|items }`（最多 20 条） |
 | **发现与榜单（6）** | `getRecommendSheetTags()` → `{ pinned?: Tag[], data?: { title, data: Tag[] }[] }`；`getRecommendSheetsByTag(tag, page)` → `{ isEnd?, data: SheetItem[] }`（首页默认传 `{ id: "", title: "默认" }`）；`getTopLists()` → `{ title, data: SheetItem[] }[]`；`getTopListDetail(item, page)` → `{ isEnd?, total?, topListItem?, musicList\|data: MusicItem[] }`；`getSimilarSongs(item, count?)` → `MusicItem[]`\|`{ songs\|data }`；`getRandomSongs({ size?, genre?, musicFolderId? })` → `MusicItem[]`\|`{ songs\|data }` |
 | **详情、导入与分享（11）** | `getAlbumInfo(album, page)` → `{ isEnd?, total?, albumItem?, musicList\|data }`；`getMusicSheetInfo(sheet, page)` → `{ isEnd?, total?, sheetItem?, musicList\|data }`；`getArtistWorks(artist, page, type: "music"\|"album")` → `{ isEnd?, artistItem?\|artist?, data }`（可选 `artistItem`/`artist` 回填艺人头像与元数据；作品 `originalReleaseDate`/`releaseDate`/`date` 按 `YYYY` / `YYYY-MM` / `YYYY-MM-DD` 保留原始精度不虚构月日）；`getArtistInfo(artist)` → `{ biography?\|bio?, similarArtists?: ArtistItem[], musicBrainzId?, externalUrl?\|lastFmUrl?, avatar?\|portraitUrl?\|artwork?\|picUrl?, artistItem?\|artist?, heroImages?\|heroImage?, aliases?\|aliasNames?, region?, genres?, origin?, birthDate?, latestRelease?, featuredRelease?, topSongs?, actions? }` 或 `null`；`getArtistSections(artist)` → `ArtistSectionSpec[]` 或 `{ sections\|data?, latestRelease?, featuredRelease?, heroImages? }`（未知 `itemType` 自动跳过，空终态栏目自动收起）；`getArtistSectionItems(artist, sectionId, pageOrCursor)` → `{ items\|data\|musicList, itemType?, nextPage?, nextCursor?, isEnd?, hasMore? }`；`importMusicSheet(urlLike)` → `MusicItem[]` 或 `{ id?, title?, coverImg?, sheetItem?, musicList\|data }`；`importMusicItem(urlLike)` → `MusicItem`；`getShareLink(itemType, item, options?)`（别名 `getShareUrl`）→ `http(s)://` 字符串或 `{ url, title?, text? }`（未导出或返回空时自动回退实体 `shareUrl`/`webUrl`/`externalUrl`）；`listShares()` → `PluginShareItem[]`\|`{ shares\|data }`；`deleteShare(shareId)` → `bool`\|`{ ok, message? }` |
-| **流、封面、DRM 与歌词（5）** | `getMediaSource(item, quality, options)`（支持 `purpose`/`networkType`/`transcodeProfile`/`timeOffsetSec`/`estimateContentLength` 与 `fallbackCandidates`）；`getCoverArt(coverArtId, sizePx?)` → `http(s)://` 字符串或 `{ url, headers?, endpointId?, expiresInSec?, cacheControl?, candidates? }`（导出后允许实体携带不透明 `coverArtId`）；`acquireDrmLicense(req)`；`getAvailableQualities(item)` → `string[]` \| `{ qualities\|data }` \| `Record`；`getLyric(item)`（支持多轨 `structuredTracks`、`romanization`、`voiceAgent`、`backgroundLines`、`offsetMs`） |
+| **流、封面、DRM 与歌词（6）** | `getMediaSource(item, quality, options)`（支持 `purpose`/`networkType`/`transcodeProfile`/`timeOffsetSec`/`estimateContentLength` 与 `fallbackCandidates`）；`getCoverArt(coverArtId, sizePx?)` → `http(s)://` 字符串或 `{ url, headers?, endpointId?, expiresInSec?, cacheControl?, candidates? }`（导出后允许实体携带不透明 `coverArtId`）；`getAnimatedArtwork(albumItem)` → `{ squareVideoUrl?, tallVideoUrl?, aspectRatio?, mimeType?, headers?, previewFrameUrl?, cacheControl?, sourceKind? }` 或 `null`（普通静态专辑返回 `null`）；`acquireDrmLicense(req)`；`getAvailableQualities(item)` → `string[]` \| `{ qualities\|data }` \| `Record`；`getLyric(item)`（支持多轨 `structuredTracks`、`romanization`、`voiceAgent`、`backgroundLines`、`offsetMs`） |
 | **认证状态（4）** | `getAuthStatus()` → `{ loggedIn, account?, message? }`；`logout()`；`qrAuth.createQr()`；`qrAuth.pollQr(key)` |
 | **账号曲库、云队列与日推（10）** | `getUserPlaylists(page)` → `{ isEnd?, likedPlaylist\|liked?, created?, subscribed? }` 或扁平数组；`getUserLikedSongs(page)`；`getUserLikedSongIds()` → `string[]`\|`{ ids\|data }`；`getUserSavedAlbums(page)`；`getUserFollowedArtists(page)`；`getUserRecentSongs(limit /* 1..500 */)`；`getDailyRecommendSongs()` → `MusicItem[]`\|`{ title?, subtitle?, dateLabel?, reasonBySongId?, data\|songs\|musicList }`；`getDailyRecommendPlaylists()`；`getPersonalFm()`；`getPlayQueue()` → `{ entries\|entry\|songs: MusicItem[], currentIndex?, currentSongId\|current?, positionMs\|position?, changedEpochMs\|changed?, changedBy? }` 或 `null` |
-| **双向写入与播放记录（14）** | `setSongLiked(item, liked)`；`setSongRating(item, rating /* 0..5, 0 清除 */)` → `bool`\|`{ ok, message? }`；`scrobble({ items, submission })` → `bool`\|`{ ok, message? }`；`savePlayQueue({ songs, songIds, currentIndex?, currentSongId?, positionMs })` → `bool`\|`{ ok, message? }`；`checkCollectionSaved(type: "sheet"\|"album"\|"artist"\|"podcast", item)` → `bool`\|`{ saved\|isSub\|followed\|subscribed\|subed }`；`setCollectionSaved(type, item, saved)`；`createPlaylist({ title, description?, isPrivate, initialSongs? })` → `SheetItem`\|`{ ok?, playlist\|sheetItem?, message? }`；`deletePlaylist(sheet)`；`addSongsToPlaylist(sheet, items)`；`removeSongsFromPlaylist(sheet, items, { songIndexes? }?)`；`renamePlaylist(sheet, newTitle)`；`updatePlaylistMetadata(sheet, { title?, description?, isPrivate? })`；`replacePlaylistTracks(sheet, items, { name?, isPrivate?, enforcePrivateLock? }?)`；`reorderPlaylistTracks(sheet, fromIdx, toIdx)`（0-based）。写入失败返回 `false` 或 `{ ok: false, message? }` 触发回滚 |
+| **双向写入与播放记录（14）** | `setSongLiked(item, liked)`；`setSongRating(item, rating /* 0..5, 0 清除 */)` → `bool`\|`{ ok, message? }`；`scrobble({ items, submission })`（向后兼容；每个 `ScrobbleItem` 除 `song`（在线与离线回放均完整保留元数据与 `sourcePayloadJson`）与 `playedAtEpochMs?` 外，还可选携带 `startedAtEpochMs`/`endedAtEpochMs`/`playedDurationMs`/`durationMs`/`startPositionMs`/`endPositionMs`/`playbackSpeed`/`endReason`/`eventType`/`mediaType`/`sourceContext`/`isOfflinePlayback`）→ `bool`\|`{ ok, message? }`；`savePlayQueue({ songs, songIds, currentIndex?, currentSongId?, positionMs })` → `bool`\|`{ ok, message? }`；`checkCollectionSaved(type: "sheet"\|"album"\|"artist"\|"podcast", item)` → `bool`\|`{ saved\|isSub\|followed\|subscribed\|subed }`；`setCollectionSaved(type, item, saved)`；`createPlaylist({ title, description?, isPrivate, initialSongs? })` → `SheetItem`\|`{ ok?, playlist\|sheetItem?, message? }`；`deletePlaylist(sheet)`；`addSongsToPlaylist(sheet, items)`；`removeSongsFromPlaylist(sheet, items, { songIndexes? }?)`；`renamePlaylist(sheet, newTitle)`；`updatePlaylistMetadata(sheet, { title?, description?, isPrivate? })`；`replacePlaylistTracks(sheet, items, { name?, isPrivate?, enforcePrivateLock? }?)`；`reorderPlaylistTracks(sheet, fromIdx, toIdx)`（0-based）。写入失败返回 `false` 或 `{ ok: false, message? }` 触发回滚 |
 | **目录分类与全库同步（3）** | `getMusicFolders()` → `PluginMusicFolder[]`\|`{ folders\|data }`；`getGenres()` → `PluginGenre[]`\|`{ genres\|data }`；`syncCatalogPage({ scope, cursor?, limit?, musicFolderId?, albumListType?, genre?, fromYear?, toYear?, background? })` → `{ scope?, songs?, albums?, artists?, playlists?, starred?, nextCursor?, isEnd?, totalCount?, serverModifiedEpochMs? }`（导出后启用 `supportsFullCatalogSync`） |
 | **一级播客（4 · v2.0.36+）** | `getPodcastInfo(podcast, page, { sortOrder: "newest"\|"oldest" })` → `{ isEnd?, podcastItem\|podcast?, data\|episodes\|musicList, totalCount\|total? }`；`getPodcastEpisodes(podcast, page, opts)`；`getUserSubscribedPodcasts(page)`；`getRecommendPodcasts(page)` |
-| **灵活扩展（3 · v2.0.36+）** | `getLibrarySections()`；`getLibrarySectionItems(sectionId, page)`；`getHomeSections()` → `HomeSection[]` 或 `{ replaceDefault?: bool, heroItems?: Item[] (<=6), sections\|data?: HomeSection[] }` |
+| **灵活扩展（3 · v2.0.36+）** | `getLibrarySections()`；`getLibrarySectionItems(sectionId, page)`；`getHomeSections()` → `HomeSection[]` 或 `{ replaceDefault?: bool, heroItems?: Item[] (<=6), sections\|data?: HomeSection[] }`（栏目可选 `displayStyle?: "auto"\|"square_rail"\|"portrait_editorial"`、`attribution?: { label, title, coverArtId?, targetType?, targetId? }`、`hasMore?`、`seeAllTargetId?`；条目可选 `isExplicit?`） |
 
 ### 3.3 标准结构化错误码（14 项 `PluginErrorCode`）
 
@@ -189,7 +190,7 @@ npx esbuild src/index.ts --bundle --platform=neutral --format=cjs --target=es202
 ```
 
 > [!TIP]
-> **真机自动化插件测试（ADB / Loopback MCP）**：完成离线 `verifyPluginScript` / `testPluginContract` 后，可直接通过 `plugin.*` 工具在 Release APK 真机上执行全 62 项主音源钩子 + 2 项 LX 动作的契约/运行期/集成自动化测试、不透明 `entityRef` 链式流转、带自动上下文恢复的真实播放验证与歌词解析核对。详见 **[插件自动化测试指南 (`PLUGIN_TESTING_GUIDE.md`)](./PLUGIN_TESTING_GUIDE.md)**。
+> **真机自动化插件测试（ADB / Loopback MCP）**：完成离线 `verifyPluginScript` / `testPluginContract` 后，可直接通过 `plugin.*` 工具在 Release APK 真机上执行全 63 项主音源钩子 + 2 项 LX 动作（共 65 项）的契约/运行期/集成自动化测试、不透明 `entityRef` 链式流转、带自动上下文恢复的真实播放验证与歌词解析核对。详见 **[插件自动化测试指南 (`PLUGIN_TESTING_GUIDE.md`)](./PLUGIN_TESTING_GUIDE.md)**。
 
 ### 4.2 原生无线 / USB ADB 插件安装、校验与同版本热重载
 

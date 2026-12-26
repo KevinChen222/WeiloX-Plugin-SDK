@@ -26,7 +26,37 @@ function qualityTierForTranscode(format, maxBitRateKbps) {
   return "low";
 }
 
-function resolveRequestedProfile(quality, options) {
+function pickCompatibleTranscodeProfile(excludeCodecs) {
+  const excluded = Object.create(null);
+  if (Array.isArray(excludeCodecs)) {
+    for (let i = 0; i < excludeCodecs.length; i++) {
+      const m = String(excludeCodecs[i] || "").split(";")[0].trim().toLowerCase();
+      if (m) excluded[m] = true;
+    }
+  }
+  if (!excluded["audio/mpeg"]) {
+    return { isOriginal: false, format: "mp3", maxBitRateKbps: 320 };
+  }
+  if (!excluded["audio/opus"]) {
+    return { isOriginal: false, format: "opus", maxBitRateKbps: 256 };
+  }
+  return { isOriginal: false, format: "aac", maxBitRateKbps: 320 };
+}
+
+function isTrackMimeExcluded(musicItem, excludeCodecs) {
+  if (!Array.isArray(excludeCodecs) || excludeCodecs.length === 0) return false;
+  const rawMime = mappers.nonBlankString(musicItem && (musicItem.mimeType || musicItem.contentType));
+  if (!rawMime) return false;
+  const baseMime = rawMime.split(";")[0].trim().toLowerCase();
+  if (!baseMime) return false;
+  for (let i = 0; i < excludeCodecs.length; i++) {
+    const ex = String(excludeCodecs[i] || "").split(";")[0].trim().toLowerCase();
+    if (ex && ex === baseMime) return true;
+  }
+  return false;
+}
+
+function resolveRequestedProfile(musicItem, quality, options) {
   const opts = options && typeof options === "object" ? options : {};
   const explicit = opts.transcodeProfile && typeof opts.transcodeProfile === "object"
     ? opts.transcodeProfile
@@ -43,20 +73,27 @@ function resolveRequestedProfile(quality, options) {
     };
   }
 
-  const tier = String(opts.qualityTier || quality || "lossless").trim().toLowerCase();
+  const tier = String(opts.qualityTier || opts.maxTier || quality || "lossless").trim().toLowerCase();
+  let profile;
   if (tier === "hires" || tier === "lossless" || tier === "super" || tier === "raw") {
-    return { isOriginal: true, format: "raw", maxBitRateKbps: 0 };
+    profile = { isOriginal: true, format: "raw", maxBitRateKbps: 0 };
+  } else if (tier === "high") {
+    profile = { isOriginal: false, format: "mp3", maxBitRateKbps: 320 };
+  } else if (tier === "standard") {
+    profile = { isOriginal: false, format: "mp3", maxBitRateKbps: 192 };
+  } else if (tier === "low") {
+    profile = { isOriginal: false, format: "mp3", maxBitRateKbps: 128 };
+  } else {
+    profile = { isOriginal: true, format: "raw", maxBitRateKbps: 0 };
   }
-  if (tier === "high") {
-    return { isOriginal: false, format: "mp3", maxBitRateKbps: 320 };
+
+  if (
+    profile.isOriginal &&
+    (opts.preferCompatibleAudio === true || isTrackMimeExcluded(musicItem, opts.excludeCodecs))
+  ) {
+    return pickCompatibleTranscodeProfile(opts.excludeCodecs);
   }
-  if (tier === "standard") {
-    return { isOriginal: false, format: "mp3", maxBitRateKbps: 192 };
-  }
-  if (tier === "low") {
-    return { isOriginal: false, format: "mp3", maxBitRateKbps: 128 };
-  }
-  return { isOriginal: true, format: "raw", maxBitRateKbps: 0 };
+  return profile;
 }
 
 function buildStreamCandidateUrl(ep, endpointName, authConfig, streamParams) {
@@ -74,10 +111,13 @@ async function getMediaSource(musicItem, quality, options) {
 
   const opts = options && typeof options === "object" ? options : {};
   const purpose = String(opts.purpose || "play").trim().toLowerCase();
-  const profile = resolveRequestedProfile(quality, opts);
+  const profile = resolveRequestedProfile(musicItem, quality, opts);
   const authConfig = auth.getAuthConfig();
   const candidateEndpoints = endpoints.getCandidateEndpoints();
-  const caps = capabilities.getCachedCapabilities();
+  let caps = capabilities.getCachedCapabilities();
+  if (Number(caps.transcodeOffset) < 1 && !capabilities.isCacheFresh(caps)) {
+    caps = await capabilities.ensureCapabilities();
+  }
 
   const useDownloadEndpoint = purpose === "download" && profile.isOriginal;
   const endpointName = useDownloadEndpoint ? "download" : "stream";
@@ -120,6 +160,7 @@ async function getMediaSource(musicItem, quality, options) {
     url: primary.url,
     endpointId: primary.endpointId,
     headers: {},
+    streamFormat: "progressive",
     quality: effectiveQuality,
     cacheControl: "no-store",
     audioByteCachePolicy: "allow",
@@ -164,10 +205,11 @@ async function getCoverArt(coverArtId, sizePx) {
   const cleanId = mappers.nonBlankString(coverArtId);
   if (!cleanId) return null;
 
-  // Pass through already-qualified HTTP(S) external portrait URLs (e.g. Last.fm artistImageUrl).
-  if (/^https?:\/\//i.test(cleanId)) {
+  // Pass through already-qualified HTTP(S) or protocol-relative external portrait URLs (e.g. Last.fm artistImageUrl).
+  if (/^https?:\/\//i.test(cleanId) || cleanId.startsWith("//")) {
+    const qualifiedUrl = cleanId.startsWith("//") ? "https:" + cleanId : cleanId;
     return {
-      url: cleanId,
+      url: qualifiedUrl,
       cacheControl: "allow",
       expiresInSec: 3600
     };
@@ -201,8 +243,82 @@ async function getCoverArt(coverArtId, sizePx) {
   };
 }
 
+const ANIMATED_ARTWORK_NAMES = [
+  "animated_cover.mp4",
+  "cover_animated.mp4",
+  "motion.mp4",
+  "cover.mp4",
+  "cover.mov"
+];
+
+function extractExplicitAnimatedUrl(obj) {
+  if (!obj || typeof obj !== "object") return null;
+  const keys = ["animatedCoverUrl", "animatedArtworkUrl", "videoCoverUrl", "motionCoverUrl"];
+  for (let i = 0; i < keys.length; i++) {
+    const val = mappers.nonBlankString(obj[keys[i]]);
+    if (val && /^https?:\/\//i.test(val)) return val;
+  }
+  return null;
+}
+
+function matchAnimatedSidecarChild(children) {
+  if (!Array.isArray(children)) return null;
+  for (let p = 0; p < ANIMATED_ARTWORK_NAMES.length; p++) {
+    const targetName = ANIMATED_ARTWORK_NAMES[p];
+    for (let i = 0; i < children.length; i++) {
+      const child = children[i];
+      if (!child || typeof child !== "object" || child.isDir === true) continue;
+      const rawName = mappers.nonBlankString(child.path || child.title || "");
+      if (!rawName) continue;
+      const baseName = rawName.split(/[\\/]/).pop().toLowerCase();
+      if (baseName === targetName) return child;
+    }
+  }
+  return null;
+}
+
+async function getAnimatedArtwork(albumItem) {
+  const explicit = extractExplicitAnimatedUrl(albumItem);
+  if (explicit) {
+    return {
+      squareVideoUrl: explicit,
+      mimeType: /\.m3u8(\?|$)/i.test(explicit) ? "application/x-mpegURL" : "video/mp4",
+      cacheControl: "allow",
+      sourceKind: "native_server"
+    };
+  }
+  const albumId = mappers.idString(albumItem && albumItem.id);
+  if (!albumId) return null;
+
+  try {
+    const authConfig = auth.getAuthConfig();
+    const candidateEndpoints = endpoints.getCandidateEndpoints();
+    if (!candidateEndpoints || candidateEndpoints.length === 0) return null;
+    const dirRes = await http.executeSubsonicRequest({
+      endpoint: "getMusicDirectory",
+      params: [["id", albumId]]
+    });
+    const children = dirRes.response && dirRes.response.directory && dirRes.response.directory.child;
+    const match = matchAnimatedSidecarChild(children);
+    const childId = match && mappers.idString(match.id);
+    if (!childId) return null;
+    const url = buildStreamCandidateUrl(candidateEndpoints[0], "download", authConfig, [["id", childId]]);
+    const lowerPath = String(match.path || match.title || "").toLowerCase();
+    return {
+      squareVideoUrl: url,
+      mimeType: lowerPath.endsWith(".mov") ? "video/quicktime" : "video/mp4",
+      cacheControl: "allow",
+      sourceKind: "native_server"
+    };
+  } catch (_) {
+    // Ordinary static albums or servers without directory video entries gracefully degrade to null.
+    return null;
+  }
+}
+
 module.exports = {
   getMediaSource,
   getAvailableQualities,
-  getCoverArt
+  getCoverArt,
+  getAnimatedArtwork
 };
