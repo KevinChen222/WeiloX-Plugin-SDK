@@ -84,7 +84,13 @@ class HostProtocol(unittest.TestCase):
     def test_matrix(self):
         matrix = (ROOT / "docs/device/hooks.md").read_text(encoding="utf8")
         self.assertEqual(len({line.split("|")[1] for line in matrix.splitlines()
-                              if line.startswith("| ") and not line.startswith("| Hook ")}), 65)
+                              if line.startswith("| ") and not line.startswith("| Hook ")}), 66)
+        sys.path.insert(0, str(ROOT / "tools"))
+        import source_map
+        mapped = source_map.inventory([ROOT / "examples/recipes/source.json"])
+        self.assertEqual(len(mapped["hooks"]), 66)
+        self.assertEqual(mapped["hooks"]["scrobble"]["flags"], "AWBS")
+        self.assertIn("getPlaybackContinuation", mapped["hooks"])
 
 
 if __name__ == "__main__":

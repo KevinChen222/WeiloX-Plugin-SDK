@@ -1,8 +1,8 @@
 {
   "sdkVersion": "0.3.0",
   "stage": "release",
-  "hostVersion": "2.0.84",
-  "upstreamCommit": "067f79f0635d42694a82941809be16bd4a1d4822",
+  "hostVersion": "2.0.92",
+  "upstreamCommit": "ee3b74c321e6e91468bd3f94e855af7270cad58d",
   "offline": {
     "requires": [
       "Python >=3.10",
@@ -74,12 +74,12 @@
       "pauseResume": true,
       "progressedMs": 166,
       "notVerified": [
-        "WeiloX 2.0.73 (getArtistSections / getArtistSectionItems)",
+        "WeiloX 2.0.73-2.0.92 (getArtistSections, getAnimatedArtwork, getPlaybackContinuation, scrobble/playback tools)",
         "USB",
         "continuous playback",
         "visual lyric sync"
       ],
-      "limitation": "Escape colons in JSON extras with tools/device/plan.py. Album, media, lyrics and playback plans passed with this encoding.",
+      "limitation": "Escape colons in JSON extras with tools/device/plan.py (or use argsJsonB64 on WeiloX 2.0.90+). Album, media, lyrics and playback plans passed with colon escaping.",
       "seek": true
     }
   }

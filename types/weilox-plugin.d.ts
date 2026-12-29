@@ -280,6 +280,38 @@ export interface PluginShareLinkObject {
 
 export type PluginShareLinkResult = string | PluginShareLinkObject | null | undefined;
 
+/**
+ * Context passed to `getPlaybackContinuation(musicItem, context?)`.
+ */
+export interface PluginPlaybackContinuationContext {
+  /** Entry surface initiating single-song playback (e.g. `"search"` or `"home"`). */
+  entryPoint?: string;
+  /** Host-bounded maximum number of continuation tracks to append. */
+  maxItems?: number;
+}
+
+/**
+ * Optional queue source attribution returned alongside `getPlaybackContinuation` tracks.
+ */
+export interface PluginPlaybackContinuationSourceContext {
+  title: string;
+  type?: ScrobbleSourceType | "sheet";
+  sourceId?: string;
+}
+
+export interface PluginPlaybackContinuationResultObject {
+  songs?: MusicItem[];
+  data?: MusicItem[];
+  items?: MusicItem[];
+  sourceContext?: PluginPlaybackContinuationSourceContext | null;
+}
+
+export type PluginPlaybackContinuationResult =
+  | MusicItem[]
+  | PluginPlaybackContinuationResultObject
+  | null
+  | undefined;
+
 export interface RemotePlayQueueResult {
   entries?: MusicItem[];
   entry?: MusicItem[];
@@ -376,6 +408,9 @@ export interface PluginRequestHeaderRule {
 
 /**
  * Optional per-plugin rate-limiting and capability policy enforced by `OkHttpPluginHttpProxy`.
+ * Note: Read-only `GET`/`HEAD` HTTP calls made via `axios`/`fetch` may also be served from a
+ * host-managed per-(plugin, account) disk HTTP cache that respects `Cache-Control`, `ETag`, and
+ * `no-store`, bypasses write/auth/license/scrobble/media responses, and clears on logout/account switch.
  */
 export interface PluginRequestPolicy {
   /** Clamped by host to `1..8` (default `3`). */
@@ -540,6 +575,12 @@ export interface MusicItem {
   qualitys?: Array<AudioQualityTier | MusicFreeQuality | LxAudioQuality | string> | Record<string, unknown>;
   recommendReason?: string;
   reason?: string;
+  /**
+   * Optional declarative hint: when `true` and `albumId` is non-blank (and the plugin does not
+   * export `getPlaybackContinuation`), single-song playback from Search/Home fetches `getAlbumInfo`
+   * and appends tracks strictly after this item into `QueueSection.CONTINUATION`.
+   */
+  expandAlbumOnSinglePlay?: boolean;
   lxSource?: string;
   [extra: string]: unknown;
 }
@@ -1273,9 +1314,15 @@ export type PluginDrmScheme = "widevine" | "clearkey";
 /**
  * Declarative per-stream Android MediaDrm configuration returned by `getMediaSource()`.
  * - `licenseUrl` is strictly enforced against the plugin's `networkPolicy` & SSRF guard.
- * - DRM streams always force `cacheControl = "no-store"`, disk `audioByteCachePolicy = "no-store"`
- *   (zero `SimpleCache` disk writes), and `allowDownload = false`. Non-preview adaptive/DRM streams
- *   still support bounded RAM-only next-track pre-warming (`<= 4 MiB`, 1 track) unless `allowPreload = false`.
+ * - DRM streams permanently enforce `cacheControl = "no-store"` (signed `.m3u8` playlists are never
+ *   persisted on disk), `allowDownload = false`, zero plaintext `SimpleCache` writes, and live
+ *   Widevine/MediaDrm license validation on every playback session.
+ * - Next-track adaptive/DRM pre-warming is enabled by default (`allowPreload` defaults to `true`;
+ *   set `allowPreload: false` to opt out).
+ * - For non-preview DRM HLS streams, `audioByteCachePolicy` defaults to `"allow"` and governs ONLY
+ *   the isolated encrypted-ciphertext-only HLS transport segment cache (cleared on logout/account
+ *   switch/uninstall; never stores decrypted audio or `.m3u8` playlists). Set
+ *   `audioByteCachePolicy: "no-store"` (manifest or per-track) to disable encrypted segment caching.
  * - Widevine device provisioning (`executeProvisionRequest`) is always executed natively by the host
  *   (bounded ~21s budget with 1 short-backoff retry, respecting system proxy/DNS without bypassing TLS/SSRF)
  *   and never invokes `acquireDrmLicense`; plugins only handle song license requests.
@@ -1347,7 +1394,14 @@ export interface MediaSourceResult {
   /** Controls ephemeral URL cache reuse; decoupled from `audioByteCachePolicy`. */
   cacheControl?: UrlCachePolicy;
   urlCachePolicy?: UrlCachePolicy;
-  /** Controls disk `SimpleCache` persistence for full non-preview, non-DRM progressive audio bytes (default `"allow"`). Strictly disabled (zero disk writes) for `drm != null` and `hls`/`dash` streams. */
+  /**
+   * Controls audio byte caching (default `"allow"`):
+   * - Non-DRM progressive streams: Media3 plaintext `SimpleCache` persistence.
+   * - DRM HLS streams: isolated encrypted-ciphertext-only HLS transport segment cache (plaintext
+   *   `SimpleCache` and `.m3u8` disk persistence remain strictly disabled; live MediaDrm license
+   *   validation is always required; set `"no-store"` to opt out).
+   * - Preview clips (`isPreview: true`), clear HLS/DASH, DRM DASH, and SABR streams never write bytes to disk.
+   */
   audioByteCachePolicy?: AudioByteCachePolicy;
   /** Stream transport format (`"progressive"` | `"hls"` | `"dash"` | `"sabr"`; alias: `formatType`). Explicit `"sabr"` requires a valid `sabr` launch config (never falls back to `"progressive"`); unknown non-blank formats fail with `UNSUPPORTED`. */
   streamFormat?: StreamMediaFormat;
@@ -1356,10 +1410,16 @@ export interface MediaSourceResult {
   sabr?: PluginSabrConfig;
   /** Optional Android MediaDrm (Widevine / ClearKey) configuration (mutually exclusive with `sabr`). */
   drm?: PluginDrmConfig;
-  /** Per-track offline download opt-out (forced `false` for previews, HLS/DASH, SABR, and DRM streams). */
+  /** Per-track offline download opt-out (permanently `false` for previews, HLS/DASH, SABR, and DRM streams). */
   allowDownload?: boolean;
-  /** Per-track next-track preload / RAM-only pre-warming opt-out (default `true`; forced `false` for previews and SABR streams). */
+  /** Per-track next-track progressive preload / adaptive & DRM pre-warming switch (default `true`; opt-out with `false`; forced `false` for previews and SABR streams). */
   allowPreload?: boolean;
+  /**
+   * Optional sanitized cache partition key (`<= 160` printable ASCII chars; control/whitespace/path
+   * separators stripped) allowing plugins to distinguish quality tiers, masterings, or stream variants
+   * inside the host's encrypted segment / stream caches.
+   */
+  cacheIdentityKey?: string;
   /**
    * Controls bounded chunked HTTP `Range` fetching for seekable progressive HTTP(S) streams.
    * Default (`undefined`/`true`) enables chunked `Range` requests with seamless `200 OK` fallback;
@@ -1401,6 +1461,15 @@ export interface StructuredLyricWord {
   duration?: number;
   text?: string;
   word?: string;
+  /** Optional toggleable per-word pronunciation (e.g. Japanese romaji or Cantonese jyutping with tone digits). */
+  romanization?: string;
+  romaji?: string;
+  roma?: string;
+  pronunciation?: string;
+  jyutping?: string;
+  /** Optional inline ruby reading anchored to this word (e.g. Japanese kana furigana). */
+  ruby?: string;
+  furigana?: string;
 }
 
 /**
@@ -1855,6 +1924,15 @@ export interface WeiloXPlugin {
    * and full-screen Now Playing. Return `null` for ordinary static albums.
    */
   getAnimatedArtwork?(albumItem: AlbumItem): Promise<AnimatedArtworkResult | null | undefined> | AnimatedArtworkResult | null | undefined;
+  /**
+   * Optional hook returning ordered continuation tracks (e.g. remaining multi-P parts, chapters,
+   * or collection tracks) to append into `QueueSection.CONTINUATION` after playing a single song
+   * from Search or Home. Takes precedence over `MusicItem.expandAlbumOnSinglePlay`.
+   */
+  getPlaybackContinuation?(
+    musicItem: MusicItem,
+    context?: PluginPlaybackContinuationContext
+  ): Promise<PluginPlaybackContinuationResult> | PluginPlaybackContinuationResult;
 }
 
 /** Alias matching MusicFree ecosystem naming. */

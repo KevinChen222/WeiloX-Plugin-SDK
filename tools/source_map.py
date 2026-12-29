@@ -9,21 +9,21 @@ RULES = {
     'search suggestions autocomplete keyword 搜索 联想': 'search getSearchSuggestions supportedSearchType customSearchTypes',
     'song songs music tracks track duration artwork 歌曲 曲目': 'MusicItem.artists MusicItem.albumId MusicItem.artwork MusicItem.duration MusicItem.trackNumber MusicItem.year MusicItem.recommendReason',
     'artist artists singer singers ar 歌手': 'MusicItem.artists getArtistInfo getArtistWorks getArtistSections getArtistSectionItems ArtistInfoResult.biography ArtistInfoResult.heroImages ArtistInfoResult.topSongs ArtistInfoResult.latestRelease ArtistInfoResult.similarArtists ArtistItem.avatar ArtistItem.albumCount',
-    'album albums al 专辑': 'getAlbumInfo AlbumItem.releaseTypes AlbumItem.description AlbumItem.date AlbumItem.songCount',
+    'album albums al 专辑': 'getAlbumInfo getAnimatedArtwork AlbumItem.releaseTypes AlbumItem.description AlbumItem.date AlbumItem.songCount',
     'playlist playlists sheet sheets 歌单': 'getMusicSheetInfo SheetItem.createUserName SheetItem.isPrivate SheetItem.group',
     'recommend recommended discovery banners shelves home 推荐 首页': 'getHomeSections PluginHomeSectionsResult.heroItems getRecommendSheetTags getRecommendSheetsByTag',
     'rank charts chart toplist top 榜单': 'getTopLists getTopListDetail',
     'library sections favorites 资料库 收藏': 'librarySections getLibrarySections getLibrarySectionItems checkCollectionSaved',
     'share shareurl link 分享': 'getShareLink MusicItem.shareUrl importMusicItem importMusicSheet',
-    'stream playable audio playurl musicurl playback hls dash url 播放': 'getMediaSource MediaSourceResult.streamFormat MediaSourceResult.isPreview MediaSourceResult.expiresInSec MediaSourceResult.allowDownload requestHeaders',
+    'stream playable audio playurl musicurl playback hls dash url 播放': 'getMediaSource getPlaybackContinuation MediaSourceResult.streamFormat MediaSourceResult.cacheIdentityKey MediaSourceResult.isPreview MediaSourceResult.expiresInSec MediaSourceResult.allowDownload requestHeaders',
     'qualities quality bitrate br sampleRate sampleRateHz bitDepth lossless flac 音质': 'getAvailableQualities MusicItem.qualities MediaSourceResult.bitrateBps MediaSourceResult.sampleRateHz MediaSourceResult.bitDepth',
-    'lyrics lyric lrc yrc tlyric translation words lines 歌词 翻译': 'getLyric LyricResult.lines StructuredLyricLine.words StructuredLyricLine.translation',
+    'lyrics lyric lrc yrc tlyric translation words lines ruby furigana romaji 歌词 翻译': 'getLyric LyricResult.lines StructuredLyricLine.words StructuredLyricWord.ruby StructuredLyricWord.romanization StructuredLyricLine.translation',
     'account login user profile me 账号 用户': 'getAuthStatus webAuth qrAuth userVariables getUserPlaylists getUserSavedAlbums getUserFollowedArtists',
     'liked likes likedSongs 喜欢': 'getUserLikedSongIds getUserLikedSongs',
-    'recent history 最近': 'getUserRecentSongs',
+    'recent history scrobble 最近': 'getUserRecentSongs scrobble',
     'daily dailySongs dailyPlaylists 每日推荐': 'getDailyRecommendSongs getDailyRecommendPlaylists',
     'fm radio 电台': 'getPersonalFm',
-    'queue currentIndex positionMs 队列': 'getPlayQueue RemotePlayQueueResult.currentIndex RemotePlayQueueResult.positionMs',
+    'queue currentIndex positionMs continuation 队列': 'getPlayQueue getPlaybackContinuation MusicItem.expandAlbumOnSinglePlay RemotePlayQueueResult.currentIndex RemotePlayQueueResult.positionMs',
     'podcast podcasts episodes episode 播客 单集': 'getPodcastInfo getPodcastEpisodes getUserSubscribedPodcasts getRecommendPodcasts PodcastEpisodeItem.episodeDescription PodcastEpisodeItem.publishedAtEpochMs',
 }
 SENSITIVE = re.compile('token|cookie|password|secret|authorization|signature|privatekey|apikey|payload|headers', re.I)
@@ -48,7 +48,7 @@ def inventory(samples, contract=None):
             raise ValueError('Use a small sanitized sample')
         paths.update(fields(json.loads(sample.read_bytes())))
     matrix = (ROOT / 'docs/device/hooks.md').read_text(encoding='utf8')
-    hooks = dict(re.findall(r'^\| ([\w.]+) \| ([AWHPS–]+) \|', matrix, re.M))
+    hooks = dict(re.findall(r'^\| ([\w.]+) \| ([AWHPSB–]+) \|', matrix, re.M))
     exports = None
     if contract:
         report = json.loads(contract.read_bytes())
