@@ -1,5 +1,13 @@
 # Change log
 
+## 0.4.0
+
+- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.92 at `ee3b74c3`.
+- Expanded host contracts to 66 total hooks (64 primary + 2 LX enhancer), adding `getAnimatedArtwork`, `getPlaybackContinuation`, `MusicItem.expandAlbumOnSinglePlay`, and declarative manifest `scrobblePolicy`.
+- Updated `types/weilox-plugin.d.ts` and `schemas/plugin.manifest.schema.json` with per-word lyric ruby/furigana and romanization fields, encrypted-ciphertext-only DRM HLS segment caching (`audioByteCachePolicy` / `allowPreload` / `cacheIdentityKey`), and host-managed per-(plugin, account) read-only HTTP caching.
+- Synced ADB automation and testing references for `scrobble` scope decoupling (`plugin_test_playback`), `runtime.playback.scrobble_e2e`, `scrobble.{status,flush,outbox.clear}`, `playback.control`, `muteDuringTest`, `plugin.test.entity_meta`, `source.activate`, `argsJsonB64`, and `plugin.logs` filters.
+- Updated `examples/upstream/navidrome/` to `v1.1.1`, `examples/upstream/demo-plugin-pkg/` to all 64 primary hooks, and `tools/source_map.py` / `docs/device/hooks.md` for 66-hook coverage.
+
 ## 0.3.0
 
 - Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.75 at `5a8efcdf`.

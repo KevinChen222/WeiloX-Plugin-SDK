@@ -1,5 +1,5 @@
 {
-  "sdkVersion": "0.3.0",
+  "sdkVersion": "0.4.0",
   "stage": "release",
   "hostVersion": "2.0.92",
   "upstreamCommit": "ee3b74c321e6e91468bd3f94e855af7270cad58d",
