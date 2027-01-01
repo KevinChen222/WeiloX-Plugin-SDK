@@ -6,10 +6,10 @@
 > - **入门、清单、核心 64 钩子与 ADB 热重载（本文）**：插件形态、`plugin.json`、安全沙箱与网络策略、6 大实体与全量 64 项运行时钩子、14 项错误码、本地校验打包与无线/USB ADB 热重载。
 > - **进阶契约与排障**：[PLUGIN_DEVELOPMENT_ADVANCED.md](./PLUGIN_DEVELOPMENT_ADVANCED.md) — `getMediaSource`（HLS/DASH/SABR v1/MediaDrm/分段 Range/预热）、`getLyric`、播客与灵活 UI 扩展、三态认证、LX 增强器、`requestPolicy`、内置垫片、运行日志脱敏导出、高频故障速查与交付自检。
 > - **插件自动化测试**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md)（日常命令） · [PLUGIN_TESTING_REFERENCE.md](./PLUGIN_TESTING_REFERENCE.md)（64 钩子测试矩阵与 Schema）。
-> - **官方独立工具包与参考插件**：[`KevinChen222/WeiloX-Plugin-SDK`](https://github.com/KevinChen222/WeiloX-Plugin-SDK)（推荐，无需克隆宿主仓） · Schema [`plugin.manifest.schema.json`](../../schemas/plugin.manifest.schema.json) · 类型 [`weilox-plugin.d.ts`](../../types/weilox-plugin.d.ts) · 全 64 钩子示例 [`demo-plugin-pkg/`](../../examples/upstream/demo-plugin-pkg/plugin.json) · 单文件示例 [`demo-plugin.js`](../../examples/upstream/demo-plugin.js) · **独立多实例自建服参考插件（Navidrome / OpenSubsonic）**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/ee3b74c321e6e91468bd3f94e855af7270cad58d/plugins/navidrome/plugin.json)。
+> - **官方独立工具包与参考插件**：[`KevinChen222/WeiloX-Plugin-SDK`](https://github.com/KevinChen222/WeiloX-Plugin-SDK)（推荐，无需克隆宿主仓） · Schema [`plugin.manifest.schema.json`](../../schemas/plugin.manifest.schema.json) · 类型 [`weilox-plugin.d.ts`](../../types/weilox-plugin.d.ts) · 全 64 钩子示例 [`demo-plugin-pkg/`](../../examples/upstream/demo-plugin-pkg/plugin.json) · 单文件示例 [`demo-plugin.js`](../../examples/upstream/demo-plugin.js) · **独立多实例自建服参考插件（Navidrome / OpenSubsonic）**：[`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/plugins/navidrome/plugin.json)。
 
 > [!IMPORTANT]
-> **净室声明**：WeiloX 仅提供开源播放器宿主与隔离脚本运行时，不内置、不托管任何第三方平台脚本或音源接口；所有插件均由开发者或用户自主编写导入。文档中 `*.example.com` 均为虚构占位域名。当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/ee3b74c321e6e91468bd3f94e855af7270cad58d/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准。
+> **净室声明**：WeiloX 仅提供开源播放器宿主与隔离脚本运行时，不内置、不托管任何第三方平台脚本或音源接口；所有插件均由开发者或用户自主编写导入。文档中 `*.example.com` 均为虚构占位域名。当前宿主版本以 [`app/build.gradle.kts`](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/app/build.gradle.kts) / `DEFAULT_HOST_VERSION` 为准。
 
 ---
 
@@ -96,7 +96,7 @@ my-plugin-pkg/
 ### 2.2 `networkPolicy`、动态端点白名单、通用 TOFU TLS 与跨通道流量预算
 
 - `allowedHosts`：精确域名（`"api.example.com"`）或子域通配（`"*.cdn.example.com"`，不匹配根域本身，避免裸 `"*"`），仅放行 `http://`/`https://`。
-- **动态端点白名单（`deriveHostsFromEndpointVariables: true`）与通用 TOFU TLS**：自建/私有服务器插件（如 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/ee3b74c321e6e91468bd3f94e855af7270cad58d/plugins/navidrome/plugin.json)）可在 `userVariables` 中声明 `type: "endpoint_list"`（配置 `endpointListSpec: { maxEndpoints, allowInsecureHttp, supportsTofuPinning, defaultRouteMode, defaultUrlPlaceholder }`）并在 `networkPolicy` 开启 `deriveHostsFromEndpointVariables: true`。宿主会自动从用户配置的端点列表派生精确白名单主机（未配置端点时 fail-closed 拒绝出站），原生提供内网/外网多地址故障转移、`TofuCertificateRegistry` 通用自签证书首次信任指纹钉扎，并通过只读 `env.endpoints`、`env.network` 与 `env.reportEndpointOutcome(endpointId, { ok, latencyMs?, statusCode?, errorCode? })` 向脚本同步实时端点健康与排序。
+- **动态端点白名单（`deriveHostsFromEndpointVariables: true`）与通用 TOFU TLS**：自建/私有服务器插件（如 [`plugins/navidrome/`](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/plugins/navidrome/plugin.json)）可在 `userVariables` 中声明 `type: "endpoint_list"`（配置 `endpointListSpec: { maxEndpoints, allowInsecureHttp, supportsTofuPinning, defaultRouteMode, defaultUrlPlaceholder }`）并在 `networkPolicy` 开启 `deriveHostsFromEndpointVariables: true`。宿主会自动从用户配置的端点列表派生精确白名单主机（未配置端点时 fail-closed 拒绝出站），原生提供内网/外网多地址故障转移、`TofuCertificateRegistry` 通用自签证书首次信任指纹钉扎，并通过只读 `env.endpoints`、`env.network` 与 `env.reportEndpointOutcome(endpointId, { ok, latencyMs?, statusCode?, errorCode? })` 向脚本同步实时端点健康与排序。
 - **首跳 + 逐跳重定向校验**：对 `301/302/303/307/308`（及 SABR 重定向）每跳重检白名单与 DNS 解析后 IP；默认 `allowPrivateNetwork: false` 拦截回环/私网/链路本地/CGNAT/保留网段及 DNS 重绑定（兼容公网域名经代理 TUN Fake-IP `198.18.0.0/15`）。跨主机、跨端口或 HTTPS→HTTP 降级时自动剥离**全部敏感认证头**（`Cookie`/`Authorization`/`Proxy-Authorization` 及所有 token/auth/session/secret/key 类自定义头）。URL 更新新增域名或放宽私网时弹窗要求用户确认。
 - **跨通道流量预算（`PerSourceTrafficBudget`）**：QuickJS HTTP 代理、Media3 音频流、Coil 封面拉取与离线下载按 `ServerId` 统一共享四级优先级流量预算（`PLAYBACK > INTERACTIVE > DOWNLOAD > BACKGROUND`，默认单源 4 并发并预留播放专属槽位），防止低配 NAS 或反代雪崩。
 
@@ -148,6 +148,8 @@ my-plugin-pkg/
 | **目录分类与全库同步（3）** | `getMusicFolders()` → `PluginMusicFolder[]`\|`{ folders\|data }`；`getGenres()` → `PluginGenre[]`\|`{ genres\|data }`；`syncCatalogPage({ scope, cursor?, limit?, musicFolderId?, albumListType?, genre?, fromYear?, toYear?, background? })` → `{ scope?, songs?, albums?, artists?, playlists?, starred?, nextCursor?, isEnd?, totalCount?, serverModifiedEpochMs? }`（导出后启用 `supportsFullCatalogSync`） |
 | **一级播客（4 · v2.0.36+）** | `getPodcastInfo(podcast, page, { sortOrder: "newest"\|"oldest" })` → `{ isEnd?, podcastItem\|podcast?, data\|episodes\|musicList, totalCount\|total? }`；`getPodcastEpisodes(podcast, page, opts)`；`getUserSubscribedPodcasts(page)`；`getRecommendPodcasts(page)` |
 | **灵活扩展（3 · v2.0.36+）** | `getLibrarySections()`；`getLibrarySectionItems(sectionId, page)`；`getHomeSections()` → `HomeSection[]` 或 `{ replaceDefault?: bool, heroItems?: Item[] (<=6), sections\|data?: HomeSection[] }`（栏目可选 `displayStyle?: "auto"\|"square_rail"\|"portrait_editorial"`、`attribution?: { label, title, coverArtId?, targetType?, targetId? }`、`hasMore?`、`seeAllTargetId?`；条目可选 `isExplicit?`） |
+
+`getAnimatedArtwork` 与外部动态封面元数据源按顺序取每组首个有效地址。方形视频依次取 `squareVideoUrl`、`squareUrl`、`square_url`、`url`（插件还支持 `uri`），竖版视频依次取 `tallVideoUrl`、`tallUrl`、`url_tall`、`tall_url`、`portraitVideoUrl`。专辑页优先播放竖版，只有方形视频时等比居中裁切。
 
 ### 3.3 标准结构化错误码（14 项 `PluginErrorCode`）
 

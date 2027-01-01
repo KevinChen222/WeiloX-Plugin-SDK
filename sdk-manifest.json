@@ -1,60 +1,60 @@
 {
   "sdkVersion": "0.4.0",
   "upstream": "KevinChen222/WeiloX",
-  "upstreamCommit": "ee3b74c321e6e91468bd3f94e855af7270cad58d",
-  "hostVersion": "2.0.92",
+  "upstreamCommit": "25b67187083b853cf678413e8a8ae37a4451a4d1",
+  "hostVersion": "2.0.93",
   "automationProtocol": 1,
   "testSchema": 1,
   "pluginSchema": 1,
   "java": 17,
   "python": "3.10+",
   "runtimeInventory": "tools/runtime/runtime.json",
-  "runtimeTreeSha256": "029e319d28902dadf49ada1521dc59b39be42ac783ffbdbab63cfaf822e91306",
+  "runtimeTreeSha256": "01832168ce514ef52536a277e6a7fa09fd7028a673f711a7529bdb8c428cb397",
   "files": {
     "docs/upstream/ADB_AUTOMATION_ADAPTATION.md": {
       "source": "docs/ADB_AUTOMATION_ADAPTATION.md",
-      "upstreamSha256": "56e78927ac1d7b6000c29edd87c9b0fee9b5289f0c1683bb6344bba7d58201dd",
-      "sha256": "9a334e36f25cc2ca3f7faf580046257e9e5d86247c449f394ff270d8dbd0fd15"
+      "upstreamSha256": "16c3e6ebe251dcea757f13b124ac0f3f355d8550a8351e0c2e5223a08611a598",
+      "sha256": "1c0f59d76135f5f12b75a99e9498ed878921e6b153613c20adcb16c669c9a4ca"
     },
     "docs/upstream/ADB_AUTOMATION_ARCHITECTURE.md": {
       "source": "docs/ADB_AUTOMATION_ARCHITECTURE.md",
-      "upstreamSha256": "d975329ba5a33c34f93b1086e50252326f00eb50f3c6b88c720784281b387367",
-      "sha256": "ec6e96514fe99854692147a1d5c40fdf54c44f758c5f67febf7279282f74a0ce"
+      "upstreamSha256": "bcc211d4ed85721349e205f959a6b981995d529e7afb8d3f1cdc2d76c0efa6cf",
+      "sha256": "5915dec30ceba6f78de811fee1ba245014498ceb502467624de6a2d3ea71aff5"
     },
     "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
       "source": "docs/ADB_AUTOMATION_GUIDE.md",
-      "upstreamSha256": "4974654b38aaceb6995fe34ccabfcdc8b809c3490d894e3aff18081c177b5a00",
-      "sha256": "f64889949b6dec99081265cf35da21122c29685ea126d316c3ff8c9e37f08236"
+      "upstreamSha256": "b3433fe64c92d58f7faaad9d17ef32ec062b48767549340a2a69852499375d73",
+      "sha256": "fdd172040db6c13c3bf1ce88b102169b0728b6bc31398274dfd7398b3ffa067f"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.en.md",
       "upstreamSha256": "812d6559f94dc3ddbcdfe82d4fff31821f8b9fd21a874d6f22adeaa4ff09606d",
-      "sha256": "6291b2fc43748a2558fc901f19cd60f5a4448194faa8e174dbb5c8440c098bec"
+      "sha256": "f26853f667079158a35f7bfb86afe09de60380375a1b59526acc14a85923d884"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.md",
       "upstreamSha256": "e232fec2abb7ba6887fee18832f7eda5bd6f5ed4797f0c4ae6fcbd2fc6da33ca",
-      "sha256": "88fe04d3a354b201e4424de05d134e612edf261c53fcc7623fdd53427d1ce72b"
+      "sha256": "b4fffc8f86764baebe7109e3e18cb751534d021e021e1353eb2ad9d6227692d4"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
-      "upstreamSha256": "8429d7271f3f5deeb394721eada06534a59f69aef3fa5976f6abb7060394e2a2",
-      "sha256": "063b58fff37d2c06054704c3ad7fa0658a3058954094af48094d73b12dd6a270"
+      "upstreamSha256": "ee0778880ed07a7154bd5bd6f4cfef7a1ed5b09759914ffca37c2dc3936df48d",
+      "sha256": "1673162759f8eb18ab776bd1e27b724211ab9ab6d52aa03bd59e9174aad0e8e0"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
-      "upstreamSha256": "4cb770dd7e4a0418440436bb9ccd32ed76683a0404bde1e928737a8817ba3076",
-      "sha256": "c79999de4e008939532497ec39ac357313d4713d2ad3f8b731ba2e465e8f2d65"
+      "upstreamSha256": "77483c76eb35720e59aa0f5f6fa102c386adbfde7aeb1f50763aff68d13724d8",
+      "sha256": "df3270e7747f29c81976b0014715a0b905c4dff7203a671d6e8647fef511ab38"
     },
     "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
       "source": "docs/PLUGIN_TESTING_GUIDE.md",
       "upstreamSha256": "ae47cf07ff67fdbee4442bcd20a7f4786c9d7e9dc2814ab712c213be3b98ecc6",
-      "sha256": "46dcabad4ed94ccd26ecf7a7159822894e1d9f3d6761e0616fbfd675ffcf9884"
+      "sha256": "e7b82854333d691f5ccdc49e1da2f97bbd94b53dc237479edfc328c5fa5951c8"
     },
     "docs/upstream/PLUGIN_TESTING_REFERENCE.md": {
       "source": "docs/PLUGIN_TESTING_REFERENCE.md",
       "upstreamSha256": "724e4213cc68886bccee3aa53c5ab6aa0ea22602e3bce0c750a009d20991f1dc",
-      "sha256": "0d26130877de47268c448331a20c56330a6694c7d749daf995d71fb9cdcf4965"
+      "sha256": "cf74b8ecda8eff5aea5a07c3c0e26b039be24860fd7b51987189358e5c87df57"
     },
     "examples/upstream/demo-plugin-pkg/icon.png": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",
@@ -128,8 +128,8 @@
     },
     "types/weilox-plugin.d.ts": {
       "source": "docs/plugin-sdk/weilox-plugin.d.ts",
-      "upstreamSha256": "1e160036651b6a7656ea944c24f1ab517e4b485a25c5b0de06e68834ffaab07d",
-      "sha256": "1e160036651b6a7656ea944c24f1ab517e4b485a25c5b0de06e68834ffaab07d"
+      "upstreamSha256": "5319251f3555fd19fc455004c9cd32c075d827c88fc2d79c32a03e26fd645a17",
+      "sha256": "5319251f3555fd19fc455004c9cd32c075d827c88fc2d79c32a03e26fd645a17"
     },
     "examples/upstream/navidrome/icon.png": {
       "source": "plugins/navidrome/icon.png",

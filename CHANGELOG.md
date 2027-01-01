@@ -2,10 +2,11 @@
 
 ## 0.4.0
 
-- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.92 at `ee3b74c3`.
-- Expanded host contracts to 66 total hooks (64 primary + 2 LX enhancer), adding `getAnimatedArtwork`, `getPlaybackContinuation`, `MusicItem.expandAlbumOnSinglePlay`, and declarative manifest `scrobblePolicy`.
+- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.93 at `25b67187`.
+- Expanded host contracts to 66 total hooks (64 primary + 2 LX enhancer), adding `getAnimatedArtwork` (with square/portrait URL alias fallbacks `squareUrl`/`square_url`/`uri` and `tallUrl`/`url_tall`/`tall_url`/`portraitVideoUrl`), `getPlaybackContinuation`, `MusicItem.expandAlbumOnSinglePlay`, and declarative manifest `scrobblePolicy`.
+- Rebuilt `tools/runtime` with WeiloX 2.0.93 `PluginAnimatedArtworkParser` alias support and `IsolatedSandboxPluginJsEngine` task-cancellation race fix.
 - Updated `types/weilox-plugin.d.ts` and `schemas/plugin.manifest.schema.json` with per-word lyric ruby/furigana and romanization fields, encrypted-ciphertext-only DRM HLS segment caching (`audioByteCachePolicy` / `allowPreload` / `cacheIdentityKey`), and host-managed per-(plugin, account) read-only HTTP caching.
-- Synced ADB automation and testing references for `scrobble` scope decoupling (`plugin_test_playback`), `runtime.playback.scrobble_e2e`, `scrobble.{status,flush,outbox.clear}`, `playback.control`, `muteDuringTest`, `plugin.test.entity_meta`, `source.activate`, `argsJsonB64`, and `plugin.logs` filters.
+- Synced ADB automation and testing references for 28 built-in tools, `scrobble` scope decoupling (`plugin_test_playback`), `runtime.playback.scrobble_e2e`, `scrobble.{status,flush,outbox.clear}`, `playback.control`, `muteDuringTest`, `plugin.test.entity_meta`, `source.activate`, `argsJsonB64`, `plugin.logs` filters, `edge_back` predictive-back verification, `syncMarker` 120Hz alignment, and phase-isolated diagnostics metrics.
 - Updated `examples/upstream/navidrome/` to `v1.1.1`, `examples/upstream/demo-plugin-pkg/` to all 64 primary hooks, and `tools/source_map.py` / `docs/device/hooks.md` for 66-hook coverage.
 
 ## 0.3.0
