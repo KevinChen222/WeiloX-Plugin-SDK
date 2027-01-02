@@ -4,7 +4,7 @@
 > - **新增功能与每次更新必读（本文）**：不可妥协的**两条工程铁律**（插件接口预留 + Automation 零死角适配）、五大 `@IntoSet` 注册表、L1/L2 分层清单与三态音源对齐规范。
 > - **日常使用与命令速查**：[ADB_AUTOMATION_GUIDE.md](./ADB_AUTOMATION_GUIDE.md)
 > - **引擎维护与安全模型**：[ADB_AUTOMATION_ARCHITECTURE.md](./ADB_AUTOMATION_ARCHITECTURE.md)
-> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/DEVELOPER_GUIDE.md)。
+> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/392cb39efaed34785b6e6170fc486291f42b3a6e/DEVELOPER_GUIDE.md)。
 
 ---
 

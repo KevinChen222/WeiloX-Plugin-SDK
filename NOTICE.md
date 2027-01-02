@@ -4,9 +4,9 @@
 
 WeiloX Plugin SDK contributors distribute the SDK under the [GNU GPL version 3 or later](LICENSE) (`GPL-3.0-or-later`), following [WeiloX](https://github.com/KevinChen222/WeiloX). This includes the SDK templates, the original Pulse icon in [standard](templates/standard/plugin/icon.png), and the synthesized [test recording](examples/recipes/tone.wav) and [generator](examples/recipes/tone.py). The dependencies below retain their own notices.
 
-SDK 沿用 WeiloX 的 GPL-3.0-or-later 许可，涵盖模板、自制 Pulse 图标、测试音及生成脚本。官方示例、示例图标、类型、清单和上游文档来自 [WeiloX 的对应提交](https://github.com/KevinChen222/WeiloX/tree/25b67187083b853cf678413e8a8ae37a4451a4d1)。[来源清单](sdk-manifest.json) 记录具体文件、原始摘要和 SDK 摘要。同步工具调整了文档链接、示例类型引用和清单路径。
+SDK 沿用 WeiloX 的 GPL-3.0-or-later 许可，涵盖模板、自制 Pulse 图标、测试音及生成脚本。官方示例、示例图标、类型、清单和上游文档来自 [WeiloX 的对应提交](https://github.com/KevinChen222/WeiloX/tree/392cb39efaed34785b6e6170fc486291f42b3a6e)。[来源清单](sdk-manifest.json) 记录具体文件、原始摘要和 SDK 摘要。同步工具调整了文档链接、示例类型引用和清单路径。
 
-The [SDK release tags](https://github.com/KevinChen222/WeiloX-Plugin-SDK/tags) include the SDK source, [snapshot adapter](tools/build/sync.py), [Gradle export script](tools/build/export.gradle) and [runtime assembly script](tools/build/runtime.py). The corresponding [WeiloX source archive](https://github.com/KevinChen222/WeiloX/archive/25b67187083b853cf678413e8a8ae37a4451a4d1.zip) includes the verifier, contract tester, packer, Gradle build logic, sandbox scripts and the common, model, source and plugin-runtime classes used in `weilox.jar`. The assembly script selects compiled classes and JS resources and repackages them for desktop use. Synced guides and demo files include path adjustments for the SDK directory structure.
+The [SDK release tags](https://github.com/KevinChen222/WeiloX-Plugin-SDK/tags) include the SDK source, [snapshot adapter](tools/build/sync.py), [Gradle export script](tools/build/export.gradle) and [runtime assembly script](tools/build/runtime.py). The corresponding [WeiloX source archive](https://github.com/KevinChen222/WeiloX/archive/392cb39efaed34785b6e6170fc486291f42b3a6e.zip) includes the verifier, contract tester, packer, Gradle build logic, sandbox scripts and the common, model, source and plugin-runtime classes used in `weilox.jar`. The assembly script selects compiled classes and JS resources and repackages them for desktop use. Synced guides and demo files include path adjustments for the SDK directory structure.
 
 发行包中 `tools/runtime/runtime.json` 列出 JAR 坐标、原生库和文件校验值。以下链接提供对应源码，许可原文随包放在 [third-party](third-party)。只有从源码重建工具才需要宿主的 Android 编译环境。
 
@@ -36,7 +36,7 @@ The runtime extracts the Linux x64/arm64 and Windows x64 JNI libraries from the 
 
 ## Rebuild / 从源码构建工具
 
-Use a clean SDK source checkout and the corresponding WeiloX source tree, JDK 17 and the [host build prerequisites](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/DEVELOPER_GUIDE.md). From the SDK root, set `HOST` to the absolute path of the extracted WeiloX source. The output directory `tools/runtime` must be empty or absent.
+Use a clean SDK source checkout and the corresponding WeiloX source tree, JDK 17 and the [host build prerequisites](https://github.com/KevinChen222/WeiloX/blob/392cb39efaed34785b6e6170fc486291f42b3a6e/DEVELOPER_GUIDE.md). From the SDK root, set `HOST` to the absolute path of the extracted WeiloX source. The output directory `tools/runtime` must be empty or absent.
 
 在独立的 SDK 源码目录执行以下 Bash 命令。将 HOST 设为上文宿主源码解压目录的绝对路径。Gradle 解析依赖需要联网或已经准备好缓存。
 

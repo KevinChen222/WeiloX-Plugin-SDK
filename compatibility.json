@@ -1,8 +1,8 @@
 {
   "sdkVersion": "0.4.0",
   "stage": "release",
-  "hostVersion": "2.0.93",
-  "upstreamCommit": "25b67187083b853cf678413e8a8ae37a4451a4d1",
+  "hostVersion": "2.0.95",
+  "upstreamCommit": "392cb39efaed34785b6e6170fc486291f42b3a6e",
   "offline": {
     "requires": [
       "Python >=3.10",
@@ -74,7 +74,7 @@
       "pauseResume": true,
       "progressedMs": 166,
       "notVerified": [
-        "WeiloX 2.0.73-2.0.93 (getArtistSections, getAnimatedArtwork, getPlaybackContinuation, scrobble/playback tools)",
+        "WeiloX 2.0.73-2.0.95 (getArtistSections, getAnimatedArtwork, getPlaybackContinuation, scrobble/playback tools, rich album metadata)",
         "USB",
         "continuous playback",
         "visual lyric sync"

@@ -1,60 +1,60 @@
 {
   "sdkVersion": "0.4.0",
   "upstream": "KevinChen222/WeiloX",
-  "upstreamCommit": "25b67187083b853cf678413e8a8ae37a4451a4d1",
-  "hostVersion": "2.0.93",
+  "upstreamCommit": "392cb39efaed34785b6e6170fc486291f42b3a6e",
+  "hostVersion": "2.0.95",
   "automationProtocol": 1,
   "testSchema": 1,
   "pluginSchema": 1,
   "java": 17,
   "python": "3.10+",
   "runtimeInventory": "tools/runtime/runtime.json",
-  "runtimeTreeSha256": "01832168ce514ef52536a277e6a7fa09fd7028a673f711a7529bdb8c428cb397",
+  "runtimeTreeSha256": "da021e4e8c99853809705142deb17c19ecc9183101959e279f27c298c44765fd",
   "files": {
     "docs/upstream/ADB_AUTOMATION_ADAPTATION.md": {
       "source": "docs/ADB_AUTOMATION_ADAPTATION.md",
       "upstreamSha256": "16c3e6ebe251dcea757f13b124ac0f3f355d8550a8351e0c2e5223a08611a598",
-      "sha256": "1c0f59d76135f5f12b75a99e9498ed878921e6b153613c20adcb16c669c9a4ca"
+      "sha256": "13b02960cf1581af4a1f6ab4226309e96d158c2151b3f07ca7f1cdcd1a32a7ce"
     },
     "docs/upstream/ADB_AUTOMATION_ARCHITECTURE.md": {
       "source": "docs/ADB_AUTOMATION_ARCHITECTURE.md",
       "upstreamSha256": "bcc211d4ed85721349e205f959a6b981995d529e7afb8d3f1cdc2d76c0efa6cf",
-      "sha256": "5915dec30ceba6f78de811fee1ba245014498ceb502467624de6a2d3ea71aff5"
+      "sha256": "4d69cd9f6266f6dc599329febe9eb0e4689c5db627917ce189af7e04b6a24cdb"
     },
     "docs/upstream/ADB_AUTOMATION_GUIDE.md": {
       "source": "docs/ADB_AUTOMATION_GUIDE.md",
-      "upstreamSha256": "b3433fe64c92d58f7faaad9d17ef32ec062b48767549340a2a69852499375d73",
-      "sha256": "fdd172040db6c13c3bf1ce88b102169b0728b6bc31398274dfd7398b3ffa067f"
+      "upstreamSha256": "fb4cb69b1134a66bd260db9bba8995a77ba4406bb4af7f681ce9f8c0117e2076",
+      "sha256": "475030cc775027a725824fbac231051394abbcdc5655ce854753f41da0de699c"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.en.md",
       "upstreamSha256": "812d6559f94dc3ddbcdfe82d4fff31821f8b9fd21a874d6f22adeaa4ff09606d",
-      "sha256": "f26853f667079158a35f7bfb86afe09de60380375a1b59526acc14a85923d884"
+      "sha256": "b849c78b3cbf9771bec4414f7e4c859148788c3039a5b630d308c281c55f6dfd"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_ADVANCED.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_ADVANCED.md",
       "upstreamSha256": "e232fec2abb7ba6887fee18832f7eda5bd6f5ed4797f0c4ae6fcbd2fc6da33ca",
-      "sha256": "b4fffc8f86764baebe7109e3e18cb751534d021e021e1353eb2ad9d6227692d4"
+      "sha256": "75b49f824af57dfdcb4c727677f2c92166964e1094f62c1316434173bf40e85f"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.en.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.en.md",
-      "upstreamSha256": "ee0778880ed07a7154bd5bd6f4cfef7a1ed5b09759914ffca37c2dc3936df48d",
-      "sha256": "1673162759f8eb18ab776bd1e27b724211ab9ab6d52aa03bd59e9174aad0e8e0"
+      "upstreamSha256": "f11cb8eb62f210745f03599df44077b52b4cf75d029cda8715a1b4560adc31e2",
+      "sha256": "32b912b888302398b966393b55697e257ec04c1848d9b8a26fca35bb8a0321ea"
     },
     "docs/upstream/PLUGIN_DEVELOPMENT_GUIDE.md": {
       "source": "docs/PLUGIN_DEVELOPMENT_GUIDE.md",
-      "upstreamSha256": "77483c76eb35720e59aa0f5f6fa102c386adbfde7aeb1f50763aff68d13724d8",
-      "sha256": "df3270e7747f29c81976b0014715a0b905c4dff7203a671d6e8647fef511ab38"
+      "upstreamSha256": "7d13ef19dd99cf00126018aea0cfe2aef9dc010fc1351a6c85511535210bc45b",
+      "sha256": "29ff953ece0b4b47bcfd34413801e0302c4a008d8836f24e38057283a9314273"
     },
     "docs/upstream/PLUGIN_TESTING_GUIDE.md": {
       "source": "docs/PLUGIN_TESTING_GUIDE.md",
       "upstreamSha256": "ae47cf07ff67fdbee4442bcd20a7f4786c9d7e9dc2814ab712c213be3b98ecc6",
-      "sha256": "e7b82854333d691f5ccdc49e1da2f97bbd94b53dc237479edfc328c5fa5951c8"
+      "sha256": "9a0c658d5d31777a0a725f0acd5b69efdbb1da84a466421053587ed30c9fb787"
     },
     "docs/upstream/PLUGIN_TESTING_REFERENCE.md": {
       "source": "docs/PLUGIN_TESTING_REFERENCE.md",
       "upstreamSha256": "724e4213cc68886bccee3aa53c5ab6aa0ea22602e3bce0c750a009d20991f1dc",
-      "sha256": "cf74b8ecda8eff5aea5a07c3c0e26b039be24860fd7b51987189358e5c87df57"
+      "sha256": "761e7fc2b274845eb6960c2fd9e9042330439b9ae8677a45283e745f43fba40c"
     },
     "examples/upstream/demo-plugin-pkg/icon.png": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/icon.png",
@@ -88,8 +88,8 @@
     },
     "examples/upstream/demo-plugin-pkg/src/data.json": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/data.json",
-      "upstreamSha256": "4adda8e91c11ef239685144b3f5e755193c4005ea2254dd4e04dc82d25b337b7",
-      "sha256": "4adda8e91c11ef239685144b3f5e755193c4005ea2254dd4e04dc82d25b337b7"
+      "upstreamSha256": "739ea7d772737b6fd0f466cfd825142a9ede6d46ace53a2375ee9aeb9a95a4e2",
+      "sha256": "739ea7d772737b6fd0f466cfd825142a9ede6d46ace53a2375ee9aeb9a95a4e2"
     },
     "examples/upstream/demo-plugin-pkg/src/index.js": {
       "source": "docs/plugin-sdk/demo-plugin-pkg/src/index.js",
@@ -118,8 +118,8 @@
     },
     "examples/upstream/demo-plugin.js": {
       "source": "docs/plugin-sdk/demo-plugin.js",
-      "upstreamSha256": "326d789be7e2e2856d1d9003595ff46adb508d9e742b17646764ec63ed347bdb",
-      "sha256": "56bfec6292d75203fc58df83820dbecf74e59f9beb4d276e5fc2b8fa04c0bec5"
+      "upstreamSha256": "847589e9ae15fbf698f3d126b6a6304ed790f1580166aa17e73a53a2ce34b794",
+      "sha256": "492e0861f2361e2a26d301c5bfe8482da9da7bfcc15df75f615fb0fa139f2b77"
     },
     "schemas/plugin.manifest.schema.json": {
       "source": "docs/plugin-sdk/plugin.manifest.schema.json",
@@ -128,8 +128,8 @@
     },
     "types/weilox-plugin.d.ts": {
       "source": "docs/plugin-sdk/weilox-plugin.d.ts",
-      "upstreamSha256": "5319251f3555fd19fc455004c9cd32c075d827c88fc2d79c32a03e26fd645a17",
-      "sha256": "5319251f3555fd19fc455004c9cd32c075d827c88fc2d79c32a03e26fd645a17"
+      "upstreamSha256": "ed1fcad5eeaf10ea43e224a261c5e41114c0a096c5ef6177c305373af1cf4d3c",
+      "sha256": "ed1fcad5eeaf10ea43e224a261c5e41114c0a096c5ef6177c305373af1cf4d3c"
     },
     "examples/upstream/navidrome/icon.png": {
       "source": "plugins/navidrome/icon.png",
@@ -138,18 +138,23 @@
     },
     "examples/upstream/navidrome/locales/en.json": {
       "source": "plugins/navidrome/locales/en.json",
-      "upstreamSha256": "379bd8d3b9e39f4bed657677b34c317988495a59b7fd597a4e3c0c7f385328a5",
-      "sha256": "379bd8d3b9e39f4bed657677b34c317988495a59b7fd597a4e3c0c7f385328a5"
+      "upstreamSha256": "0f2f2758af701ac4609f9198aa0601ef8fdaf8f8ffb59f80a027bb97109f3b8c",
+      "sha256": "0f2f2758af701ac4609f9198aa0601ef8fdaf8f8ffb59f80a027bb97109f3b8c"
     },
     "examples/upstream/navidrome/locales/zh-CN.json": {
       "source": "plugins/navidrome/locales/zh-CN.json",
-      "upstreamSha256": "83943ef98c605db096ecc258e083f1d9ad98e573c4bb7af2a0529a7c0504705a",
-      "sha256": "83943ef98c605db096ecc258e083f1d9ad98e573c4bb7af2a0529a7c0504705a"
+      "upstreamSha256": "93395d635b42412e978473bfb218ac4ec862bdfd60d6ec987290660adec732d5",
+      "sha256": "93395d635b42412e978473bfb218ac4ec862bdfd60d6ec987290660adec732d5"
     },
     "examples/upstream/navidrome/plugin.json": {
       "source": "plugins/navidrome/plugin.json",
-      "upstreamSha256": "bcb164612c704211c0726d8dffeaf76b7817ed680c3a71a17f04d51a7f2c10d7",
-      "sha256": "38e6c94b88930a132da80f2152751cd74e6664292480fee9c5844fb39acf9b02"
+      "upstreamSha256": "ca03cc9ecf8e0b12abc753b0bbb50df2d93fb9bf66c066b20933335cd1625674",
+      "sha256": "384f172da67a930ec6dd0899d2c3a9fd388ee30a18105e7a2d6b184bf4663c81"
+    },
+    "examples/upstream/navidrome/src/animatedArtwork.js": {
+      "source": "plugins/navidrome/src/animatedArtwork.js",
+      "upstreamSha256": "6111b80d257970a3d10d293a02614d7a7eeb8199e0080d6abdb52b687a008683",
+      "sha256": "6111b80d257970a3d10d293a02614d7a7eeb8199e0080d6abdb52b687a008683"
     },
     "examples/upstream/navidrome/src/auth.js": {
       "source": "plugins/navidrome/src/auth.js",
@@ -188,13 +193,13 @@
     },
     "examples/upstream/navidrome/src/mappers.js": {
       "source": "plugins/navidrome/src/mappers.js",
-      "upstreamSha256": "cf08626beea6373ea511681e9463d8585788e15f6b5f1e63d5b1b556e1b08d05",
-      "sha256": "cf08626beea6373ea511681e9463d8585788e15f6b5f1e63d5b1b556e1b08d05"
+      "upstreamSha256": "0a9a73764ded85f137f5bd78fa4673333f85b535d63eb61ea1abf20151a46e02",
+      "sha256": "0a9a73764ded85f137f5bd78fa4673333f85b535d63eb61ea1abf20151a46e02"
     },
     "examples/upstream/navidrome/src/media.js": {
       "source": "plugins/navidrome/src/media.js",
-      "upstreamSha256": "a52395c1bbff0e30f707920ade5b048d93583b5ffc31329228fce945f41bb39d",
-      "sha256": "a52395c1bbff0e30f707920ade5b048d93583b5ffc31329228fce945f41bb39d"
+      "upstreamSha256": "8eca77b80fa53a2b9968eab8e004eeb35b49d031941993cc7ab3ea33c97d012d",
+      "sha256": "8eca77b80fa53a2b9968eab8e004eeb35b49d031941993cc7ab3ea33c97d012d"
     },
     "examples/upstream/navidrome/src/mutations.js": {
       "source": "plugins/navidrome/src/mutations.js",

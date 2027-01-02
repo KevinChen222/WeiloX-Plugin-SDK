@@ -7,9 +7,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 RULES = {
     'search suggestions autocomplete keyword 搜索 联想': 'search getSearchSuggestions supportedSearchType customSearchTypes',
-    'song songs music tracks track duration artwork 歌曲 曲目': 'MusicItem.artists MusicItem.albumId MusicItem.artwork MusicItem.duration MusicItem.trackNumber MusicItem.year MusicItem.recommendReason',
+    'song songs music tracks track duration artwork explicit genre 歌曲 曲目': 'MusicItem.artists MusicItem.albumId MusicItem.artwork MusicItem.duration MusicItem.trackNumber MusicItem.discNumber MusicItem.year MusicItem.genres MusicItem.isExplicit MusicItem.recommendReason',
     'artist artists singer singers ar 歌手': 'MusicItem.artists getArtistInfo getArtistWorks getArtistSections getArtistSectionItems ArtistInfoResult.biography ArtistInfoResult.heroImages ArtistInfoResult.topSongs ArtistInfoResult.latestRelease ArtistInfoResult.similarArtists ArtistItem.avatar ArtistItem.albumCount',
-    'album albums al 专辑': 'getAlbumInfo getAnimatedArtwork AlbumItem.releaseTypes AlbumItem.description AlbumItem.date AlbumItem.songCount',
+    'album albums al copyright label publisher explicit 专辑 版权 厂牌': 'getAlbumInfo getAnimatedArtwork AlbumItem.releaseTypes AlbumItem.description AlbumItem.date AlbumItem.songCount AlbumItem.durationSec AlbumItem.genres AlbumItem.isExplicit AlbumItem.copyright AlbumItem.recordLabel AlbumItem.releaseVersion AlbumItem.catalogNumber AlbumItem.discTitles AlbumItem.musicBrainzId',
     'playlist playlists sheet sheets 歌单': 'getMusicSheetInfo SheetItem.createUserName SheetItem.isPrivate SheetItem.group',
     'recommend recommended discovery banners shelves home 推荐 首页': 'getHomeSections PluginHomeSectionsResult.heroItems getRecommendSheetTags getRecommendSheetsByTag',
     'rank charts chart toplist top 榜单': 'getTopLists getTopListDetail',

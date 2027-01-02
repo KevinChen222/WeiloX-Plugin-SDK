@@ -2,12 +2,13 @@
 
 ## 0.4.0
 
-- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.93 at `25b67187`.
+- Synced upstream contracts, verifier runtime, TypeScript types, manifest schema, and guides to WeiloX 2.0.95 at `392cb39e`.
 - Expanded host contracts to 66 total hooks (64 primary + 2 LX enhancer), adding `getAnimatedArtwork` (with square/portrait URL alias fallbacks `squareUrl`/`square_url`/`uri` and `tallUrl`/`url_tall`/`tall_url`/`portraitVideoUrl`), `getPlaybackContinuation`, `MusicItem.expandAlbumOnSinglePlay`, and declarative manifest `scrobblePolicy`.
-- Rebuilt `tools/runtime` with WeiloX 2.0.93 `PluginAnimatedArtworkParser` alias support and `IsolatedSandboxPluginJsEngine` task-cancellation race fix.
+- Added rich album & track metadata contracts (#83) across `types/weilox-plugin.d.ts`, `PLUGIN_DEVELOPMENT_GUIDE*.md`, `demo-plugin.js`, and `demo-plugin-pkg/src/data.json`: tri-state explicit flags (`isExplicit`/`explicit`/`explicitStatus`/`contentRating`), `editorialNotes`/`description`, verbatim `copyright`/`pLine`/`cLine`, `recordLabel`/`recordLabels`, `catalogNumber`, `releaseVersion`, `musicBrainzId`, `durationSec`, `genres`, `discNumber`, `discTitles`, `isCompilation`, `albumArtists`, and `AlbumInfoResult.total`/`album` aliases.
+- Rebuilt `tools/runtime` with WeiloX 2.0.95 `PluginAlbumMetadataParser`, `PluginAnimatedArtworkParser` alias support, and `IsolatedSandboxPluginJsEngine` task-cancellation race fix.
 - Updated `types/weilox-plugin.d.ts` and `schemas/plugin.manifest.schema.json` with per-word lyric ruby/furigana and romanization fields, encrypted-ciphertext-only DRM HLS segment caching (`audioByteCachePolicy` / `allowPreload` / `cacheIdentityKey`), and host-managed per-(plugin, account) read-only HTTP caching.
-- Synced ADB automation and testing references for 28 built-in tools, `scrobble` scope decoupling (`plugin_test_playback`), `runtime.playback.scrobble_e2e`, `scrobble.{status,flush,outbox.clear}`, `playback.control`, `muteDuringTest`, `plugin.test.entity_meta`, `source.activate`, `argsJsonB64`, `plugin.logs` filters, `edge_back` predictive-back verification, `syncMarker` 120Hz alignment, and phase-isolated diagnostics metrics.
-- Updated `examples/upstream/navidrome/` to `v1.1.1`, `examples/upstream/demo-plugin-pkg/` to all 64 primary hooks, and `tools/source_map.py` / `docs/device/hooks.md` for 66-hook coverage.
+- Synced ADB automation and testing references for 28 built-in tools, `scrobble` scope decoupling (`plugin_test_playback`), `runtime.playback.scrobble_e2e`, `scrobble.{status,flush,outbox.clear}`, `playback.control`, `muteDuringTest`, `plugin.test.entity_meta`, `source.activate`, `argsJsonB64`, `plugin.logs` filters, `edge_back` predictive-back verification, `syncMarker` 120Hz alignment, phase-isolated diagnostics metrics, and `steps.jsonl` vs `video-index.jsonl` media clock guidance.
+- Updated `examples/upstream/navidrome/` to `v1.2.0` (with configurable same-origin/sidecar `animatedArtwork.js` resolution and offline regression tests `tests/offline/test_navidrome_animated_artwork.py`), `examples/upstream/demo-plugin-pkg/` to all 64 primary hooks, and `tools/source_map.py` / `docs/device/hooks.md` for 66-hook coverage.
 
 ## 0.3.0
 

@@ -4,7 +4,7 @@
 > - **日常使用与命令速查（本文）**：设备连接、会话生命周期、`goto`/`act`/`wait`/`assert`/`invoke`、插件热重载、诊断采集（`trace`/`shots`/`video`）与回环 MCP 命令示例。
 > - **新增功能协同适配**：[ADB_AUTOMATION_ADAPTATION.md](./ADB_AUTOMATION_ADAPTATION.md) — 强制执行的自动化与插件协同适配指南（`@IntoSet` 贡献者、滚动容器、弹层、状态可观测性、诊断与跨源对齐）。
 > - **维护 `:core:automation` 与安全模型**：[ADB_AUTOMATION_ARCHITECTURE.md](./ADB_AUTOMATION_ARCHITECTURE.md) — 引擎内部架构、UID `2000` 与预授权、12 项权限范围、5 类中断语义、`SelfElevationGuard`、幂等账本、14 项诊断源与 ZIP 归档结构。
-> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/25b67187083b853cf678413e8a8ae37a4451a4d1/DEVELOPER_GUIDE.md)。
+> - **插件测试（`plugin.*` 工具与离线 CLI）**：[PLUGIN_TESTING_GUIDE.md](./PLUGIN_TESTING_GUIDE.md) · **仓库开发规范**：[DEVELOPER_GUIDE.md](https://github.com/KevinChen222/WeiloX/blob/392cb39efaed34785b6e6170fc486291f42b3a6e/DEVELOPER_GUIDE.md)。
 
 ---
 
@@ -264,6 +264,9 @@ adb -s "$SERIAL" shell '
 '
 adb -s "$SERIAL" exec-out "content read --uri content://com.amplayer.navidrome.debug/v1/artifacts/$REQ_ID" > "${REQ_ID}.zip"
 ```
+
+> [!WARNING]
+> **区分两套时钟（防读取 `screen.mp4` 越界）**：`steps.jsonl` 记录的是**会话相对时钟**（`tStartMs` / `tEndMs` 包含 `prepare -> start` 准备间隙，常见 `2500–3800ms`），而 `screen.mp4` 往往仅覆盖执行期（常见总时长 `1.5–2.5s`）；`video-index.jsonl` 才是**视频内 PTS 时钟**。解析、抽帧或读取 `screen.mp4` 前，务必先确认录制落盘完整，并以 `video-index.jsonl` 的 `summary.durationMs` 及步骤 `frameRange.startPtsMs` / `endPtsMs` 计算时间窗（保证 `0 <= StartTime < durationMs`、`EndTime <= durationMs` 且留 `100–200ms` 余量；严禁直接套用 `steps.jsonl` 的 `tStartMs`/`tEndMs`，避免越界导致 `HTTP 400 INVALID_MEDIA / 2011`）。总时长 `< 5s` 的短视频优先直接从 `0ms` 起读。
 
 ---
 
